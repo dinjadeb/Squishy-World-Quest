@@ -30,13 +30,15 @@ svg{display:block;max-width:100%;overflow:visible}.sq{width:100%;height:auto;tra
 
 <style id="verre">
 /* ---------- thème « verre » : panneaux translucides sur fond bleu nuit, titres d’aventure ---------- */
-@font-face{font-family:Cinzel;font-weight:700;font-display:swap;src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:Cinzel;font-weight:900;font-display:swap;src:url(fonts/cinzel-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-style:italic;font-weight:800;font-display:swap;src:url(fonts/exo-2-latin-800-italic.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-style:italic;font-weight:900;font-display:swap;src:url(fonts/exo-2-latin-900-italic.woff2) format('woff2')}
 body{background:#0f1650;min-height:100vh}
 body::before{content:"";position:fixed;inset:-60px;z-index:-1;background:linear-gradient(165deg,#0f1a5ee6,#2b2f9ed9 50%,#5a35b8d9),url(img/monde.jpg) center/cover;filter:blur(26px) saturate(1.15)}
-h1,h2,h3,#brand,.go,#plN,#dh,#dN,#sN,#rN,.hd h1{font-family:Cinzel,Georgia,serif;font-weight:900;letter-spacing:.02em}
-h1,#brand,#dh{background:linear-gradient(180deg,#fff7d1 0%,#ffd76a 45%,#e7a531 70%,#b8761c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3b1d05) drop-shadow(0 4px 10px #0009)}
-h2,h3,#plN{color:#fff3d0;text-shadow:0 2px 8px #0008}
+h1,h2,h3,#brand,.go,#plN,#dh,#dN,#sN,#rN,.hd h1{font-family:'Exo 2',system-ui,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.go,#plN,#dN,#sN,#rN{font-weight:800}
+h1,#brand,#dh{background:linear-gradient(180deg,#ff8ae6 0%,#ff4fd8 30%,#b45cff 58%,#4fc8ff 82%,#7ff0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #ffffff70;filter:drop-shadow(0 3px 0 #2a0a5e) drop-shadow(0 0 14px #b45cff88)}
+h2,h3,#plN{color:#fff;text-shadow:0 0 12px #6fd0ff99,0 2px 6px #0008}
+h2{font-size:clamp(23px,3.6vw,31px)}h3{font-size:19px}
 .f{font-family:Fredoka,Nunito,sans-serif}
 /* verre */
 header,#hello form,.card,dialog,.w,.it,.pl .pick,.pl .del,#hud .in,#place>*,#who,#purse,#free{background:var(--glass)!important;border:1px solid var(--edge);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 #ffffff40,0 10px 30px #04082a55;color:var(--ink)}
@@ -60,9 +62,9 @@ dialog::backdrop{background:#070b30b8;-webkit-backdrop-filter:blur(6px);backdrop
 .pin.done{background:linear-gradient(180deg,#ffe08a,#f0a92a);color:#3b2105;border-color:#fff3c4}
 .pin.now{background:var(--accent);color:#fff;box-shadow:0 0 0 4px #ffffff33,0 0 26px #a07bff,0 8px 18px #0008}
 .pin.lock{background:rgba(40,44,90,.55)}.pin.lock svg path{stroke:#fff}.pin.lock svg rect{fill:#fff}
-.pin .nm{background:rgba(14,20,72,.72);border:1px solid var(--edge);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:Cinzel,Georgia,serif;font-weight:700}
+.pin .nm{background:rgba(14,20,72,.72);border:1px solid var(--edge);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:'Exo 2',system-ui,sans-serif;font-style:italic;font-weight:800}
 .pin.reg.sel{outline-color:#ffffffcc}
-#hero{background:linear-gradient(#1b2a7a,#3a2f9e)}
+#hero{background:linear-gradient(#1b2a7a,#3a2f9e)!important}
 #place small{color:#e3e7ff!important;font-weight:700}@media(max-width:760px){#place small{font-size:12px}}
 </style>
 </head>
