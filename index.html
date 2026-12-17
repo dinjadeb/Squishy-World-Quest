@@ -467,7 +467,9 @@ const SEA=['#3fb6d8','#3aa9c9','#46b9d6','#4aa6cf','#62c6e0','#2fc0d8','#46b0cf'
 const REG=[[1,15,1.4],[-14,11,2],[-23,1,1.6],[-18,-11,4.4],[-5,-16,2.2],[10,-15,.9],[21,-7,2.6],[23,5,5.2],[13,13,3],[1,-1,4]];
 /* Décors pré-rendus (images) : positions en % de l’image. Les contrées sans image gardent la 3D. */
 const PIC={w:{src:'img/monde.jpg',pts:[[53.9,77.8],[25.8,65.3],[18,41.7],[28.1,20.8],[57.8,19.4],[81.3,29.2],[83.6,55.6],[63.3,38.9],[55.5,51.4],[43.8,31.9]]},
- s:{0:{src:'img/contree-01.jpg',pts:[[47.8,85.6],[60.3,77.1],[64.6,64.1],[43,58.4],[28.7,62.7],[22.1,48.1],[39.7,41.2],[63.5,39.2],[60.3,22.9],[50.7,13.7]]}}};
+ s:{}};
+{const P=[[47.8,85.6],[60.3,77.1],[64.6,64.1],[43,58.4],[28.7,62.7],[22.1,48.1],[39.7,41.2],[63.5,39.2]],A=[...P,[60.3,22.9],[50.7,13.7]];
+ for(let w=0;w<10;w++)PIC.s[w]={src:`img/contree-${String(w+1).padStart(2,'0')}.jpg`,pts:w==8?[...P,[76.8,45.8],[60.3,25.5]]:w==9?[...P.slice(0,7),[63.5,41.2],[76.8,45.8],[55.5,30.5]]:A}}
 const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprKey='',who,pin,col1;
  let mode='world',sel=0,cw=0,foc=1,want=1,at=1,pan={x:0,z:0},panW={x:0,z:0},WO=null;const SE=[];
  const el=$('map'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -609,7 +611,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  const asp=()=>({a:el.clientWidth/Math.max(1,el.clientHeight)});
  const padAt=(S,f)=>{const i=cl(Math.floor(f-1),0,8),t=cl(f-1-i,0,1),a=S.pads[i],b=S.pads[i+1];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
  const fit=(W,el2)=>{const{a}=asp(),fv=cam.fov*Math.PI/180;return Math.max(W/(2*Math.tan(fv/2)*a),W*.62/(2*Math.tan(fv/2)))};
- const frame=t=>{raf=0;if(!ready3||view!='play'||!seen)return;let moving=false;const k=calm?1:.1;
+ const frame=t=>{raf=0;if(!ready3||view!='play'||!seen||pic())return;let moving=false;const k=calm?1:.1;
   if(mode=='world'){pan.x+=(panW.x-pan.x)*k;pan.z+=(panW.z-pan.z)*k;moving=Math.abs(panW.x-pan.x)+Math.abs(panW.z-pan.z)>.01;const{a}=asp(),D=fit(a<1?40:74);
    cam.position.set(pan.x,D*.68,pan.z+3+D*.76);cam.lookAt(pan.x,0,pan.z+3);sun.position.set(pan.x-30,60,pan.z+26);sun.target.position.set(pan.x,0,pan.z);
    const c=REG[cl((cur()-1)/10|0,0,9)],h=calm?0:Math.abs(Math.sin(t/420))*.35;pin.position.set(c[0]+1.9,wh(c[0]+1.9,c[1]+1.2)+1.9+h,c[1]+1.2);pin.scale.setScalar(3.3)}
@@ -625,7 +627,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
   sun.shadow.camera.left=sun.shadow.camera.bottom=mode=='world'?-46:-30;sun.shadow.camera.right=sun.shadow.camera.top=mode=='world'?46:30;sun.shadow.camera.updateProjectionMatrix()};
  const fadeTo=f=>{const H=$('hero');if(calm||!ready3){f();return}H.classList.add('fade');setTimeout(()=>{f();requestAnimationFrame(()=>H.classList.remove('fade'))},230)};
  const tint=()=>{const p=me(),c=cur();if(mode=='world'){WO.cov.forEach((m,w)=>m.visible=!famOpen(w));WO.badges.forEach((s,w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open';const key=st+(w==sel?'*':'');if(s.k!==key){s.k=key;badge(s,w,st)}s.scale.setScalar(w==sel?4.2:3.4)})}
-  else{const S=SE[cw];for(let i=0;i<10;i++){const l=cw*10+i+1;S.pm.setColorAt(i,lin(l==c?'#f0307a':p.st[l]>0?'#ffbe1a':open(l)||l<p.s0?'#ffffff':'#a99bb0').clone())}S.pm.instanceColor.needsUpdate=true}paint()};
+  else if(SE[cw]){const S=SE[cw];for(let i=0;i<10;i++){const l=cw*10+i+1;S.pm.setColorAt(i,lin(l==c?'#f0307a':p.st[l]>0?'#ffbe1a':open(l)||l<p.s0?'#ffffff':'#a99bb0').clone())}S.pm.instanceColor.needsUpdate=true}paint()};
  const skin=()=>{const f=me().fav;if(sprKey===f)return;sprKey=f;const im=new Image,s=draw(f).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="256" height="260"').replaceAll('var(--panel)','#fff');im.onload=()=>{if(sprKey!==f)return;const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,0,0,256,256);pin.material.map?.dispose();pin.material.map=new T.CanvasTexture(c);pin.material.needsUpdate=true;pin.visible=true;wake()};im.src='data:image/svg+xml,'+encodeURIComponent(s)};
  /* textes autour de la carte : bandeau du haut et bouton du bas */
  const goalIn=w=>{const p=me(),c=cur();if(c>w*10&&c<=w*10+10)return c;for(let l=w*10+1;l<=w*10+10;l++)if(!p.st[l]&&(open(l)||l<p.s0))return l;return w*10+1};
@@ -637,9 +639,9 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
    el.setAttribute('aria-label','Carte du monde en 3D : les 10 contrées sur une île. Les flèches choisissent une contrée.')}
   else{const l=goalIn(w);b.dataset.l=l;delete b.dataset.w;b.disabled=!(open(l)||l<p.s0);b.textContent=b.disabled?'Contrée encore fermée':'Jouer le niveau '+l;$('hiSub').textContent=`${PL[w]} : ${n} ${n>1?'niveaux réussis':'niveau réussi'} sur 10.`;
    el.setAttribute('aria-label',`${PL[w]} en 3D, niveaux ${w*10+1} à ${w*10+10}. Les mêmes niveaux sont dans la liste plus bas.`)}};
- const enter=w=>{if(!ready3)return;fadeTo(()=>{mode='sector';cw=w;if(!SE[w]){SE[w]=buildSector(w);sc.add(SE[w].g)}const c=cur(),g=goalIn(w)-w*10;foc=want=g;at=c>w*10&&c<=w*10+10?g:c>w*10+10?10:1;show3();tint();label();size();wake()})};
+ const enter=w=>{if(!ready3)return;fadeTo(()=>{mode='sector';cw=w;if(!SE[w]&&!PIC.s[w]){SE[w]=buildSector(w);sc.add(SE[w].g)}const c=cur(),g=goalIn(w)-w*10;foc=want=g;at=c>w*10&&c<=w*10+10?g:c>w*10+10?10:1;show3();tint();label();size();wake()})};
  const world=w=>{sel=w??(mode=='sector'?cw:cl((cur()-1)/10|0,0,9));mode='world';if(!ready3){label();return}fadeTo(()=>{const r=REG[sel],{a}=asp();panW={x:a<1?r[0]:r[0]*.35,z:a<1?r[1]*.8:r[1]*.3};pan={...panW};show3();tint();label();size();wake()})};
- const sync=()=>{if(!me())return;if(who!==store.cur){who=store.cur;mode='world';sel=cw=cl((cur()-1)/10|0,0,9)}label();if(!ready3)return;if(mode=='sector'&&!SE[cw]){SE[cw]=buildSector(cw);sc.add(SE[cw].g)}if(mode=='world'){const r=REG[sel],{a}=asp();panW={x:a<1?r[0]:r[0]*.35,z:a<1?r[1]*.8:r[1]*.3}}show3();skin();tint();size();wake()};
+ const sync=()=>{if(!me())return;if(who!==store.cur){who=store.cur;mode='world';sel=cw=cl((cur()-1)/10|0,0,9)}label();if(!ready3)return;if(mode=='sector'&&!SE[cw]&&!PIC.s[cw]){SE[cw]=buildSector(cw);sc.add(SE[cw].g)}if(mode=='world'){const r=REG[sel],{a}=asp();panW={x:a<1?r[0]:r[0]*.35,z:a<1?r[1]*.8:r[1]*.3}}show3();skin();tint();size();wake()};
  const go=d=>{if(mode=='world'){sel=cl(sel+d,0,9);const r=REG[sel],{a}=asp();panW={x:a<1?r[0]:r[0]*.35,z:a<1?r[1]*.8:r[1]*.3};tint();label();wake()}else enter(cl(cw+d,0,9))};
  const at0=w=>{mode='sector';cw=w};/* avant un niveau : revenir ensuite dans sa contrée */
  const nearPad=e=>{const r=el.getBoundingClientRect(),v=new T.Vector3;let best=0,bd=44;SE[cw].pads.forEach((p,i)=>{v.set(p[0],p[1]+.5,p[2]).project(cam);const d=Math.hypot((v.x+1)/2*r.width-e.clientX+r.left,(1-v.y)/2*r.height-e.clientY+r.top);if(d<bd){bd=d;best=cw*10+i+1}});return best};
@@ -675,7 +677,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
    sc=new T.Scene;sc.background=new T.Color('#8fd6f2');cam=new T.PerspectiveCamera(30,1,1,400);
    sc.add(new T.HemisphereLight('#fff4e0','#6a5a7a',.62));sun=new T.DirectionalLight('#ffe0b0',1.25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.near=1;sun.shadow.camera.far=160;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=3;sc.add(sun,sun.target);
    try{await Promise.race([document.fonts.load('700 38px Fredoka'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
-   WO=buildWorld();sc.add(WO.g);pin=new T.Sprite(new T.SpriteMaterial({transparent:true,depthTest:false}));pin.renderOrder=6;pin.visible=false;sc.add(pin);
+   WO=PIC.w?{g:new T.Group,cov:[],badges:[]}:buildWorld();sc.add(WO.g);pin=new T.Sprite(new T.SpriteMaterial({transparent:true,depthTest:false}));pin.renderOrder=6;pin.visible=false;sc.add(pin);
    el.append(ren.domElement);ready3=true;$('pal').hidden=true;
    const ro=new ResizeObserver(size);ro.observe(el);const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)wake()});io.observe(el);
    el.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,w:want,p:{...panW},m:0}};

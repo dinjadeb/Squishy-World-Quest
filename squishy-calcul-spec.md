@@ -22,9 +22,9 @@ Légende : [x] fait dans le prototype, [~] à améliorer, [ ] à faire.
     - [ ] Connexion hors de Claude : Compte parent facultatif pour retrouver la partie sur un autre appareil.
 - **Quête**
   - Carte 3D
-    - [x] Carte du monde : Premier écran après le choix du joueur. Une île avec les 10 contrées, reliées par un chemin en pointillés. Les contrées fermées sont sous les nuages.
+    - [x] Carte du monde : Premier écran après le choix du joueur. Image pré-rendue de l’île avec les 10 contrées et un repère numéroté par contrée. Les contrées fermées sont sous une brume.
     - [x] Vue de contrée : Un diorama par contrée avec ses 10 pastilles sur un chemin qui monte. Bouton Carte pour revenir à l’île.
-    - [~] Contrées : 10 décors de 10 niveaux, style diorama (facettes, ombres douces, lumière chaude). Voir l’onglet Mondes.
+    - [x] Contrées : 10 décors en images pré-rendues (générées avec Higgsfield, dans `img/`), même style et même disposition de 10 clairières. Les pastilles sont des boutons posés sur l’image ; leurs positions sont dans `PIC` dans `index.html`. La 3D reste en secours si une image manque.
     - [x] Déplacement : Toucher une contrée pour y entrer. Glisser pour se déplacer. Flèches pour changer de contrée, au doigt ou au clavier.
     - [x] Pastilles : Or : réussi. Rose : niveau actuel. Blanc : ouvert. Gris : verrouillé.
     - [ ] Images de référence : Refaire le style des décors selon les images fournies.
