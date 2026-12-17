@@ -220,7 +220,7 @@ Toujours : 10 questions, résultat entier et positif, pas de doublon dans un niv
 
 ## Squishies
 
-Images 3D : `img/sq/001.webp` à `100.webp` (384 px, fond transparent). Quand une image manque, le jeu dessine le squishy en SVG. Fait : famille Dumplings (1 à 10).
+Images 3D : `img/sq/001.webp` à `100.webp` (384 px, fond transparent). Quand une image manque, le jeu dessine le squishy en SVG. Fait : les 100 squishies.
 
 Son : chaque texture a son propre son quand on presse le squishy. Lisse = moelleux, Gel = jelly, Pailleté = pétillant, Marbré = dur, À pois = rebondissant, Duveteux = duveteux, Nacré = cristallin, Nervuré = craquant, Granité = croustillant, Alvéolé = spongieux. La hauteur du son change selon le squishy et la famille : les 100 sons sont tous différents. Le bouton Son coupe tout.
 
@@ -377,7 +377,7 @@ Un enregistrement par joueur :
 2. **Réunir les images de référence** : Au moins une image par contrée et deux pour les squishies.
 3. **Séparer le code en modules** : Moteur de calcul, économie, sauvegarde, carte, squishies et écrans dans des fichiers distincts, avec des tests du moteur de calcul.
 4. **Refaire les contrées** : Une contrée à la fois, selon les images, sans ralentir un téléphone moyen.
-5. **Squishies en 3D** : Commencer par une famille, valider le style, puis faire les neuf autres. Famille Dumplings faite.
+5. **Squishies en 3D** : Commencer par une famille, valider le style, puis faire les neuf autres. Fait : les 100.
 6. **Transitions et finale** : Arrivée dans chaque contrée, scène du château au niveau 100, musique.
 7. **Comptes et version publique** : Compte parent, sauvegarde en ligne, hébergement.
 
