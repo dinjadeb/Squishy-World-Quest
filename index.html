@@ -86,7 +86,20 @@ main{padding-bottom:70px}
 #pal{position:absolute;left:50%;top:8%;width:min(230px,50%);transform:translateX(-50%);padding:0}
 #place{position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none}#place>*{pointer-events:auto;background:#fffdf6;border-radius:16px;min-height:48px}
 #place button{width:48px;font:700 26px/1 Fredoka,sans-serif}#place #mWorld{width:auto;padding:0 14px;font:600 18px/1 Fredoka,sans-serif;background:#3a1238;color:#fffdf6}#place,#hud{z-index:2}
-#map canvas{transition:opacity .23s}#map.fade canvas{opacity:0}
+#map canvas,#pic{transition:opacity .23s}#hero.fade #map canvas,#hero.fade #pic{opacity:0}
+#pic{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#3fb6d8}#pic:active{cursor:grabbing}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}#stage img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#pins{position:absolute;inset:0}
+.pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;font:700 22px/1 Fredoka,Nunito,sans-serif;color:#3a1238;background:#fffdf6;border:4px solid #3a1238;width:52px;height:52px;box-shadow:0 6px 0 #3a123880,0 10px 18px #0006;padding:0}
+.pin small{position:absolute;bottom:-17px;font-size:12px;letter-spacing:1px;color:#ffb400;text-shadow:0 1px 2px #000,0 0 3px #000}
+.pin.done{background:#ffbe1a}.pin.now{background:#f0307a;color:#fff}.pin.lock{background:#b9aec0}.pin svg{width:46%}
+.pin.reg{width:58px;height:58px;font-size:26px}.pin.reg.sel{transform:translate(-50%,-50%) scale(1.18);outline:4px solid #fffdf6;outline-offset:3px}
+.pin .nm{position:absolute;top:66px;white-space:nowrap;font:600 15px/1 Fredoka,Nunito,sans-serif;background:#3a1238;color:#fffdf6;padding:6px 10px;border-radius:12px;pointer-events:none}
+.pin:not(.sel) .nm{display:none}
+.fog{position:absolute;width:20%;aspect-ratio:1.4;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#fffffff0 35%,#ffffffb0 60%,#fff0);filter:blur(2px);pointer-events:none}
+#buddy{position:absolute;width:74px;transform:translate(-50%,-100%);pointer-events:none;transition:left .6s ease-in-out,top .6s ease-in-out;filter:drop-shadow(0 6px 6px #0005)}#buddy svg{animation:bob 1.1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px)}}
+@media(max-width:760px){.pin{width:44px;height:44px;font-size:19px}.pin.reg{width:50px;height:50px;font-size:22px}#buddy{width:60px}}
 #hero::before,#hero::after{content:"";position:absolute;left:0;right:0;height:22%;z-index:1;pointer-events:none;backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
 #hero::before{top:0;mask-image:linear-gradient(#000,transparent);-webkit-mask-image:linear-gradient(#000,transparent)}#hero::after{bottom:0;mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000)}#place div{padding:5px 18px;text-align:center;line-height:1.2;width:min(280px,60vw);display:grid;align-content:center}#place small{font-size:14px;color:#6b4468}
 #hud{position:absolute;left:0;right:0;bottom:16px;pointer-events:none}#hud .in{pointer-events:auto;background:#fffdf6;border-radius:24px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}#hud .in>div{flex:1 1 260px}#hud h1{font-size:clamp(24px,4vw,34px)}
@@ -102,7 +115,7 @@ main{padding-bottom:70px}
 @media(max-width:760px){#worlds{grid-template-columns:minmax(0,1fr)}#hud .in{padding:12px 14px}#hud .go{width:100%}}
 </style>
 <main id="play" hidden>
-  <section id="hero"><button id="pal" aria-label="Presser ton squishy"></button><div id="map" role="img" aria-label="Carte de la quête en 3D. Les mêmes niveaux sont dans la liste plus bas."></div>
+  <section id="hero"><button id="pal" aria-label="Presser ton squishy"></button><div id="pic" hidden><div id="stage"><img id="picImg" alt=""><div id="pins"></div></div></div><div id="map" role="img" aria-label="Carte de la quête en 3D. Les mêmes niveaux sont dans la liste plus bas."></div>
     <div id="place"><button id="mWorld" hidden aria-label="Carte du monde">Carte</button><button id="mPrev" aria-label="Contrée précédente">‹</button><div><b class="f" id="plN"></b><small id="plS"></small></div><button id="mNext" aria-label="Contrée suivante">›</button></div>
     <div id="hud"><div class="wrap"><div class="in"><div><h1 id="hi"></h1><p id="hiSub" role="status"></p></div><button class="go" id="next"></button></div></div></div></section>
   <div class="wrap">
@@ -452,6 +465,9 @@ const CLF=['#a8704a','#946444','#b07a4c','#7e8794','#d97ea6','#c99f68','#98785a'
 const SEA=['#3fb6d8','#3aa9c9','#46b9d6','#4aa6cf','#62c6e0','#2fc0d8','#46b0cf','#9cc8f5','#4a3a62','#4cb4d8'];
 /* région de chaque contrée sur la carte du monde : x, z, hauteur du plateau */
 const REG=[[1,15,1.4],[-14,11,2],[-23,1,1.6],[-18,-11,4.4],[-5,-16,2.2],[10,-15,.9],[21,-7,2.6],[23,5,5.2],[13,13,3],[1,-1,4]];
+/* Décors pré-rendus (images) : positions en % de l’image. Les contrées sans image gardent la 3D. */
+const PIC={w:{src:'img/monde.jpg',pts:[[53.9,77.8],[25.8,65.3],[18,41.7],[28.1,20.8],[57.8,19.4],[81.3,29.2],[83.6,55.6],[63.3,38.9],[55.5,51.4],[43.8,31.9]]},
+ s:{0:{src:'img/contree-01.jpg',pts:[[47.8,85.6],[60.3,77.1],[64.6,64.1],[43,58.4],[28.7,62.7],[22.1,48.1],[39.7,41.2],[63.5,39.2],[60.3,22.9],[50.7,13.7]]}}};
 const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprKey='',who,pin,col1;
  let mode='world',sel=0,cw=0,foc=1,want=1,at=1,pan={x:0,z:0},panW={x:0,z:0},WO=null;const SE=[];
  const el=$('map'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -602,14 +618,14 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
    const{a}=asp(),D=fit(a<1?24:44),p=padAt(S,a<1?cl(foc,1.5,9.5):5.5+(foc-5.5)*.35);cam.position.set(p[0]*(a<1?.85:.25),p[1]*.5+D*.72,p[2]+D*.74);cam.lookAt(p[0]*(a<1?.85:.25),p[1]*.5,p[2]-(a<1?1:3));
    sun.position.set(p[0]-24,46,p[2]+20);sun.target.position.set(p[0],0,p[2]);
    const q=padAt(S,at),h=calm?0:Math.abs(Math.sin(t/(moving?110:420)))*(moving?1.3:.28);pin.position.set(q[0],q[1]+2.9+h,q[2]+.1);pin.scale.setScalar(3.2)}
-  sun.target.updateMatrixWorld();ren.render(sc,cam);if(!calm||moving)wake()};
+  sun.target.updateMatrixWorld();if(pic())return;ren.render(sc,cam);if(!calm||moving)wake()};
  const wake=()=>{if(!raf&&ready3)raf=requestAnimationFrame(frame)};
  const size=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!ren)return;ren.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?40:30;cam.updateProjectionMatrix();wake()};
- const show3=()=>{WO.g.visible=mode=='world';SE.forEach((S,i)=>S&&(S.g.visible=mode=='sector'&&i==cw));const w=mode=='world'?7:cw;sc.background.set(mode=='world'?'#7fcff0':SKY[w]);if(mode=='world')sc.background.lerp(col1.set('#ffffff'),.15);
+ const show3=()=>{paint(true);WO.g.visible=mode=='world';SE.forEach((S,i)=>S&&(S.g.visible=mode=='sector'&&i==cw));const w=mode=='world'?7:cw;sc.background.set(mode=='world'?'#7fcff0':SKY[w]);if(mode=='world')sc.background.lerp(col1.set('#ffffff'),.15);
   sun.shadow.camera.left=sun.shadow.camera.bottom=mode=='world'?-46:-30;sun.shadow.camera.right=sun.shadow.camera.top=mode=='world'?46:30;sun.shadow.camera.updateProjectionMatrix()};
- const fadeTo=f=>{if(calm||!ready3){f();return}el.classList.add('fade');setTimeout(()=>{f();requestAnimationFrame(()=>el.classList.remove('fade'))},230)};
+ const fadeTo=f=>{const H=$('hero');if(calm||!ready3){f();return}H.classList.add('fade');setTimeout(()=>{f();requestAnimationFrame(()=>H.classList.remove('fade'))},230)};
  const tint=()=>{const p=me(),c=cur();if(mode=='world'){WO.cov.forEach((m,w)=>m.visible=!famOpen(w));WO.badges.forEach((s,w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open';const key=st+(w==sel?'*':'');if(s.k!==key){s.k=key;badge(s,w,st)}s.scale.setScalar(w==sel?4.2:3.4)})}
-  else{const S=SE[cw];for(let i=0;i<10;i++){const l=cw*10+i+1;S.pm.setColorAt(i,lin(l==c?'#f0307a':p.st[l]>0?'#ffbe1a':open(l)||l<p.s0?'#ffffff':'#a99bb0').clone())}S.pm.instanceColor.needsUpdate=true}};
+  else{const S=SE[cw];for(let i=0;i<10;i++){const l=cw*10+i+1;S.pm.setColorAt(i,lin(l==c?'#f0307a':p.st[l]>0?'#ffbe1a':open(l)||l<p.s0?'#ffffff':'#a99bb0').clone())}S.pm.instanceColor.needsUpdate=true}paint()};
  const skin=()=>{const f=me().fav;if(sprKey===f)return;sprKey=f;const im=new Image,s=draw(f).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="256" height="260"').replaceAll('var(--panel)','#fff');im.onload=()=>{if(sprKey!==f)return;const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,0,0,256,256);pin.material.map?.dispose();pin.material.map=new T.CanvasTexture(c);pin.material.needsUpdate=true;pin.visible=true;wake()};im.src='data:image/svg+xml,'+encodeURIComponent(s)};
  /* textes autour de la carte : bandeau du haut et bouton du bas */
  const goalIn=w=>{const p=me(),c=cur();if(c>w*10&&c<=w*10+10)return c;for(let l=w*10+1;l<=w*10+10;l++)if(!p.st[l]&&(open(l)||l<p.s0))return l;return w*10+1};
@@ -630,6 +646,27 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  const nearReg=e=>{const r=el.getBoundingClientRect(),rc=new T.Raycaster,v=new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(v,cam);
   let best=-1,bd=56;const p=new T.Vector3;REG.forEach(([a,c],w)=>{p.set(a,wh(a,c)+3.6,c).project(cam);const d=Math.hypot((p.x+1)/2*r.width-e.clientX+r.left,(1-p.y)/2*r.height-e.clientY+r.top);if(d<bd){bd=d;best=w}});if(best>=0)return best;
   const hit=rc.intersectObject(WO.g.children[0])[0];if(!hit)return -1;const w=near(hit.point.x,hit.point.z);return Math.hypot(hit.point.x-REG[w][0],hit.point.z-REG[w][1])<10?w:-1};
+ /* ---------- décor en image ---------- */
+ const pic=()=>mode=='world'?PIC.w:PIC.s[cw],LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#3a1238" stroke-width="3"/><rect x="4" y="11" width="16" height="11" rx="3" fill="#3a1238"/></svg>';let stg={w:0,h:0,x:0,y:0},pdrag=null,moved=false;
+ const place=(fx,fy,snap)=>{const P=$('pic'),W=P.clientWidth,H=P.clientHeight;if(!W)return;const z=W<H?1.35:mode=='world'?1.02:1.14,sw=Math.max(W,H*16/9)*z,sh=sw*9/16,hud=$('hud').offsetHeight||0,cy=(64+H-hud)/2;
+  stg={w:sw,h:sh,x:cl(W/2-fx/100*sw,W-sw,0),y:cl(cy-fy/100*sh,H-sh-hud*.8,0)};const S=$('stage');S.style.transition=snap||calm?'none':'transform .5s ease';S.style.width=sw+'px';S.style.height=sh+'px';S.style.transform=`translate(${stg.x}px,${stg.y}px)`};
+ const focusPt=()=>{const P=pic();if(mode=='world')return P.pts[sel];const c=cur(),i=c>cw*10&&c<=cw*10+10?c-cw*10-1:c>cw*10+10?9:0;return P.pts[i]};
+ const paint=snap=>{const P=pic();$('pic').hidden=!P;el.style.visibility=P?'hidden':'';if(!P)return;const img=$('picImg');if(!img.src.endsWith(P.src))img.src=P.src;const p=me(),c=cur();let h='';
+  if(mode=='world'){P.pts.forEach(([x,y],w)=>{if(!famOpen(w))h+=`<i class="fog" style="left:${x}%;top:${y}%"></i>`});
+   P.pts.forEach(([x,y],w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open',t={lock:'fermée',done:'trophée gagné',now:'tu es ici',open:'ouverte'}[st];
+    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${t}">${st=='lock'?LOCK:w+1}<span class="nm">${PL[w]}</span></button>`})}
+  else P.pts.forEach(([x,y],i)=>{const l=cw*10+i+1,s=p.st[l]||0,st=l==c?'now':s>0?'done':open(l)||l<p.s0?'open':'lock';
+   h+=`<button class="pin ${st}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="Niveau ${l}, ${st=='lock'?'verrouillé':s+' étoiles sur 3'}">${st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
+  const b=mode=='world'?P.pts[cl((c-1)/10|0,0,9)]:focusPt();h+=`<div id="buddy" style="left:${b[0]}%;top:${b[1]-4}%">${draw(p.fav)}</div>`;
+  $('pins').innerHTML=h;const f=focusPt();place(f[0],f[1],snap)};
+ {const P=$('pic');P.onpointerdown=e=>{pdrag={x:e.clientX,y:e.clientY,sx:stg.x,sy:stg.y};moved=false};
+  P.onpointermove=e=>{if(!pdrag)return;const dx=e.clientX-pdrag.x,dy=e.clientY-pdrag.y;if(!moved&&Math.hypot(dx,dy)<8)return;moved=true;try{P.setPointerCapture(e.pointerId)}catch(x){}
+   const W=P.clientWidth,H=P.clientHeight;stg.x=cl(pdrag.sx+dx,W-stg.w,0);stg.y=cl(pdrag.sy+dy,H-stg.h-($('hud').offsetHeight||0)*.8,0);const S=$('stage');S.style.transition='none';S.style.transform=`translate(${stg.x}px,${stg.y}px)`};
+  P.onpointerup=P.onpointercancel=()=>{pdrag=null};
+  P.onclick=e=>{if(moved){moved=false;return}const b=e.target.closest('.pin');if(!b)return;
+   if(b.dataset.w!=null){const w=+b.dataset.w;sel=w;label();if(famOpen(w))enter(w);else paint()}
+   else{const l=+b.dataset.l;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${cur()}.`}};
+  new ResizeObserver(()=>{if(!P.hidden){const f=focusPt();place(f[0],f[1],true)}}).observe(P)}
  const load=()=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=async()=>{try{T=window.THREE;
    G={box:new T.BoxGeometry(1,1,1),cyl:new T.CylinderGeometry(1,1,1,9),cone:new T.ConeGeometry(1,1,7),roof:new T.ConeGeometry(1,1,4),ball:new T.SphereGeometry(1,8,6),ico:new T.IcosahedronGeometry(1,0),dome:new T.SphereGeometry(1,10,5,0,6.2832,0,1.5708),rock:new T.DodecahedronGeometry(1,0),tor:new T.TorusGeometry(1,.34,6,14),arc:new T.TorusGeometry(1,.035,5,24,Math.PI),hook:new T.TorusGeometry(1,.3,6,10,Math.PI),frus:new T.CylinderGeometry(.38,1,1,9),prism:new T.CylinderGeometry(.62,.62,1,3)};
    G.prism.rotateZ(1.5708);G.prism.rotateX(1.5708);G.prism.rotateY(1.5708);for(const k in G)G[k]=G[k].index?G[k].toNonIndexed():G[k];for(const k in G)G[k].computeVertexNormals();
