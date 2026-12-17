@@ -22,9 +22,10 @@ Légende : [x] fait dans le prototype, [~] à améliorer, [ ] à faire.
     - [ ] Connexion hors de Claude : Compte parent facultatif pour retrouver la partie sur un autre appareil.
 - **Quête**
   - Carte 3D
-    - [x] Chemin : 100 pastilles reliées par des pointillés, du village (1) au château (100).
-    - [~] Contrées : 10 décors de 10 niveaux. Voir l’onglet Mondes.
-    - [x] Déplacement : Glisser la carte, ou flèches pour changer de contrée.
+    - [x] Carte du monde : Premier écran après le choix du joueur. Une île avec les 10 contrées, reliées par un chemin en pointillés. Les contrées fermées sont sous les nuages.
+    - [x] Vue de contrée : Un diorama par contrée avec ses 10 pastilles sur un chemin qui monte. Bouton Carte pour revenir à l’île.
+    - [~] Contrées : 10 décors de 10 niveaux, style diorama (facettes, ombres douces, lumière chaude). Voir l’onglet Mondes.
+    - [x] Déplacement : Toucher une contrée pour y entrer. Glisser pour se déplacer. Flèches pour changer de contrée, au doigt ou au clavier.
     - [x] Pastilles : Or : réussi. Rose : niveau actuel. Blanc : ouvert. Gris : verrouillé.
     - [ ] Images de référence : Refaire le style des décors selon les images fournies.
     - [ ] Passage de contrée : Courte animation à l’arrivée dans une nouvelle contrée.
@@ -89,7 +90,7 @@ Légende : [x] fait dans le prototype, [~] à améliorer, [ ] à faire.
 | 9 | Le volcan des monstres | 81-90 | Grandes × et ÷ | Monstres | 12 | Volcans, cristaux, petits monstres à un œil |
 | 10 | Le château ultime | 91-100 | Le grand mélange | Légendes | 14 | Montée finale, tourelles, grand château au sommet |
 
-Le chemin monte en continu et se termine au sommet du château. Un seul personnage (le compagnon) saute de pastille en pastille. La liste des niveaux reste accessible si la 3D ne fonctionne pas.
+Deux vues 3D. La carte du monde montre l’île entière : le village à l’avant, le château au centre, les autres contrées en spirale autour. Chaque contrée a son repère numéroté : rose pour la contrée en cours, or quand son trophée est gagné, gris avec un cadenas si elle est encore fermée. En entrant dans une contrée, on voit son diorama : 10 pastilles sur un chemin qui monte par paliers, avec rivière et cascades dans certaines contrées. Le compagnon saute de pastille en pastille. Style visé : rendu 3D « diorama » comme l’image d’inspiration du petit village ; le canyon sert d’exemple d’ambiance (lumière, détails). La liste des niveaux reste accessible si la 3D ne fonctionne pas.
 
 ## Règles des niveaux
 
