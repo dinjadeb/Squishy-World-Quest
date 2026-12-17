@@ -348,9 +348,10 @@ Un enregistrement par joueur :
 
 ## Images de référence
 
-À déposer dans `references/` :
+À déposer dans `references/`. Déjà fournies : `00`, `01` et `15`.
 
-- `references/01-village-a.jpg` : Le petit village
+- `references/00-carte-du-monde-a.jpg` : Carte du monde (disposition de l’île et des contrées ; inspiration seulement)
+- `references/01-village-a.jpg` : Le petit village (style visé pour tout le rendu 3D)
 - `references/02-foret-a.jpg` : La forêt moelleuse
 - `references/03-verger-a.jpg` : Le verger géant
 - `references/04-montagnes-a.jpg` : Les montagnes
@@ -364,7 +365,7 @@ Un enregistrement par joueur :
 - `references/12-squishies-a.jpg` : Style des squishies
 - `references/13-boutique-a.jpg` : Boutique
 - `references/14-jetons-a.jpg` : Jetons et trophées
-- `references/15-ambiance-a.jpg` : Ambiance générale et couleurs
+- `references/15-ambiance-a.jpg` : Ambiance générale et couleurs (canyon : exemple de lumière et de détails)
 
 ## Étapes proposées
 
