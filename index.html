@@ -241,10 +241,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121816"></script>
-<script src="langue.js?v=2026121816"></script>
-<script src="jeux.js?v=2026121816"></script>
-<script src="musique.js?v=2026121816"></script>
+<script src="langue-en.js?v=2026121817"></script>
+<script src="langue.js?v=2026121817"></script>
+<script src="jeux.js?v=2026121817"></script>
+<script src="musique.js?v=2026121817"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -721,6 +721,8 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  let uz=1,ukey='',frm={};
  const putS=snap=>{const P=$('pic'),W=P.clientWidth,H=P.clientHeight;
   stg.x=stg.w<=W?(W-stg.w)/2:cl(stg.x,W-stg.w,0);
+  /* image sans marge verticale (portrait) : le navigateur fait lui-même défiler la page au glisser vertical ; on garde le glisser horizontal et le pincement */
+  P.style.touchAction=frm.port&&stg.h<=frm.h+1?'pan-y':'none';
   if(frm.port)stg.y=stg.h<=frm.h?frm.top+(frm.h-stg.h)/2:cl(stg.y,frm.top+frm.h-stg.h,frm.top);else stg.y=cl(stg.y,Math.min(0,H-stg.h-($('hud').offsetHeight||0)*.8),0);
   const S=$('stage');S.style.transition=snap||calm?'none':'transform .5s ease,width .5s ease,height .5s ease';S.style.width=stg.w+'px';S.style.height=stg.h+'px';S.style.transform=`translate(${stg.x}px,${stg.y}px)`};
  const place=(fx,fy,snap)=>{const P=$('pic'),W=P.clientWidth,H=P.clientHeight,hero=$('hero'),hud=$('hud').offsetHeight||0;if(!W)return;
@@ -865,16 +867,16 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  {const P=$('pic'),pts=new Map;let pinch=null,scroll=0,tap=0;
   const rel=e=>{const r=P.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
   const two=()=>{const[a,b]=[...pts.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
-  P.onpointerdown=e=>{pts.set(e.pointerId,rel(e));if(pts.size==1){pdrag={x:e.clientX,y:e.clientY,ly:e.clientY,sx:stg.x,sy:stg.y};moved=false;scroll=0}
+  P.onpointerdown=e=>{pts.set(e.pointerId,rel(e));if(pts.size==1){pdrag={x:e.clientX,y:e.clientY,sx:stg.x,sy:stg.y};moved=false;scroll=0}
    else if(pts.size==2){const t=two();pinch={d0:t.d,uz0:uz};pdrag=null;moved=true;for(const id of pts.keys())try{P.setPointerCapture(id)}catch(x){}}};
   P.onpointermove=e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId),now=rel(e);pts.set(e.pointerId,now);
    if(pinch&&pts.size>=2){const t=two();zoomAt(pinch.uz0*t.d/pinch.d0,t.x,t.y);return}
    if(!pdrag)return;const dx=e.clientX-pdrag.x,dy=e.clientY-pdrag.y;if(!moved&&Math.hypot(dx,dy)<8)return;
-   if(!moved){moved=true;try{P.setPointerCapture(e.pointerId)}catch(x){}
+   if(!moved){moved=true;
     /* en portrait, glisser vers le haut ou le bas fait défiler la page quand l'image n'a pas de marge verticale */
-    scroll=e.pointerType!='mouse'&&frm.port&&stg.h<=frm.h+1&&Math.abs(dy)>Math.abs(dx)}
-   /* défilement de la page : mesuré par rapport à l'écran (la carte bouge avec la page, d'où les secousses avant) */
-   if(scroll){window.scrollBy(0,pdrag.ly-e.clientY);pdrag.ly=e.clientY;return}
+    scroll=e.pointerType!='mouse'&&frm.port&&stg.h<=frm.h+1&&Math.abs(dy)>Math.abs(dx);if(!scroll)try{P.setPointerCapture(e.pointerId)}catch(x){}}
+   /* défilement de la page : laissé au navigateur (touch-action:pan-y). Le faire en JavaScript emballait le défilement sur iPhone */
+   if(scroll)return;
    stg.x=pdrag.sx+dx;stg.y=pdrag.sy+dy;putS(true)};
   P.onpointerup=P.onpointercancel=e=>{pts.delete(e.pointerId);
    if(pinch){if(pts.size<2){pinch=null;const[r]=[...pts.values()];pdrag=r?{x:r.x+P.getBoundingClientRect().left,y:r.y+P.getBoundingClientRect().top,sx:stg.x,sy:stg.y}:null}return}
