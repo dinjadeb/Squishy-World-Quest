@@ -198,7 +198,10 @@ main{padding-bottom:70px}
 #gwrap{position:relative;width:var(--gw);aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:linear-gradient(#3b4bb8,#7c5cff);box-shadow:0 18px 40px #0006,inset 0 0 0 2px var(--edge)}
 #gcv{display:block;width:100%;height:100%;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #gintro{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:rgba(16,22,78,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#gintro[hidden]{display:none}
-#gico{font-size:64px;line-height:1}#ghow{max-width:30em}#gkeys{font-size:14px}#gintro .go{min-width:12em}
+#gico{font-size:64px;line-height:1}#ghow{max-width:30em}
+/* habiletés demandées par le mini-jeu : une barre par habileté */
+#gfac{display:grid;gap:5px;width:min(300px,100%);font-size:13px;font-weight:800}#gfac>div{display:grid;grid-template-columns:8.8em 1fr 3em;align-items:center;gap:8px;text-align:left}
+#gfac i{height:9px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;box-shadow:inset 0 1px 2px #0004}#gfac b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7c5cff,#ff6fd8)}#gfac small{text-align:right;opacity:.85}#gkeys{font-size:14px}#gintro .go{min-width:12em}
 #ops button:disabled{opacity:.4}.pin .ico{font-size:.95em;line-height:1}
 #done .wrap{max-width:620px;text-align:center;padding-top:26px}#done .card{display:grid;gap:14px;justify-items:center}#dpal{width:190px}#dstars{display:flex;gap:8px}#dstars svg{width:58px}
 </style>
@@ -206,7 +209,7 @@ main{padding-bottom:70px}
   <div id="qtop"><button class="alt" id="quit">Quitter</button><div class="bar"><i id="qbar"></i></div><b id="qn"></b></div>
   <div id="gbox"><div id="ghead"><span id="qlab"></span><span id="ghud" role="status"></span></div>
    <div id="gwrap"><canvas id="gcv" tabindex="0" aria-label="Zone de jeu"></canvas>
-    <div id="gintro"><div id="gico" aria-hidden="true"></div><h2 id="gname"></h2><p id="ghow"></p><p id="gkeys" class="soft"></p><button class="go" id="gstart">Jouer !</button></div></div></div>
+    <div id="gintro"><div id="gico" aria-hidden="true"></div><h2 id="gname"></h2><p id="ghow"></p><div id="gfac" role="list" aria-label="Habiletés demandées"></div><p id="gkeys" class="soft"></p><button class="go" id="gstart">Jouer !</button></div></div></div>
 </div></main>
 <main id="done" hidden><div class="wrap"><div class="card"><div id="dpal"></div><div id="dstars"></div><h1 id="dh"></h1><p id="dp"></p><p class="f" id="dt" style="font-size:30px"></p><div class="row" style="justify-content:center"><button class="go" id="dnext"></button><button class="alt" id="dagain">Recommencer</button><button class="alt" id="dshop">Boutique</button></div></div></div></main>
 
@@ -245,10 +248,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121828"></script>
-<script src="langue.js?v=2026121828"></script>
-<script src="jeux.js?v=2026121828"></script>
-<script src="musique.js?v=2026121828"></script>
+<script src="langue-en.js?v=2026121829"></script>
+<script src="langue.js?v=2026121829"></script>
+<script src="jeux.js?v=2026121829"></script>
+<script src="musique.js?v=2026121829"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -1016,10 +1019,11 @@ const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).leng
  $('ops').innerHTML=GN.map((x,w)=>`<button class="alt" data-o="${w}" aria-pressed="${w==op}" ${famOpen(w)?'':'disabled'}>${x.ico} ${x.nom}</button>`).join('');
  $('difs').innerHTML=DIF.map(([n,,m],i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n}</button>`).join('');
  $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?trad(', trophée gagné'):''}</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''}" aria-label="${trad`Niveau ${k}, ${s} étoiles sur 3`}">${k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
+const FAC=[['⚡',trad('Rapidité')],['🧠',trad('Mémoire')],['🎯',trad('Précision')],['🧩',trad('Logique')],['👀',trad('Observation')]];
 const begin=o=>{const w=o.l?(o.l-1)/10|0:o.op,t=o.l?(o.l-1)%10:DIF[o.dif][1];if(o.l)map.at(w);MINI.stop();q={...o,w,t};show('quiz')};
 const IMG={},sqImg=i=>SQIMG.has(i)?IMG[i]||(IMG[i]=Object.assign(new Image,{src:`img/sq/${String(i+1).padStart(3,'0')}.webp`})):null;
 const ask=()=>{if(!q||q.w==null)return show('play');MINI.stop();const G=GN[q.w];$('qlab').textContent=(q.l?trad`Niveau ${q.l}`:trad`Entraînement, ${DIF[q.dif][0].toLowerCase()}`)+' · '+G.nom;$('qn').textContent='';$('ghud').textContent='';$('qbar').style.width='0%';
- $('gico').textContent=G.ico;$('gname').textContent=G.nom;$('ghow').textContent=G.how;$('gkeys').textContent=G.keys;$('gintro').hidden=false;$('gstart').focus({preventScroll:true});
+ $('gico').textContent=G.ico;$('gname').textContent=G.nom;$('ghow').textContent=G.how;$('gfac').innerHTML=FAC.map((f,i)=>{const v=G.fa?G.fa[i]:0;return`<div role="listitem" aria-label="${f[1]} ${v} %"><span>${f[0]} ${f[1]}</span><i><b style="width:${v}%"></b></i><small>${v} %</small></div>`}).join('');$('gkeys').textContent=G.keys;$('gintro').hidden=false;$('gstart').focus({preventScroll:true});
  const cv=$('gcv'),c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height)};
 const playGame=()=>{if(!q)return;const p=me();$('gintro').hidden=true;
  MINI.run($('gcv'),q.w,q.t,{pool:SQ.filter(s=>famOpen(s.w)).map(s=>s.i),all:SQ.map(s=>s.i),fav:p.fav,fam:FAM,info:i=>SQ[i],name:i=>SQ[i].n,img:sqImg,mute:()=>store.mute,

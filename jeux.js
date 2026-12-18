@@ -365,16 +365,16 @@ function fusion(K){const{t,g}=K,L=30,RW=W-30,B=H-20,TOP=132,RS=[13,18,24,31,39,4
    K.txt('Suivante',W-54,22,12,'#fff');jelly(W-54,48,12,nx)}}}
 
 const GAMES=[
- {nom:'Le Bain moussant',ico:'🛁',genre:'Adresse',how:'Des squishies tout sales sautent hors du bain. Frotte-les vite (doigt ou souris) pour les laver avant qu’ils retombent. Ne touche pas la boue ni le petit crabe pinceur !',keys:'Clavier : maintiens Espace pour frotter.',make:bain},
- {nom:'Le Distributeur de friandises',ico:'🍓',genre:'Mémoire',how:'Un squishy passe sa commande. Retiens les ingrédients, puis touche-les dans le même ordre avant la fin du chrono.',keys:'Clavier : touches 1 à 8.',make:friand},
- {nom:'L’Attrape-squishy',ico:'🧸',genre:'Timing',how:'La pince se balance au-dessus du nid. Touche l’écran au bon moment pour attraper les jetons et les œufs. Évite les rochers !',keys:'Clavier : Espace pour lâcher la pince.',make:pince},
- {nom:'Le Memory express',ico:'🃏',genre:'Observation',how:'Les cartes se montrent 2 secondes, puis se cachent. Retrouve toutes les paires de squishies avant la fin du temps.',keys:'Clavier : flèches pour choisir, Espace pour retourner.',make:memo},
- {nom:'Le Tri de la nurserie',ico:'🧺',genre:'Logique',how:'Des bébés squishies arrivent. Glisse chacun vers le bon panier (à gauche ou à droite) selon ce qui est écrit sur les paniers.',keys:'Clavier : flèches gauche et droite.',make:tri},
- {nom:'L’Éclosion rythmée',ico:'🥚',genre:'Précision',how:'Des cercles se referment sur l’œuf. Touche l’écran pile quand un cercle touche l’œuf : trois bons coups et il éclot !',keys:'Clavier : Espace.',make:eclo},
- {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre squishies chantent chacun une note. Écoute la suite, puis répète-la. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',make:simon},
- {nom:'Le Saut de nuage',ico:'☁️',genre:'Arcade',how:'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.',keys:'Clavier : maintiens puis relâche Espace.',make:saut},
- {nom:'Le Labyrinthe glissant',ico:'🧊',genre:'Puzzle',how:'Sur la glace, ton squishy glisse jusqu’au prochain obstacle. Fais-le arriver au coffre avant d’avoir épuisé tes coups.',keys:'Clavier : flèches.',make:glisse},
- {nom:'La Fusion de gelées',ico:'🍮',genre:'Puzzle',how:'Lâche des gelées dans le bocal. Deux gelées pareilles qui se touchent fusionnent. Atteins le score sans faire déborder le bocal !',keys:'Clavier : flèches pour viser, Espace pour lâcher.',make:fusion}];
+ {nom:'Le Bain moussant',ico:'🛁',genre:'Adresse',how:'Des squishies tout sales sautent hors du bain. Frotte-les vite (doigt ou souris) pour les laver avant qu’ils retombent. Ne touche pas la boue ni le petit crabe pinceur !',keys:'Clavier : maintiens Espace pour frotter.',fa:[85,5,50,10,60],make:bain},
+ {nom:'Le Distributeur de friandises',ico:'🍓',genre:'Mémoire',how:'Un squishy passe sa commande. Retiens les ingrédients, puis touche-les dans le même ordre avant la fin du chrono.',keys:'Clavier : touches 1 à 8.',fa:[50,95,20,15,50],make:friand},
+ {nom:'L’Attrape-squishy',ico:'🧸',genre:'Timing',how:'La pince se balance au-dessus du panier. Touche l’écran au bon moment pour attraper les jetons et les œufs. Évite les rochers ! En moyen et difficile, ils se cachent dans la paille.',keys:'Clavier : Espace pour lâcher la pince.',fa:[30,5,90,20,60],make:pince},
+ {nom:'Le Memory express',ico:'🃏',genre:'Observation',how:'Les cartes se montrent 2 secondes, puis se cachent. Retrouve toutes les paires de squishies avant la fin du temps.',keys:'Clavier : flèches pour choisir, Espace pour retourner.',fa:[40,95,10,20,85],make:memo},
+ {nom:'Le Tri de la nurserie',ico:'🧺',genre:'Logique',how:'Des bébés squishies arrivent. Glisse chacun vers le bon panier (à gauche ou à droite) selon ce qui est écrit sur les paniers.',keys:'Clavier : flèches gauche et droite.',fa:[75,15,20,85,55],make:tri},
+ {nom:'L’Éclosion rythmée',ico:'🥚',genre:'Précision',how:'Des cercles se referment sur l’œuf. Touche l’écran pile quand un cercle touche l’œuf : trois bons coups et il éclot !',keys:'Clavier : Espace.',fa:[40,5,95,5,50],make:eclo},
+ {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre squishies chantent chacun une note. Écoute la suite, puis répète-la. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',fa:[20,95,45,15,40],make:simon},
+ {nom:'Le Saut de nuage',ico:'☁️',genre:'Arcade',how:'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.',keys:'Clavier : maintiens puis relâche Espace.',fa:[30,5,90,15,60],make:saut},
+ {nom:'Le Labyrinthe glissant',ico:'🧊',genre:'Puzzle',how:'Sur la glace, ton squishy glisse jusqu’au prochain obstacle. Fais-le arriver au coffre avant d’avoir épuisé tes coups.',keys:'Clavier : flèches.',fa:[10,35,10,95,70],make:glisse},
+ {nom:'La Fusion de gelées',ico:'🍮',genre:'Puzzle',how:'Lâche des gelées dans le bocal. Deux gelées pareilles qui se touchent fusionnent. Atteins le score sans faire déborder le bocal !',keys:'Clavier : flèches pour viser, Espace pour lâcher.',fa:[30,20,65,80,60],make:fusion}];
 GAMES.forEach(x=>{x.nom=trad(x.nom);x.how=trad(x.how);x.keys=trad(x.keys);x.genre=trad(x.genre)});
 
 /* ---------- moteur commun ---------- */
