@@ -197,10 +197,12 @@ main{padding-bottom:70px}
 #ghead{width:var(--gw);display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-weight:800;font-size:15px}#qlab{color:var(--soft)}
 #gwrap{position:relative;width:var(--gw);aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:linear-gradient(#3b4bb8,#7c5cff);box-shadow:0 18px 40px #0006,inset 0 0 0 2px var(--edge)}
 #gcv{display:block;width:100%;height:100%;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#gintro{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:rgba(16,22,78,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#gintro[hidden]{display:none}
-#gico{font-size:64px;line-height:1}#ghow{max-width:30em}
+#gintro{position:absolute;inset:0;display:grid;align-content:safe center;justify-items:center;gap:8px;padding:16px 20px;overflow-y:auto;text-align:center;background:rgba(16,22,78,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#gintro[hidden]{display:none}
+#gico{font-size:64px;line-height:1}
+/* icônes 3D des mini-jeux */
+img.gi{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.42em;object-fit:contain;-webkit-user-drag:none;filter:drop-shadow(0 2px 3px #0005)}img.gi.big{width:84px;height:84px;vertical-align:0}.pin .ico img.gi{width:1.9em;height:1.9em;vertical-align:middle}#ghow{max-width:30em;font-size:.94em;line-height:1.4}
 /* habiletés demandées par le mini-jeu : une barre par habileté */
-#gfac{display:grid;gap:5px;width:min(300px,100%);font-size:13px;font-weight:800}#gfac>div{display:grid;grid-template-columns:8.8em 1fr 3em;align-items:center;gap:8px;text-align:left}
+#gfac{display:grid;gap:3px;width:min(300px,100%);font-size:13px;font-weight:800}#gfac>div{display:grid;grid-template-columns:8.8em 1fr 3em;align-items:center;gap:8px;text-align:left}
 #gfac i{height:9px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;box-shadow:inset 0 1px 2px #0004}#gfac b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7c5cff,#ff6fd8)}#gfac small{text-align:right;opacity:.85}#gkeys{font-size:14px}#gintro .go{min-width:12em}
 #ops button:disabled{opacity:.4}.pin .ico{font-size:.95em;line-height:1}
 #done .wrap{max-width:620px;text-align:center;padding-top:26px}#done .card{display:grid;gap:14px;justify-items:center}#dpal{width:190px}#dstars{display:flex;gap:8px}#dstars svg{width:58px}
@@ -248,10 +250,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121829"></script>
-<script src="langue.js?v=2026121829"></script>
-<script src="jeux.js?v=2026121829"></script>
-<script src="musique.js?v=2026121829"></script>
+<script src="langue-en.js?v=2026121831"></script>
+<script src="langue.js?v=2026121831"></script>
+<script src="jeux.js?v=2026121831"></script>
+<script src="musique.js?v=2026121831"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -508,6 +510,8 @@ const cup=(c,on)=>`<svg viewBox="0 0 60 64" aria-hidden="true">${on?L('M14 12Q2 
 /* ---------- mini-jeux (jeux.js) ----------
    Un mini-jeu par contrée. Niveau l : contrée (l-1)/10, difficulté (l-1)%10.
    Score de 0 à 1 : 90 % = 3 étoiles, 70 % = 2, 50 % = 1. Jetons = BASE de la contrée × score. */
+/* icône 3D d'un mini-jeu (img/jeux/ico/j01 à j10) ; l'émoji de jeux.js reste en secours si l'image manque */
+const GI=(w,c='gi')=>`<img class="${c}" src="img/jeux/ico/j${String(w+1).padStart(2,'0')}.webp" alt="" draggable="false" onerror="this.replaceWith(document.createTextNode('${MINI.games[w].ico}'))">`;
 const GN=MINI.games,WN=GN.map(x=>x.ico+' '+x.nom),BASE=[25,35,55,50,60,70,80,85,130,110],DIF=[[trad('Facile'),1,.6],[trad('Moyen'),5,.8],[trad('Difficile'),8,1]];
 const PL=['Le petit village','La forêt moelleuse','Le verger géant','Les montagnes','La contrée des bonbons','Le lagon','Le jardin des champignons','Les îles de nuages','Le volcan des monstres','Le château ultime'].map(x=>trad(x));
 /* ---------- joueurs et sauvegarde ---------- */
@@ -706,7 +710,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  /* textes autour de la carte : bandeau du haut et bouton du bas */
  const goalIn=w=>{const p=me(),c=cur();if(c>w*10&&c<=w*10+10)return c;for(let l=w*10+1;l<=w*10+10;l++)if(!p.st[l]&&(open(l)||l<p.s0))return l;return w*10+1};
  const label=()=>{const p=me();if(!p)return;const W=mode=='world',w=W?sel:cw,ok=famOpen(w);$('mWorld').hidden=W||!ready3;$('mPrev').disabled=w==0;$('mNext').disabled=w==9;
-  $('plN').textContent=PL[w];$('plS').textContent=W&&!ok?trad('Encore dans les nuages'):`${GN[w].ico} ${GN[w].nom}`;
+  $('plN').textContent=PL[w];$('plS').innerHTML=W&&!ok?trad('Encore dans les nuages'):`${GI(w)} ${GN[w].nom}`;
   const b=$('next'),n=Array.from({length:10},(_,j)=>p.st[w*10+j+1]>0).filter(Boolean).length;
   if(!ready3){b.textContent=trad`Jouer le niveau ${cur()}`;b.dataset.l=cur();delete b.dataset.w;b.disabled=false;return}
   if(W){delete b.dataset.l;b.dataset.w=w;b.disabled=!ok;b.textContent=ok?trad`Entrer : ${PL[w]}`:trad('Contrée encore fermée');$('hiSub').textContent=ok?(n>1?trad`Niveaux ${w*10+1} à ${w*10+10} : ${n} réussis sur 10. Touche une contrée pour y aller.`:trad`Niveaux ${w*10+1} à ${w*10+10} : ${n} réussi sur 10. Touche une contrée pour y aller.`):trad('Réussis les niveaux d’avant pour chasser les nuages de cette contrée.');
@@ -866,7 +870,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  const paint=snap=>{const P=pic();$('pic').hidden=!P;el.style.visibility=P?'hidden':'';if(!P){$('hero').classList.remove('port');$('hero').style.height='';return}const img=$('picImg');if(!img.src.endsWith(P.src))img.src=P.src;const p=me(),c=cur();let h='';
   if(mode=='world'){P.pts.forEach(([x,y],w)=>{if(!famOpen(w))h+=`<i class="fog" style="left:${x}%;top:${y}%"></i>`});
    P.pts.forEach(([x,y],w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open',t_={lock:trad('fermée'),done:trad('trophée gagné'),now:trad('tu es ici'),open:trad('ouverte')}[st];
-    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t_}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GN[w].ico}</span>`}<span class="nm">${PL[w]}</span></button>`})}
+    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t_}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GI(w)}</span>`}<span class="nm">${PL[w]}</span></button>`})}
   else P.pts.forEach(([x,y],i)=>{const l=cw*10+i+1,s=p.st[l]||0,st=l==c?'now':s>0?'done':open(l)||l<p.s0?'open':'lock';
    h+=`<button class="pin ${st}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="${st=='lock'?trad`Niveau ${l}, verrouillé`:trad`Niveau ${l}, ${s} étoiles sur 3`}">${st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
   const b=mode=='world'?P.pts[cl((c-1)/10|0,0,9)]:focusPt();h+=`<div id="buddy" style="left:${b[0]}%;top:${b[1]-4}%">${draw(p.fav)}</div>`;
@@ -1016,14 +1020,14 @@ const plist=()=>{const n=live().length;if(!n&&hStep=='liste')hStep='choix';$('cO
 const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).length;$('pal').innerHTML=draw(p.fav);$('hi').textContent=trad`Salut ${p.n} !`;
  $('hiSub').textContent=all==100?trad('Les 100 niveaux sont réussis. Rejoue pour gagner des jetons !'):all>1?trad`${SQ[p.fav].n} t’attend. ${all} niveaux réussis sur 100.`:trad`${SQ[p.fav].n} t’attend. ${all} niveau réussi sur 100.`;$('next').textContent=trad`Jouer le niveau ${l}`;$('next').dataset.l=l;map.sync();map.fx();
  if(!famOpen(op))op=0;
- $('ops').innerHTML=GN.map((x,w)=>`<button class="alt" data-o="${w}" aria-pressed="${w==op}" ${famOpen(w)?'':'disabled'}>${x.ico} ${x.nom}</button>`).join('');
+ $('ops').innerHTML=GN.map((x,w)=>`<button class="alt" data-o="${w}" aria-pressed="${w==op}" ${famOpen(w)?'':'disabled'}>${GI(w)} ${x.nom}</button>`).join('');
  $('difs').innerHTML=DIF.map(([n,,m],i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n}</button>`).join('');
  $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?trad(', trophée gagné'):''}</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''}" aria-label="${trad`Niveau ${k}, ${s} étoiles sur 3`}">${k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
 const FAC=[['⚡',trad('Rapidité')],['🧠',trad('Mémoire')],['🎯',trad('Précision')],['🧩',trad('Logique')],['👀',trad('Observation')]];
 const begin=o=>{const w=o.l?(o.l-1)/10|0:o.op,t=o.l?(o.l-1)%10:DIF[o.dif][1];if(o.l)map.at(w);MINI.stop();q={...o,w,t};show('quiz')};
 const IMG={},sqImg=i=>SQIMG.has(i)?IMG[i]||(IMG[i]=Object.assign(new Image,{src:`img/sq/${String(i+1).padStart(3,'0')}.webp`})):null;
 const ask=()=>{if(!q||q.w==null)return show('play');MINI.stop();const G=GN[q.w];$('qlab').textContent=(q.l?trad`Niveau ${q.l}`:trad`Entraînement, ${DIF[q.dif][0].toLowerCase()}`)+' · '+G.nom;$('qn').textContent='';$('ghud').textContent='';$('qbar').style.width='0%';
- $('gico').textContent=G.ico;$('gname').textContent=G.nom;$('ghow').textContent=G.how;$('gfac').innerHTML=FAC.map((f,i)=>{const v=G.fa?G.fa[i]:0;return`<div role="listitem" aria-label="${f[1]} ${v} %"><span>${f[0]} ${f[1]}</span><i><b style="width:${v}%"></b></i><small>${v} %</small></div>`}).join('');$('gkeys').textContent=G.keys;$('gintro').hidden=false;$('gstart').focus({preventScroll:true});
+ $('gico').innerHTML=GI(q.w,'gi big');$('gname').textContent=G.nom;$('ghow').textContent=G.how;$('gfac').innerHTML=FAC.map((f,i)=>{const v=G.fa?G.fa[i]:0;return`<div role="listitem" aria-label="${f[1]} ${v} %"><span>${f[0]} ${f[1]}</span><i><b style="width:${v}%"></b></i><small>${v} %</small></div>`}).join('');$('gkeys').textContent=G.keys;$('gintro').hidden=false;$('gstart').focus({preventScroll:true});
  const cv=$('gcv'),c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height)};
 const playGame=()=>{if(!q)return;const p=me();$('gintro').hidden=true;
  MINI.run($('gcv'),q.w,q.t,{pool:SQ.filter(s=>famOpen(s.w)).map(s=>s.i),all:SQ.map(s=>s.i),fav:p.fav,fam:FAM,info:i=>SQ[i],name:i=>SQ[i].n,img:sqImg,mute:()=>store.mute,
@@ -1051,8 +1055,8 @@ let rkW=0;
 const rkRow=(x,i,pt,sub)=>`<li class="${x.id==store.cur?'me':''}"><span class="n">${i+1}</span>${dressed(x.fav,x.acc)}<span><b>${esc(x.n)}</b><small>${sub}</small></span><span class="pt">${pt}</span></li>`;
 const rank=()=>{const ps=live(),stars=x=>Object.values(x.st).reduce((a,b)=>a+b,0),tr=x=>FAM.filter((_,w)=>Array.from({length:10},(_,j)=>x.st[w*10+j+1]>0).every(Boolean)).length;
  $('rkAll').innerHTML=ps.map(x=>({x,s:stars(x),t:tr(x)})).sort((a,b)=>b.s-a.s||b.t-a.t||b.x.ow.length-a.x.ow.length).map(({x,s,t},i)=>rkRow(x,i,s+' ★',(t>1?trad`${t} trophées`:trad`${t} trophée`)+', '+(x.ow.length>1?trad`${x.ow.length} squishies`:trad`${x.ow.length} squishy`))).join('');
- $('rkG').innerHTML=GN.map((g,w)=>`<button class="alt" data-w="${w}" aria-pressed="${w==rkW}" aria-label="${g.nom}" title="${g.nom}">${g.ico}</button>`).join('');
- $('rkT').textContent=GN[rkW].ico+' '+GN[rkW].nom;const l=ps.filter(x=>x.best?.[rkW]).sort((a,b)=>b.best[rkW].p-a.best[rkW].p);
+ $('rkG').innerHTML=GN.map((g,w)=>`<button class="alt" data-w="${w}" aria-pressed="${w==rkW}" aria-label="${g.nom}" title="${g.nom}">${GI(w)}</button>`).join('');
+ $('rkT').innerHTML=GI(rkW)+' '+GN[rkW].nom;const l=ps.filter(x=>x.best?.[rkW]).sort((a,b)=>b.best[rkW].p-a.best[rkW].p);
  $('rkL').innerHTML=l.length?l.map((x,i)=>{const r=x.best[rkW];return rkRow(x,i,r.p+' '+trad('pts'),trad`${r.f} %, difficulté ${r.t+1} sur 10`)}).join(''):`<li style="display:block"><span class="vide">${trad('Personne n’a encore joué à ce mini-jeu. Sois le premier !')}</span></li>`};
 let sel=0,essai=null;
 const avatar=()=>{const p=me(),acc=[...(p.acc||[])];if(essai&&!acc.includes(essai))acc.push(essai);$('avBig').innerHTML=dressed(p.fav,acc);
