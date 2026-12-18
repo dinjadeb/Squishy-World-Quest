@@ -150,37 +150,45 @@ function friand(K){const{t,g}=K,R=8,n=t<3?6:8,bw=78,bh=80,x0=(W-4*bw-24)/2,y0=H-
     ing(k,b.x+bw/2,b.y+bh/2-11,40,bo);K.txt(ING[k][0],b.x+bw/2,b.y+bh-12,13,'#6a3a5a','center','800');K.txt(String(k+1),b.x+12,b.y+12,12,'#8a5a8a','center','800')}}}}
 
 /* ===================== 3. L'Attrape-squishy ===================== */
-function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,belt=t<2?0:12+t*7,pR=.16+t*.035,GY=372;
+function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,cache=t>=2,pR=.16+t*.035,GY=372;
  let ph=0,x=W/2,st='move',cy=92,tries=0,pts=0,held=null,show=0;
  const mk=()=>{const r=Math.random();return r<pR?'rock':r<pR+.24?'egg':'coin'};
- const sl=Array.from({length:6},(_,k)=>({x:k*70+35,k:mk(),re:0,v:k%2}));
+ /* 6 places fixes dans la paille. Dès le niveau moyen, les objets s'enfoncent dans la paille et ressortent au hasard (h : 0 caché, 1 sorti) :
+    on ne peut attraper qu'un objet bien sorti. Avant : les objets glissaient de gauche à droite, par-dessus le panier. */
+ const vis=()=>Math.max(1.3,3.4-t*.18)+Math.random()*1.4,cach=()=>.5+Math.random()*.9;
+ const sl=Array.from({length:6},(_,k)=>({x:k*58+35,k:mk(),re:0,v:k%2,h:1,up:true,tm:cache?.6+Math.random()*3:0}));
  /* décor du verger géant et objets en images (dessins de secours tant qu'elles chargent) */
- const I={fond:img('pince-fond'),po:img('pince-ouverte'),pf:img('pince-fermee'),coin:img('jeton'),egg:img('oeuf'),rock:[img('rocher-1'),img('rocher-2')],pomme:img('pomme'),poire:img('poire')};
+ const RIM0=416,RIMC=-34;/* haut du bord avant du panier dans l'image de fond */
+ const I={fond:img('pince-fond'),po:img('pince-ouverte'),pf:img('pince-fermee'),coin:img('jeton'),egg:img('oeuf'),rock:[img('rocher-1'),img('rocher-2')],};
  const pic=(im,x,y,s,rot=0)=>{if(!okI(im))return false;const k=s/Math.max(im.naturalWidth,im.naturalHeight);g.save();g.translate(x,y);if(rot)g.rotate(rot);g.drawImage(im,-im.naturalWidth*k/2,-im.naturalHeight*k/2,im.naturalWidth*k,im.naturalHeight*k);g.restore();return true};
  const drop=()=>{if(st=='move'&&!K.over){st='down';K.sfx.whoosh()}};
  return{
   update(dt){if(st=='move'){ph+=dt*sp;x=W/2+(W/2-42)*Math.sin(ph)}
-   for(const s of sl){s.x+=belt*dt;if(s.x>W+35)s.x-=420;if(!s.k&&(s.re-=dt)<=0)s.k=mk()}
-   if(st=='down'){cy+=430*dt;if(cy>=GY-40){cy=GY-40;let b=null;for(const s of sl)if(s.k&&Math.abs(s.x-x)<26&&(!b||Math.abs(s.x-x)<Math.abs(b.x-x)))b=s;if(b){held=b.k;b.k=null;b.re=1.2;K.sfx.tick()}st='up'}}
+   for(const s of sl){if(cache){if((s.tm-=dt)<=0){s.up=!s.up;s.tm=s.up?vis():cach();if(s.up&&(!s.k||Math.random()<.5)){s.k=mk();s.v=Math.random()<.5?0:1}}}
+    else if(!s.k&&(s.re-=dt)<=0){s.k=mk();s.h=0}
+    s.h+=((s.up?1:0)-s.h)*Math.min(1,dt*7)}
+   if(st=='down'){cy+=430*dt;if(cy>=GY-40){cy=GY-40;let b=null;for(const s of sl)if(s.k&&s.h>.6&&Math.abs(s.x-x)<26&&(!b||Math.abs(s.x-x)<Math.abs(b.x-x)))b=s;if(b){held=b.k;b.k=null;b.re=1.2;b.h=0;K.sfx.tick()}st='up'}}
    else if(st=='up'){cy-=360*dt;if(cy<=92){cy=92;st='move';tries++;
     if(held=='coin'){pts+=1;K.sfx.good();K.pop(x,140,'+1 jeton','#ffe680')}else if(held=='egg'){pts+=1.5;K.sfx.win();K.pop(x,140,'Un œuf !','#fff')}else if(held=='rock'){pts-=1;K.sfx.bad();K.pop(x,140,'Un rocher…','#ffb3c7')}else{K.sfx.bump();K.pop(x,140,'Raté','#ddd')}
     if(held&&held!='rock')K.burst(x,110,'#ffd23a',10,'star');held=null;if(tries>=TR)K.end(pts/TR)}}
    K.hud(trad`Essais : ${tries} / ${TR}`,trad`Points : ${pts}`);K.prog(tries/TR)},
   down:drop,key(k,d){if(d&&(k==' '||k=='Enter')){drop();return true}},
   draw(){const deco=okI(I.fond);
-   if(deco){g.drawImage(I.fond,0,0,W,H);pic(I.pomme,30,GY+62,40,-.2);pic(I.poire,74,GY+70,36,.15)}else{K.bg('#6a4cc9','#f6a6d8');g.fillStyle='#ffffff22';rr(g,14,40,W-28,H-56,26);g.fill();g.strokeStyle='#ffffff70';g.lineWidth=4;g.stroke();
+   if(deco)g.drawImage(I.fond,0,0,W,H);else{K.bg('#6a4cc9','#f6a6d8');g.fillStyle='#ffffff22';rr(g,14,40,W-28,H-56,26);g.fill();g.strokeStyle='#ffffff70';g.lineWidth=4;g.stroke();
    g.fillStyle='#3a2a7a';rr(g,20,52,W-40,14,7);g.fill();
    g.fillStyle='#6b4423';g.beginPath();g.ellipse(W/2,GY+34,W/2-10,46,0,0,TAU);g.fill();g.fillStyle='#8a5a30';g.beginPath();g.ellipse(W/2,GY+22,W/2-24,30,0,0,TAU);g.fill();
    g.strokeStyle='#b07a44';g.lineWidth=3;for(let i=0;i<14;i++){g.beginPath();const a=i*.45;g.moveTo(30+i*22,GY+10+Math.sin(a)*8);g.lineTo(60+i*22,GY+30+Math.cos(a)*8);g.stroke()}}
    const item=(k,ix,iy,v=0)=>{if(pic(k=='rock'?I.rock[v]:I[k],ix,iy,k=='coin'?36:k=='egg'?42:46))return;if(k=='coin')coin(g,ix,iy,16);else if(k=='egg'){g.fillStyle='#fff6e8';g.beginPath();g.ellipse(ix,iy-2,15,20,0,0,TAU);g.fill();g.fillStyle='#ffb3d1';[[-5,-6],[6,2],[-2,8]].forEach(([a,b])=>{g.beginPath();g.arc(ix+a,iy+b,3.2,0,TAU);g.fill()})}
     else{g.fillStyle='#7c7f8f';g.beginPath();g.moveTo(ix-18,iy+10);g.lineTo(ix-14,iy-8);g.lineTo(ix,iy-16);g.lineTo(ix+16,iy-6);g.lineTo(ix+18,iy+10);g.closePath();g.fill();g.fillStyle='#9ea2b4';g.beginPath();g.arc(ix-3,iy-6,5,0,TAU);g.fill()}};
-   for(const s of sl)if(s.k)item(s.k,s.x,GY+(s.k=='egg'?-4:0),s.v);
+   /* objets dans la paille ; le bord avant du panier est redessiné par-dessus : ils ont l'air dedans, et s'y enfoncent */
+   for(const s of sl)if(s.k&&s.h>.02)item(s.k,s.x,GY+20+(s.k=='egg'?-4:0)+(1-s.h)*52,s.v);
+   if(deco){g.save();g.beginPath();g.moveTo(0,H);for(let i=0;i<=24;i++){const px=i/24*W,u=px/W*2-1;g.lineTo(px,RIM0+RIMC*u*u)}g.lineTo(W,H);g.closePath();g.clip();g.drawImage(I.fond,0,0,W,H);g.restore()}
    g.strokeStyle=deco?'#6a5a7a':'#d8d8e8';g.lineWidth=3;g.beginPath();g.moveTo(x,deco?70:60);g.lineTo(x,cy-12);g.stroke();
    const open=st=='down'?1:st=='up'?.15:.7;
    /* pince en image : ouverte en descendant et au repos, fermée en remontant ; l'objet attrapé est entre ses bras */
    if(okI(I.po)&&okI(I.pf)){if(held)item(held,x,cy+44);const im=st=='up'?I.pf:I.po,h=64,w=im.naturalWidth*h/im.naturalHeight;g.drawImage(im,x-w/2,cy-14,w,h)}else{g.fillStyle='#c4c8dc';rr(g,x-16,cy-10,32,16,6);g.fill();g.strokeStyle='#9aa0bc';g.lineWidth=5;g.lineCap='round';
    [-1,1].forEach(d=>{g.beginPath();g.moveTo(x+d*10,cy+4);g.quadraticCurveTo(x+d*(14+open*14),cy+20,x+d*(6+open*8),cy+36);g.stroke()});
-   if(held)item(held,x,cy+30)}K.sq(K.fav,W-40,H-34,60,{sy:1+Math.sin(K.time*4)*.04});
+   if(held)item(held,x,cy+30)}if(!deco)K.sq(K.fav,W-40,H-34,60,{sy:1+Math.sin(K.time*4)*.04});
    g.setLineDash([4,6]);g.strokeStyle='#ffffff50';g.lineWidth=2;g.beginPath();g.moveTo(x,cy+40);g.lineTo(x,GY-20);g.stroke();g.setLineDash([])}}}
 
 /* ===================== 4. Le Memory express ===================== */
