@@ -103,6 +103,21 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-we
 #logo{display:block;width:min(100%,460px);height:auto;margin:-10px auto 4px;filter:drop-shadow(0 12px 24px #0006)}#hello h1{font-size:clamp(22px,3.4vw,34px);text-align:center}
 @media(max-width:760px){#brand img{height:clamp(32px,10.5vw,44px)}#logo{width:min(92%,380px);margin-top:-14px}#hello .wrap{grid-template-columns:minmax(0,1fr)}#pile{order:1;grid-template-columns:repeat(6,minmax(0,1fr))}#pile button:nth-child(n+13){display:none}}
 </style>
+<style>
+#intro{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;text-align:center}
+#intro .in{display:grid;gap:18px;justify-items:center;max-width:640px}
+#intro img{width:min(92vw,560px);height:auto;filter:drop-shadow(0 14px 28px #0006)}
+#intro h1{font-size:clamp(24px,5.4vw,38px);line-height:1.15}
+#intro .go{font-size:clamp(19px,4.6vw,24px);padding:16px 34px;min-height:58px}
+.langs{display:flex;gap:6px;justify-content:center}.langs button{min-height:44px;padding:6px 14px;border-radius:14px;font-weight:800;opacity:.75}.langs button[aria-pressed=true]{opacity:1;outline:2px solid #fff}
+@media(prefers-reduced-motion:no-preference){#intro img{animation:flotte 3.2s ease-in-out infinite alternate}@keyframes flotte{to{transform:translateY(-10px)}}}
+</style>
+<main id="intro" hidden><div class="in">
+  <img src="img/logo.webp" alt="Squishy World Quest" width="760" height="591">
+  <h1>Joue, gagne des jetons, adopte 100 squishies</h1>
+  <button class="go" id="begin">Débuter l’aventure</button>
+  <div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div>
+</div></main>
 <main id="hello" hidden><div class="wrap">
   <div>
     <img id="logo" src="img/logo.webp" alt="Squishy World Quest" width="760" height="591">
@@ -220,10 +235,12 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
   <section class="card" style="margin-bottom:28px"><h2>Trophées</h2><p class="soft">Un trophée par contrée, quand ses 10 niveaux sont réussis.</p><div id="trs"></div></section><div id="collL"></div></div></main>
 
 <dialog id="dlg" aria-labelledby="dN"><div id="box"><button id="big" aria-label="Presser"></button><h2 id="dN"></h2><p id="dD" class="soft"></p><p id="dM" role="status"></p><div class="row" style="justify-content:center"><button class="go" id="dB"></button><button class="alt" id="dX">Fermer</button></div></div></dialog>
-<dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
+<dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="jeux.js?v=2026121807"></script>
+<script src="langue-en.js?v=2026121810"></script>
+<script src="langue.js?v=2026121810"></script>
+<script src="jeux.js?v=2026121810"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -330,7 +347,7 @@ scr:(a,b)=>`<rect x="26" y="46" width="68" height="42" rx="13" fill="${b}"/>`,
 king:()=>P('M34 34L28 6L46 18L60 0L74 18L92 6L86 34Q60 42 34 34Z','#ffc21a')+E(60,26,4,4,'#e3173e')+E(44,27,3,3,'#2d8cf0')+E(76,27,3,3,'#2d8cf0'),
 flam:(a,b)=>P('M60 34Q40 22 48 4Q56 12 60 -4Q72 8 70 16Q78 12 78 4Q88 22 60 34Z',b),
 stars:(a,b)=>[[16,28,6],[102,22,8],[108,88,5],[10,92,5]].map(([x,y,r])=>P(`M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z`,b)).join('')};
-const TX=['Lisse','Gel','Pailleté','Marbré','À pois','Duveteux','Nacré','Nervuré','Granité','Alvéolé'];
+const TX=['Lisse','Gel','Pailleté','Marbré','À pois','Duveteux','Nacré','Nervuré','Granité','Alvéolé'].map(x=>trad(x));
 const tex=(t,a,b,d)=>{const w='#ffffff';let s='',i;
  if(t==1)for(i=0;i<11;i++)s+=E(12+i*41%98,30+i*29%78,2+i%4*1.6,2+i%4*1.6,'#fff5',`stroke="#fffb" stroke-width="1"`);
  if(t==2)for(i=0;i<46;i++)s+=`<rect x="${6+i*37%108}" y="${16+i*53%92}" width="${2+i%3}" height="${2+i%3}" transform="rotate(${i*31} ${6+i*37%108} ${16+i*53%92})" fill="${[w,'#ffe45c',b][i%3]}"/>`;
@@ -353,7 +370,7 @@ const face=f=>{const e=+f[0],m=+f[1];let s='';
  if(m==2)s+=E(0,12,3,4,K);if(m==3)s+=L('M-8 9Q-4 15 0 9Q4 15 8 9',K,2.8);
  if(m==4)s+=L('M-7 9Q0 15 7 9',K,3)+P('M0 12Q8 11 6 18Q2 22 0 12Z','#ff7d9b');
  return s+(e<5?E(-28,10,5.5,3.6,'#ff5f8a','opacity=".5"')+E(28,10,5.5,3.6,'#ff5f8a','opacity=".5"'):'')};
-const FAM=['Dumplings','Mochis','Fruits','Animaux','Pâtisserie','Océan','Jardin','Ciel','Monstres','Légendes'];
+const FAM=['Dumplings','Mochis','Fruits','Animaux','Pâtisserie','Océan','Jardin','Ciel','Monstres','Légendes'].map(x=>trad(x));
 /* nom | corps | couleur | couleur 2 | derrière | devant | visage (yeux, bouche) */
 const RAW=`Ravi|gyoza|#ffe3c2|#f2a65a|_|pleat|10
 Baobou|bun|#fff3e0|#f7c8a0|_|twist|00
@@ -465,8 +482,8 @@ const drawSvg=(i,shade)=>{const q=SQ[i],d=B[q.body],id='q'+uid++,a=q.a,b=q.b,k=m
  return`<svg class="sq" viewBox="-4 -6 128 130" aria-hidden="true"><defs><radialGradient id="${id}" cx=".36" cy=".26" r=".9"><stop offset="0" stop-color="${mix(a,'#ffffff',.5)}"/><stop offset=".45" stop-color="${a}"/><stop offset="1" stop-color="${mix(a,'#7a1050',.3)}"/></radialGradient><clipPath id="c${id}"><path d="${d}"/></clipPath></defs>${ex(q.bk)}${q.t==5?`<path d="${d}" fill="none" stroke="${mix(a,'#ffffff',.2)}" stroke-width="9" stroke-dasharray="2 2.6"/>`:''}<path d="${d}" fill="url(#${id})" ${q.t==1?'fill-opacity=".86"':''} ${pt}/><g clip-path="url(#c${id})">${tex(q.t,a,b,k)}${inner?ex(q.fr):''}<path d="M-10 92Q60 112 130 84V130H-10Z" fill="#5a0a4022"/></g>${inner?'':ex(q.fr)}<ellipse cx="${fx-20*fs}" cy="${fy-25*fs}" rx="${10*fs}" ry="${5*fs}" fill="#fff" opacity=".7" transform="rotate(-28 ${fx-20*fs} ${fy-25*fs})"/><g transform="translate(${fx} ${fy-4}) scale(${fs})">${face(q.f)}</g></svg>`};
 /* accessoires d'avatar : tous « Bientôt » pour l'instant (aucun achat réel) */
 const BOX=[[20,83,15,84,49,52,44],[10,92,11,89,50,49,43],[13,89,19,81,51,60,43],[11,92,15,85,50,47,51],[21,83,20,80,50,56,43],[17,84,11,90,50,52,51],[13,91,18,83,50,41,51],[19,81,14,86,50,57,42],[10,90,10,89,52,58,50],[16,86,17,80,51,60,43],[0,100,2,97,50,47,39],[0,100,2,98,50,45,36],[1,100,0,100,50,53,51],[0,100,1,99,48,45,37],[10,100,0,100,50,56,36],[5,100,0,100,54,51,38],[0,100,7,93,52,42,43],[4,100,0,100,51,42,41],[7,100,0,100,50,49,41],[7,100,0,100,52,59,35],[0,100,5,95,49,54,51],[0,100,16,84,56,46,46],[0,100,11,89,52,51,44],[5,100,0,100,51,53,43],[1,100,0,100,51,52,35],[0,100,18,82,50,64,50],[0,100,12,88,51,36,46],[5,100,0,99,60,76,59],[0,100,3,96,50,49,42],[0,100,5,95,56,53,43],[17,100,0,100,44,60,32],[9,100,0,100,49,40,40],[0,100,9,91,51,39,42],[11,100,0,100,46,30,63],[0,100,2,98,49,42,37],[1,100,6,94,48,44,40],[0,100,9,91,51,62,47],[3,100,0,100,46,46,33],[14,100,0,100,50,44,38],[5,100,0,100,50,42,39],[2,100,0,100,53,69,38],[0,100,15,85,50,57,50],[0,100,1,98,51,34,42],[0,100,4,95,51,45,44],[3,100,0,100,51,46,54],[9,100,0,100,50,54,51],[0,100,2,98,50,47,44],[26,100,0,100,52,65,61],[0,100,25,75,50,33,51],[0,100,4,96,53,50,37],[8,100,0,100,50,49,50],[12,100,0,100,53,59,42],[17,100,0,100,37,65,23],[0,100,1,99,50,49,42],[0,100,10,90,50,35,50],[34,100,0,100,49,68,56],[4,100,0,100,50,59,42],[28,100,0,100,40,52,31],[4,100,0,100,51,44,46],[16,100,0,100,48,54,32],[0,100,8,91,50,55,44],[0,100,4,96,50,46,52],[0,100,5,95,50,46,50],[10,100,0,100,53,45,72],[5,100,0,100,45,54,46],[1,100,0,100,55,51,43],[4,100,0,100,51,59,40],[0,100,18,82,50,49,51],[0,100,25,75,51,51,47],[0,100,22,78,49,52,51],[21,100,0,100,53,60,42],[3,100,0,100,59,52,50],[0,100,4,96,43,48,40],[1,100,0,100,50,49,50],[22,100,0,100,52,63,42],[3,100,0,100,42,47,55],[0,100,10,90,57,46,43],[0,100,0,99,51,33,42],[0,100,22,77,50,29,44],[9,100,0,99,77,54,50],[0,100,5,95,52,34,45],[0,100,7,93,50,44,41],[0,100,7,93,50,35,47],[0,100,2,98,50,34,58],[0,100,2,97,51,50,50],[0,100,4,96,51,33,45],[2,100,0,100,48,47,41],[21,100,0,100,49,68,53],[0,100,8,92,51,38,44],[0,100,11,88,51,38,40],[29,100,0,100,50,60,50],[14,100,0,100,50,51,50],[0,100,4,96,53,36,51],[0,100,1,98,36,51,31],[0,100,11,88,51,50,45],[2,100,0,100,53,51,50],[0,100,8,92,51,40,41],[8,100,0,100,50,49,42],[0,100,5,94,50,52,44],[0,100,1,99,51,48,45]];/* silhouette de chaque squishy en % de l'image : haut, bas, gauche, droite, centre de la tête, hauteur et centre des yeux */
-const ACC=[['chapeau','Chapeau magique','tete',.5,.1],['couronne','Couronne','tete',.42,.12],['lunettes','Lunettes cœur','yeux',.6,.44],['noeud','Gros nœud','tete',.36,.08],['echarpe','Écharpe','cou',.74,.74],['fleur','Fleur','fleur',.3,.1],['casque','Casque audio','casque',1.04,0],['cape','Cape','dos',1.02,.6]].map(([id,n,slot,w,y])=>({id,n,slot,w,y,lock:'bientot'}));
-const DG=[[9,['couronne','cape'],'Dorado royal'],[5,['casque','lunettes'],'Matcha DJ'],[7,['echarpe','chapeau'],'Bleu-Riz d’hiver'],[6,['fleur','noeud'],'Betterave fleurie']];
+const ACC=[['chapeau','Chapeau magique','tete',.5,.1],['couronne','Couronne','tete',.42,.12],['lunettes','Lunettes cœur','yeux',.6,.44],['noeud','Gros nœud','tete',.36,.08],['echarpe','Écharpe','cou',.74,.74],['fleur','Fleur','fleur',.3,.1],['casque','Casque audio','casque',1.04,0],['cape','Cape','dos',1.02,.6]].map(([id,n,slot,w,y])=>({id,n:trad(n),slot,w,y,lock:'bientot'}));
+const DG=[[9,['couronne','cape'],trad`${'Dorado'} royal`],[5,['casque','lunettes'],trad`${'Matcha'} DJ`],[7,['echarpe','chapeau'],trad`${'Bleu-Riz'} d’hiver`],[6,['fleur','noeud'],trad`${'Betterave'} fleurie`]];
 const STARTERS=[0,1,2,4];
 const accImg=(i,id)=>{const a=ACC.find(x=>x.id==id);if(!a)return'';const[t,b,l,r,cx,ey,ex]=BOX[i]||[15,88,15,85,50,52,50],h=b-t,wd=r-l,w=a.w*wd;let x=cx,y,tf='-50%,-100%';
  if(a.slot=='tete'){y=t+h*a.y;tf='-50%,-82%'}else if(a.slot=='fleur'){x=cx+wd*.24;y=t+h*a.y;tf='-50%,-70%'}else if(a.slot=='casque'){y=t-h*.03;tf='-50%,0'}else if(a.slot=='yeux'){x=ex;y=ey-1;tf='-50%,-50%'}else{x=(l+r)/2;y=t+h*a.y;tf='-50%,-50%'}
@@ -480,8 +497,8 @@ const cup=(c,on)=>`<svg viewBox="0 0 60 64" aria-hidden="true">${on?L('M14 12Q2 
 /* ---------- mini-jeux (jeux.js) ----------
    Un mini-jeu par contrée. Niveau l : contrée (l-1)/10, difficulté (l-1)%10.
    Score de 0 à 1 : 90 % = 3 étoiles, 70 % = 2, 50 % = 1. Jetons = BASE de la contrée × score. */
-const GN=MINI.games,WN=GN.map(x=>x.ico+' '+x.nom),BASE=[25,35,55,50,60,70,80,85,130,110],DIF=[['Facile',1,.6],['Moyen',5,.8],['Difficile',8,1]];
-const PL=['Le petit village','La forêt moelleuse','Le verger géant','Les montagnes','La contrée des bonbons','Le lagon','Le jardin des champignons','Les îles de nuages','Le volcan des monstres','Le château ultime'];
+const GN=MINI.games,WN=GN.map(x=>x.ico+' '+x.nom),BASE=[25,35,55,50,60,70,80,85,130,110],DIF=[[trad('Facile'),1,.6],[trad('Moyen'),5,.8],[trad('Difficile'),8,1]];
+const PL=['Le petit village','La forêt moelleuse','Le verger géant','Les montagnes','La contrée des bonbons','Le lagon','Le jardin des champignons','Les îles de nuages','Le volcan des monstres','Le château ultime'].map(x=>trad(x));
 /* ---------- joueurs et sauvegarde ---------- */
 const LS='squishy-calcul-v1';let store={ps:{},cur:null,mute:false};MINI.setMute(()=>store.mute);
 try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.ps)store=s}catch(e){}
@@ -678,13 +695,13 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  /* textes autour de la carte : bandeau du haut et bouton du bas */
  const goalIn=w=>{const p=me(),c=cur();if(c>w*10&&c<=w*10+10)return c;for(let l=w*10+1;l<=w*10+10;l++)if(!p.st[l]&&(open(l)||l<p.s0))return l;return w*10+1};
  const label=()=>{const p=me();if(!p)return;const W=mode=='world',w=W?sel:cw,ok=famOpen(w);$('mWorld').hidden=W||!ready3;$('mPrev').disabled=w==0;$('mNext').disabled=w==9;
-  $('plN').textContent=PL[w];$('plS').textContent=W&&!ok?'Encore dans les nuages':`${GN[w].ico} ${GN[w].nom}`;
+  $('plN').textContent=PL[w];$('plS').textContent=W&&!ok?trad('Encore dans les nuages'):`${GN[w].ico} ${GN[w].nom}`;
   const b=$('next'),n=Array.from({length:10},(_,j)=>p.st[w*10+j+1]>0).filter(Boolean).length;
-  if(!ready3){b.textContent='Jouer le niveau '+cur();b.dataset.l=cur();delete b.dataset.w;b.disabled=false;return}
-  if(W){delete b.dataset.l;b.dataset.w=w;b.disabled=!ok;b.textContent=ok?'Entrer : '+PL[w]:'Contrée encore fermée';$('hiSub').textContent=ok?`Niveaux ${w*10+1} à ${w*10+10} : ${n} ${n>1?'réussis':'réussi'} sur 10. Touche une contrée pour y aller.`:'Réussis les niveaux d’avant pour chasser les nuages de cette contrée.';
-   el.setAttribute('aria-label','Carte du monde en 3D : les 10 contrées sur une île. Les flèches choisissent une contrée.')}
-  else{const l=goalIn(w);b.dataset.l=l;delete b.dataset.w;b.disabled=!(open(l)||l<p.s0);b.textContent=b.disabled?'Contrée encore fermée':'Jouer le niveau '+l;$('hiSub').textContent=`${GN[w].nom}, niveaux ${w*10+1} à ${w*10+10} : ${n} ${n>1?'réussis':'réussi'} sur 10.`;
-   el.setAttribute('aria-label',`${PL[w]} en 3D, niveaux ${w*10+1} à ${w*10+10}. Les mêmes niveaux sont dans la liste plus bas.`)}};
+  if(!ready3){b.textContent=trad`Jouer le niveau ${cur()}`;b.dataset.l=cur();delete b.dataset.w;b.disabled=false;return}
+  if(W){delete b.dataset.l;b.dataset.w=w;b.disabled=!ok;b.textContent=ok?trad`Entrer : ${PL[w]}`:trad('Contrée encore fermée');$('hiSub').textContent=ok?(n>1?trad`Niveaux ${w*10+1} à ${w*10+10} : ${n} réussis sur 10. Touche une contrée pour y aller.`:trad`Niveaux ${w*10+1} à ${w*10+10} : ${n} réussi sur 10. Touche une contrée pour y aller.`):trad('Réussis les niveaux d’avant pour chasser les nuages de cette contrée.');
+   el.setAttribute('aria-label',trad('Carte du monde en 3D : les 10 contrées sur une île. Les flèches choisissent une contrée.'))}
+  else{const l=goalIn(w);b.dataset.l=l;delete b.dataset.w;b.disabled=!(open(l)||l<p.s0);b.textContent=b.disabled?trad('Contrée encore fermée'):trad`Jouer le niveau ${l}`;$('hiSub').textContent=n>1?trad`${GN[w].nom}, niveaux ${w*10+1} à ${w*10+10} : ${n} réussis sur 10.`:trad`${GN[w].nom}, niveaux ${w*10+1} à ${w*10+10} : ${n} réussi sur 10.`;
+   el.setAttribute('aria-label',trad`${PL[w]} en 3D, niveaux ${w*10+1} à ${w*10+10}. Les mêmes niveaux sont dans la liste plus bas.`)}};
  const enter=w=>{if(!ready3)return;fadeTo(()=>{mode='sector';cw=w;if(!SE[w]&&!PIC.s[w]){SE[w]=buildSector(w);sc.add(SE[w].g)}const c=cur(),g=goalIn(w)-w*10;foc=want=g;at=c>w*10&&c<=w*10+10?g:c>w*10+10?10:1;show3();tint();label();size();wake()})};
  const world=w=>{sel=w??(mode=='sector'?cw:cl((cur()-1)/10|0,0,9));mode='world';if(!ready3){label();return}fadeTo(()=>{const r=REG[sel],{a}=asp();panW={x:a<1?r[0]:r[0]*.35,z:a<1?r[1]*.8:r[1]*.3};pan={...panW};show3();tint();label();size();wake()})};
  const sync=()=>{if(!me())return;if(who!==store.cur){who=store.cur;mode='world';sel=cw=cl((cur()-1)/10|0,0,9)}label();if(!ready3)return;if(mode=='sector'&&!SE[cw]&&!PIC.s[cw]){SE[cw]=buildSector(cw);sc.add(SE[cw].g)}if(mode=='world'){const r=REG[sel],{a}=asp();panW={x:a<1?r[0]:r[0]*.35,z:a<1?r[1]*.8:r[1]*.3}}show3();skin();tint();size();wake()};
@@ -713,10 +730,10 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  const focusPt=()=>{const P=pic();if(mode=='world')return P.pts[sel];const c=cur(),i=c>cw*10&&c<=cw*10+10?c-cw*10-1:c>cw*10+10?9:0;return P.pts[i]};
  const paint=snap=>{const P=pic();$('pic').hidden=!P;el.style.visibility=P?'hidden':'';if(!P){$('hero').classList.remove('port');$('hero').style.height='';return}const img=$('picImg');if(!img.src.endsWith(P.src))img.src=P.src;const p=me(),c=cur();let h='';
   if(mode=='world'){P.pts.forEach(([x,y],w)=>{if(!famOpen(w))h+=`<i class="fog" style="left:${x}%;top:${y}%"></i>`});
-   P.pts.forEach(([x,y],w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open',t={lock:'fermée',done:'trophée gagné',now:'tu es ici',open:'ouverte'}[st];
-    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GN[w].ico}</span>`}<span class="nm">${PL[w]}</span></button>`})}
+   P.pts.forEach(([x,y],w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open',t_={lock:trad('fermée'),done:trad('trophée gagné'),now:trad('tu es ici'),open:trad('ouverte')}[st];
+    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t_}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GN[w].ico}</span>`}<span class="nm">${PL[w]}</span></button>`})}
   else P.pts.forEach(([x,y],i)=>{const l=cw*10+i+1,s=p.st[l]||0,st=l==c?'now':s>0?'done':open(l)||l<p.s0?'open':'lock';
-   h+=`<button class="pin ${st}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="Niveau ${l}, ${st=='lock'?'verrouillé':s+' étoiles sur 3'}">${st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
+   h+=`<button class="pin ${st}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="${st=='lock'?trad`Niveau ${l}, verrouillé`:trad`Niveau ${l}, ${s} étoiles sur 3`}">${st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
   const b=mode=='world'?P.pts[cl((c-1)/10|0,0,9)]:focusPt();h+=`<div id="buddy" style="left:${b[0]}%;top:${b[1]-4}%">${draw(p.fav)}</div>`;
   $('pins').innerHTML=h;const f=focusPt();place(f[0],f[1],snap)};
  {const P=$('pic'),pts=new Map;let pinch=null,scroll=0,tap=0;
@@ -738,7 +755,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
   P.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const m=rel(e);zoomAt(uz*Math.exp(-e.deltaY*.01),m.x,m.y)},{passive:false});
   P.onclick=e=>{if(moved){moved=false;return}const b=e.target.closest('.pin');if(!b)return;
    if(b.dataset.w!=null){const w=+b.dataset.w;sel=w;label();if(famOpen(w))enter(w);else paint()}
-   else{const l=+b.dataset.l;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${cur()}.`}};
+   else{const l=+b.dataset.l;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=trad`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${cur()}.`}};
   const ro=new ResizeObserver(()=>{if(!P.hidden){const f=focusPt();place(f[0],f[1],true)}});ro.observe(P);ro.observe($('hud'))}
  const load=()=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=async()=>{try{T=window.THREE;
    G={box:new T.BoxGeometry(1,1,1),cyl:new T.CylinderGeometry(1,1,1,9),cone:new T.ConeGeometry(1,1,7),roof:new T.ConeGeometry(1,1,4),ball:new T.SphereGeometry(1,8,6),ico:new T.IcosahedronGeometry(1,0),dome:new T.SphereGeometry(1,10,5,0,6.2832,0,1.5708),rock:new T.DodecahedronGeometry(1,0),tor:new T.TorusGeometry(1,.34,6,14),arc:new T.TorusGeometry(1,.035,5,24,Math.PI),hook:new T.TorusGeometry(1,.3,6,10,Math.PI),frus:new T.CylinderGeometry(.38,1,1,9),prism:new T.CylinderGeometry(.62,.62,1,3)};
@@ -755,13 +772,13 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
    el.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.hypot(dx,dy));if(drag.m>8){try{el.setPointerCapture(e.pointerId)}catch(x){}
     if(mode=='world'){const s=fit(asp().a<1?40:74)/el.clientHeight*.9;panW={x:cl(drag.p.x-dx*s,-26,26),z:cl(drag.p.z-dy*s,-18,18)}}else want=cl(drag.w+(dy-dx)*.02,1,10);wake()}};
    el.onpointerup=e=>{const d=drag;drag=null;if(!d||d.m>8)return;if(mode=='world'){const w=nearReg(e);if(w<0)return;sel=w;tint();label();if(famOpen(w))enter(w);else wake();return}
-    const l=nearPad(e);if(!l)return;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${cur()}.`};el.onpointercancel=()=>drag=null;
+    const l=nearPad(e);if(!l)return;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=trad`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${cur()}.`};el.onpointercancel=()=>drag=null;
    if(me()&&view=='play')sync()}catch(e){console.warn('Carte 3D indisponible',e);ready3=false;el.hidden=true;$('pal').hidden=false;if(me())label()}};s.onerror=()=>{el.hidden=true;if(me())label()};document.body.append(s)};
  return{load,sync,go,enter,world,at:at0,mode:()=>ready3?mode:'flat'}})();
 
 /* ---------- sons ---------- */
 let ac;const snd=(...fs)=>{if(store.mute)return;try{ac=MINI.ctx();if(!ac)return;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.25,t+.1);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}};
-let NB;const TS=['moelleux','jelly','pétillant','dur','rebondissant','duveteux','cristallin','craquant','croustillant','spongieux'];
+let NB;const TS=['moelleux','jelly','pétillant','dur','rebondissant','duveteux','cristallin','craquant','croustillant','spongieux'].map(x=>trad(x));
 const squish=i=>{if(store.mute)return;try{ac=MINI.ctx();if(!ac)return;if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NB.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1}
 const q=SQ[i],k=Math.pow(2,((i*7+q.w*5)%13-6)/12)*(1+(q.w%5-2)*.035),t0=ac.currentTime+.01,out=ac.createGain(),E=(g,a,st,dur)=>{g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(a,t0+st+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+st+dur)};out.gain.value=.55;out.connect(ac.destination);
 const tone=(ty,f0,f1,a,st,dur,lfo)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f0*k,t0+st);o.frequency.exponentialRampToValueAtTime(f1*k,t0+st+dur);E(g,a,st,dur);if(lfo){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=lfo[0];lg.gain.value=lfo[1]*k;l.connect(lg).connect(o.frequency);l.start(t0+st);l.stop(t0+st+dur)}o.connect(g).connect(out);o.start(t0+st);o.stop(t0+st+dur+.02)};
@@ -782,18 +799,18 @@ const anim=(el,c='boing')=>{const s=el.querySelector('svg,img.sq')||el;s.classLi
 /* ---------- écrans ---------- */
 const open=l=>{const p=me();return l<=p.s0||p.st[l-1]>0},cur=()=>{const p=me();for(let l=p.s0;l<=100;l++)if(!p.st[l])return l;for(let l=1;l<=100;l++)if(!p.st[l])return l;return 100};
 const famOpen=w=>open(w*10+1)||w*10+1<me().s0,trophy=w=>Array.from({length:10},(_,j)=>me().st[w*10+j+1]>0).every(Boolean);
-const head=()=>{const p=me();$('top').hidden=!p||view=='hello';if(!p)return;$('tok').textContent=p.tok;$('whoName').textContent=p.n;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
-const show=(v,keep)=>{view=v;if(v!='quiz')MINI.stop();for(const m of['hello','play','quiz','done','shop','coll','rank'])$(m).hidden=m!=v;head();({hello:plist,play,quiz:ask,done:()=>{},shop,coll,rank})[v]();if(!keep)scrollTo(0,0)};
-const plist=()=>{if(!$('starter').querySelector('input'))$('starter').insertAdjacentHTML('beforeend',STARTERS.map((i,k)=>`<label><input type="radio" name="first" value="${i}"${k?'':' checked'}>${draw(i)}<span>${SQ[i].n}</span></label>`).join(''));const ps=live().sort((a,b)=>b.t-a.t);$('plist').innerHTML=ps.map(p=>`<div class="pl"><button class="pick" data-p="${esc(p.id)}">${draw(p.fav)}<span><b class="f">${esc(p.n)}</b><span class="soft">${p.ow.length} squishies, ${p.tok} jetons</span></span></button><button class="del" data-d="${esc(p.id)}" aria-label="Effacer ${esc(p.n)}">Effacer</button></div>`).join('')};
-const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).length;$('pal').innerHTML=draw(p.fav);$('hi').textContent='Salut '+p.n+' !';
- $('hiSub').textContent=all==100?'Les 100 niveaux sont réussis. Rejoue pour gagner des jetons !':`${SQ[p.fav].n} t’attend. ${all} ${all>1?'niveaux réussis':'niveau réussi'} sur 100.`;$('next').textContent='Jouer le niveau '+l;$('next').dataset.l=l;map.sync();
+const head=()=>{const p=me();$('top').hidden=!p||view=='hello'||view=='intro';if(!p)return;$('tok').textContent=p.tok;$('whoName').textContent=p.n;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+const show=(v,keep)=>{view=v;if(v!='quiz')MINI.stop();for(const m of['intro','hello','play','quiz','done','shop','coll','rank'])$(m).hidden=m!=v;head();({intro:()=>{},hello:plist,play,quiz:ask,done:()=>{},shop,coll,rank})[v]();if(!keep)scrollTo(0,0)};
+const plist=()=>{if(!$('starter').querySelector('input'))$('starter').insertAdjacentHTML('beforeend',STARTERS.map((i,k)=>`<label><input type="radio" name="first" value="${i}"${k?'':' checked'}>${draw(i)}<span>${SQ[i].n}</span></label>`).join(''));const ps=live().sort((a,b)=>b.t-a.t);$('plist').innerHTML=ps.map(p=>`<div class="pl"><button class="pick" data-p="${esc(p.id)}">${draw(p.fav)}<span><b class="f">${esc(p.n)}</b><span class="soft">${trad`${p.ow.length} squishies, ${p.tok} jetons`}</span></span></button><button class="del" data-d="${esc(p.id)}" aria-label="${trad`Effacer ${esc(p.n)}`}">${trad('Effacer')}</button></div>`).join('')};
+const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).length;$('pal').innerHTML=draw(p.fav);$('hi').textContent=trad`Salut ${p.n} !`;
+ $('hiSub').textContent=all==100?trad('Les 100 niveaux sont réussis. Rejoue pour gagner des jetons !'):all>1?trad`${SQ[p.fav].n} t’attend. ${all} niveaux réussis sur 100.`:trad`${SQ[p.fav].n} t’attend. ${all} niveau réussi sur 100.`;$('next').textContent=trad`Jouer le niveau ${l}`;$('next').dataset.l=l;map.sync();
  if(!famOpen(op))op=0;
  $('ops').innerHTML=GN.map((x,w)=>`<button class="alt" data-o="${w}" aria-pressed="${w==op}" ${famOpen(w)?'':'disabled'}>${x.ico} ${x.nom}</button>`).join('');
  $('difs').innerHTML=DIF.map(([n,,m],i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n}</button>`).join('');
- $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?', trophée gagné':''}</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''}" aria-label="Niveau ${k}, ${s} étoiles sur 3">${k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
+ $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?trad(', trophée gagné'):''}</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''}" aria-label="${trad`Niveau ${k}, ${s} étoiles sur 3`}">${k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
 const begin=o=>{const w=o.l?(o.l-1)/10|0:o.op,t=o.l?(o.l-1)%10:DIF[o.dif][1];if(o.l)map.at(w);MINI.stop();q={...o,w,t};show('quiz')};
 const IMG={},sqImg=i=>SQIMG.has(i)?IMG[i]||(IMG[i]=Object.assign(new Image,{src:`img/sq/${String(i+1).padStart(3,'0')}.webp`})):null;
-const ask=()=>{if(!q||q.w==null)return show('play');MINI.stop();const G=GN[q.w];$('qlab').textContent=(q.l?'Niveau '+q.l:'Entraînement, '+DIF[q.dif][0].toLowerCase())+' · '+G.nom;$('qn').textContent='';$('ghud').textContent='';$('qbar').style.width='0%';
+const ask=()=>{if(!q||q.w==null)return show('play');MINI.stop();const G=GN[q.w];$('qlab').textContent=(q.l?trad`Niveau ${q.l}`:trad`Entraînement, ${DIF[q.dif][0].toLowerCase()}`)+' · '+G.nom;$('qn').textContent='';$('ghud').textContent='';$('qbar').style.width='0%';
  $('gico').textContent=G.ico;$('gname').textContent=G.nom;$('ghow').textContent=G.how;$('gkeys').textContent=G.keys;$('gintro').hidden=false;$('gstart').focus({preventScroll:true});
  const cv=$('gcv'),c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height)};
 const playGame=()=>{if(!q)return;const p=me();$('gintro').hidden=true;
@@ -803,34 +820,34 @@ const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0
  let gain=q.l?Math.round(BASE[q.w]*f*(re?.2:1)):0,bonus=0,tr=false;p.tok+=gain;
  /* record du mini-jeu (niveaux et entraînement) : points = score × numéro du niveau dans la contrée */const pts=Math.round(f*100*(q.t+1)),old=(p.best||={})[q.w],rec=!old||pts>old.p;if(rec)p.best[q.w]={p:pts,f:Math.round(f*100),t:q.t};
  if(q.l){const o=p.st[q.l]||0,had=trophy(q.w),B5=[0,2,3,5];if(s>o){bonus=(B5[s]-B5[o])*REW[q.w];p.st[q.l]=s;p.tok+=bonus}tr=!had&&trophy(q.w)}save(p);
- $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?';if(!q.l&&!tr)$('dh').textContent=s>1?'Bel entraînement !':'Continue, ça vient !';
- $('dp').textContent=`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s&&!o0?' Il faut 50 % pour passer au niveau suivant.':'')+(rec&&pts?` Nouveau record : ${pts} points !`:'')+(re?(o0<3?' Niveau déjà réussi : 20 % des jetons. Gagne plus d’étoiles pour tout remporter.':' Niveau déjà réussi avec 3 étoiles : 20 % des jetons.'):'')+(bonus?` Bonus d’étoiles : ${bonus} jetons.`:'');
- $('dt').innerHTML=q.l?`+${gain+bonus} <i class="coin"></i>`:'Entraînement : pas de jetons';const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l?(s&&q.l<100?'Niveau '+n:'Retour aux niveaux'):'Retour aux niveaux';$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
+ $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=trad(tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?');if(!q.l&&!tr)$('dh').textContent=trad(s>1?'Bel entraînement !':'Continue, ça vient !');
+ $('dp').textContent=trad`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s&&!o0?' '+trad('Il faut 50 % pour passer au niveau suivant.'):'')+(rec&&pts?' '+trad`Nouveau record : ${pts} points !`:'')+(re?' '+trad(o0<3?'Niveau déjà réussi : 20 % des jetons. Gagne plus d’étoiles pour tout remporter.':'Niveau déjà réussi avec 3 étoiles : 20 % des jetons.'):'')+(bonus?' '+trad`Bonus d’étoiles : ${bonus} jetons.`:'');
+ $('dt').innerHTML=q.l?`+${gain+bonus} <i class="coin"></i>`:trad('Entraînement : pas de jetons');const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l&&s&&q.l<100?trad`Niveau ${n}`:trad('Retour aux niveaux');$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
  show('done');anim($('dpal'));s?snd(520,660,780,1040):snd(400,500);q=null};
 const item=(s,c)=>{const p=me(),has=p.ow.includes(s.i),o=famOpen(s.w),can=o&&!has&&p.tok>=s.p;
  if(c&&!has)return`<button class="it" data-i="${s.i}">${draw(s.i,1)}<b class="soft">N° ${s.i+1}</b></button>`;
- return`<button class="it ${has?'has':can?'can':''}" data-i="${s.i}">${draw(s.i,!o&&!has)}<b>${o||has?s.n:'Mystère'}</b><small>${TX[s.t]}</small>${c?'':`<span class="pr">${has?'Adopté':o?s.p+' <i class="coin"></i>':'Verrouillé'}</span>`}</button>`};
-const shop=()=>{const p=me(),r=SQ.filter(s=>!p.ow.includes(s.i)&&famOpen(s.w)),c=r.filter(s=>s.p<=p.tok).length;$('shopSub').textContent=c?`Tu as ${p.tok} jetons : ${c} squishies sont à ta portée.`:r.length?`Tu as ${p.tok} jetons. Encore ${Math.min(...r.map(s=>s.p))-p.tok} pour le prochain squishy !`:`Tu as ${p.tok} jetons. Continue les niveaux pour ouvrir une nouvelle famille.`;
+ return`<button class="it ${has?'has':can?'can':''}" data-i="${s.i}">${draw(s.i,!o&&!has)}<b>${o||has?s.n:trad('Mystère')}</b><small>${TX[s.t]}</small>${c?'':`<span class="pr">${has?trad('Adopté'):o?s.p+' <i class="coin"></i>':trad('Verrouillé')}</span>`}</button>`};
+const shop=()=>{const p=me(),r=SQ.filter(s=>!p.ow.includes(s.i)&&famOpen(s.w)),c=r.filter(s=>s.p<=p.tok).length;$('shopSub').textContent=c?(c>1?trad`Tu as ${p.tok} jetons : ${c} squishies sont à ta portée.`:trad`Tu as ${p.tok} jetons : ${c} squishy est à ta portée.`):r.length?trad`Tu as ${p.tok} jetons. Encore ${Math.min(...r.map(s=>s.p))-p.tok} pour le prochain squishy !`:trad`Tu as ${p.tok} jetons. Continue les niveaux pour ouvrir une nouvelle famille.`;
  document.querySelectorAll('#filt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==filter));
  const ex=filter=='excl';$('dgS').hidden=!ex;$('shopL').hidden=ex;
- $('dgL').innerHTML=DG.map(([i,acc,n])=>`<div class="it dg" aria-label="${n}, bientôt">${dressed(i,acc)}<b>${n}</b><small>${acc.map(a=>ACC.find(x=>x.id==a).n).join(' + ')}</small><span class="pr">🔒 Bientôt</span></div>`).join('');
- $('shopL').innerHTML=FAM.map((n,w)=>{const l=SQ.slice(w*10,w*10+10).filter(s=>{const h=p.ow.includes(s.i);return filter=='all'||!h&&(filter=='miss'||famOpen(w)&&s.p<=p.tok)});return l.length?`<section class="fam"><div><h2>${n}</h2><span>${famOpen(w)?'':`S’ouvre au niveau ${w*10+1}, ${PL[w][0].toLowerCase()+PL[w].slice(1)}`}</span></div><div class="grid">${l.map(s=>item(s)).join('')}</div></section>`:''}).join('')||'<p class="card">Rien ici pour l’instant. Joue un niveau pour gagner des jetons !</p>'};
-const coll=()=>{const p=me();avatar();$('cH').textContent=p.ow.length==100?'Collection complète : 100 sur 100 !':`Ma collection : ${p.ow.length} sur 100`;$('cBar').style.width=p.ow.length+'%';
+ $('dgL').innerHTML=DG.map(([i,acc,n])=>`<div class="it dg" aria-label="${trad`${n}, bientôt`}">${dressed(i,acc)}<b>${n}</b><small>${acc.map(a=>ACC.find(x=>x.id==a).n).join(' + ')}</small><span class="pr">🔒 ${trad('Bientôt')}</span></div>`).join('');
+ $('shopL').innerHTML=FAM.map((n,w)=>{const l=SQ.slice(w*10,w*10+10).filter(s=>{const h=p.ow.includes(s.i);return filter=='all'||!h&&(filter=='miss'||famOpen(w)&&s.p<=p.tok)});return l.length?`<section class="fam"><div><h2>${n}</h2><span>${famOpen(w)?'':trad`S’ouvre au niveau ${w*10+1}, ${PL[w][0].toLowerCase()+PL[w].slice(1)}`}</span></div><div class="grid">${l.map(s=>item(s)).join('')}</div></section>`:''}).join('')||`<p class="card">${trad('Rien ici pour l’instant. Joue un niveau pour gagner des jetons !')}</p>`};
+const coll=()=>{const p=me();avatar();$('cH').textContent=p.ow.length==100?trad('Collection complète : 100 sur 100 !'):trad`Ma collection : ${p.ow.length} sur 100`;$('cBar').style.width=p.ow.length+'%';
  $('trs').innerHTML=FAM.map((n,w)=>{const t=trophy(w);return`<div class="${t?'':'no'}">${cup(SQ[w*10+2].b,t)}${n}</div>`}).join('');
- $('collL').innerHTML=FAM.map((n,w)=>`<section class="fam"><div><h2>${n}</h2><span>${p.ow.filter(i=>(i/10|0)==w).length} sur 10</span></div><div class="grid">${SQ.slice(w*10,w*10+10).map(s=>item(s,1)).join('')}</div></section>`).join('')};
+ $('collL').innerHTML=FAM.map((n,w)=>`<section class="fam"><div><h2>${n}</h2><span>${trad`${p.ow.filter(i=>(i/10|0)==w).length} sur 10`}</span></div><div class="grid">${SQ.slice(w*10,w*10+10).map(s=>item(s,1)).join('')}</div></section>`).join('')};
 let rkW=0;
 const rkRow=(x,i,pt,sub)=>`<li class="${x.id==store.cur?'me':''}"><span class="n">${i+1}</span>${dressed(x.fav,x.acc)}<span><b>${esc(x.n)}</b><small>${sub}</small></span><span class="pt">${pt}</span></li>`;
 const rank=()=>{const ps=live(),stars=x=>Object.values(x.st).reduce((a,b)=>a+b,0),tr=x=>FAM.filter((_,w)=>Array.from({length:10},(_,j)=>x.st[w*10+j+1]>0).every(Boolean)).length;
- $('rkAll').innerHTML=ps.map(x=>({x,s:stars(x),t:tr(x)})).sort((a,b)=>b.s-a.s||b.t-a.t||b.x.ow.length-a.x.ow.length).map(({x,s,t},i)=>rkRow(x,i,s+' ★',`${t} trophée${t>1?'s':''}, ${x.ow.length} ${x.ow.length>1?'squishies':'squishy'}`)).join('');
+ $('rkAll').innerHTML=ps.map(x=>({x,s:stars(x),t:tr(x)})).sort((a,b)=>b.s-a.s||b.t-a.t||b.x.ow.length-a.x.ow.length).map(({x,s,t},i)=>rkRow(x,i,s+' ★',(t>1?trad`${t} trophées`:trad`${t} trophée`)+', '+(x.ow.length>1?trad`${x.ow.length} squishies`:trad`${x.ow.length} squishy`))).join('');
  $('rkG').innerHTML=GN.map((g,w)=>`<button class="alt" data-w="${w}" aria-pressed="${w==rkW}" aria-label="${g.nom}" title="${g.nom}">${g.ico}</button>`).join('');
  $('rkT').textContent=GN[rkW].ico+' '+GN[rkW].nom;const l=ps.filter(x=>x.best?.[rkW]).sort((a,b)=>b.best[rkW].p-a.best[rkW].p);
- $('rkL').innerHTML=l.length?l.map((x,i)=>{const r=x.best[rkW];return rkRow(x,i,r.p+' pts',`${r.f} %, difficulté ${r.t+1} sur 10`)}).join(''):'<li style="display:block"><span class="vide">Personne n’a encore joué à ce mini-jeu. Sois le premier !</span></li>'};
+ $('rkL').innerHTML=l.length?l.map((x,i)=>{const r=x.best[rkW];return rkRow(x,i,r.p+' '+trad('pts'),trad`${r.f} %, difficulté ${r.t+1} sur 10`)}).join(''):`<li style="display:block"><span class="vide">${trad('Personne n’a encore joué à ce mini-jeu. Sois le premier !')}</span></li>`};
 let sel=0,essai=null;
 const avatar=()=>{const p=me(),acc=[...(p.acc||[])];if(essai&&!acc.includes(essai))acc.push(essai);$('avBig').innerHTML=dressed(p.fav,acc);
- $('avTxt').textContent=essai?`Essai : ${ACC.find(a=>a.id==essai).n} sur ${SQ[p.fav].n}. Cet accessoire arrive bientôt.`:`${SQ[p.fav].n} est ton compagnon. Les accessoires arrivent bientôt : touche-les pour les essayer. Pour changer de compagnon, touche un squishy de ta collection.`;
- $('accL').innerHTML=ACC.map(a=>`<button class="ac alt" data-a="${a.id}" aria-pressed="${essai==a.id}" aria-label="${a.n}, bientôt, essayer"><img src="img/acc/${a.id}.webp" alt=""><span>${a.n}</span><small>Bientôt</small><span class="lock" aria-hidden="true">🔒</span></button>`).join('')};
-const detail=(i,msg='')=>{sel=i;const s=SQ[i],p=me(),has=p.ow.includes(i),o=famOpen(s.w);$('big').innerHTML=draw(i,!o&&!has);if(!msg&&(o||has))squish(i);$('dN').textContent=o||has?s.n:'Mystère';$('dD').textContent=`N° ${i+1}, famille ${FAM[s.w]}, texture ${TX[s.t].toLowerCase()}, son ${TS[s.t]}`;
- $('dM').textContent=msg||(has?'Presse-le !':!o?`Arrive au niveau ${s.w*10+1} pour ouvrir cette famille.`:p.tok<s.p?`Il te manque ${s.p-p.tok} jetons.`:`Il te restera ${p.tok-s.p} jetons.`);const b=$('dB');b.hidden=!has&&!o;b.disabled=has?p.fav==i:p.tok<s.p;b.innerHTML=has?(p.fav==i?'C’est ton compagnon':'Choisir comme compagnon'):`Adopter pour ${s.p} <i class="coin"></i>`;if(!$('dlg').open)$('dlg').showModal()};
+ $('avTxt').textContent=essai?trad`Essai : ${ACC.find(a=>a.id==essai).n} sur ${SQ[p.fav].n}. Cet accessoire arrive bientôt.`:trad`${SQ[p.fav].n} est ton compagnon. Les accessoires arrivent bientôt : touche-les pour les essayer. Pour changer de compagnon, touche un squishy de ta collection.`;
+ $('accL').innerHTML=ACC.map(a=>`<button class="ac alt" data-a="${a.id}" aria-pressed="${essai==a.id}" aria-label="${trad`${a.n}, bientôt, essayer`}"><img src="img/acc/${a.id}.webp" alt=""><span>${a.n}</span><small>${trad('Bientôt')}</small><span class="lock" aria-hidden="true">🔒</span></button>`).join('')};
+const detail=(i,msg='')=>{sel=i;const s=SQ[i],p=me(),has=p.ow.includes(i),o=famOpen(s.w);$('big').innerHTML=draw(i,!o&&!has);if(!msg&&(o||has))squish(i);$('dN').textContent=o||has?s.n:trad('Mystère');$('dD').textContent=trad`N° ${i+1}, famille ${FAM[s.w]}, texture ${TX[s.t].toLowerCase()}, son ${TS[s.t]}`;
+ $('dM').textContent=msg||(has?trad('Presse-le !'):!o?trad`Arrive au niveau ${s.w*10+1} pour ouvrir cette famille.`:p.tok<s.p?trad`Il te manque ${s.p-p.tok} jetons.`:trad`Il te restera ${p.tok-s.p} jetons.`);const b=$('dB');b.hidden=!has&&!o;b.disabled=has?p.fav==i:p.tok<s.p;b.innerHTML=has?trad(p.fav==i?'C’est ton compagnon':'Choisir comme compagnon'):trad`Adopter pour ${s.p}`+' <i class="coin"></i>';if(!$('dlg').open)$('dlg').showModal()};
 
 /* ---------- actions ---------- */
 $('gstart').onclick=playGame;
@@ -846,18 +863,21 @@ $('accL').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;essai=es
 $('pal').onclick=e=>{anim(e.currentTarget);squish(me().fav)};$('big').onclick=e=>{anim(e.currentTarget);squish(sel)};
 $('filt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;shop();$('filt').querySelector(`[data-f="${filter}"]`).focus()}};
 $('shopL').onclick=$('collL').onclick=e=>{const b=e.target.closest('.it');if(b)detail(+b.dataset.i)};
-$('dB').onclick=()=>{const p=me(),s=SQ[sel];if(p.ow.includes(sel)){p.fav=sel;save(p);detail(sel,`${s.n} jouera avec toi !`)}else if(famOpen(s.w)&&p.tok>=s.p){p.tok-=s.p;p.ow.push(sel);save(p);detail(sel,`${s.n} rejoint ta collection !`);anim($('big'));snd(520,660,880,1180);setTimeout(()=>squish(sel),450)}head()};
+$('dB').onclick=()=>{const p=me(),s=SQ[sel];if(p.ow.includes(sel)){p.fav=sel;save(p);detail(sel,trad`${s.n} jouera avec toi !`)}else if(famOpen(s.w)&&p.tok>=s.p){p.tok-=s.p;p.ow.push(sel);save(p);detail(sel,trad`${s.n} rejoint ta collection !`);anim($('big'));snd(520,660,880,1180);setTimeout(()=>squish(sel),450)}head()};
 $('dX').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(view=='shop'||view=='coll')show(view,true)};
-const sl=()=>$('snd').textContent=store.mute?'Activer les sons':'Couper les sons';
-$('who').onclick=()=>{$('sN').textContent=me().n;sl();$('sync').textContent={ok:'Ta partie est sauvegardée sur cet appareil et dans le compte Claude connecté.',wait:'Ta partie est sauvegardée sur cet appareil. Connexion au compte en cours.',off:'Ta partie est sauvegardée dans ce navigateur, sur cet appareil.',err:'Ta partie est sauvegardée sur cet appareil. Le compte ne répond pas pour l’instant.'}[cloud];$('set').showModal()};
+const sl=()=>$('snd').textContent=trad(store.mute?'Activer les sons':'Couper les sons');
+$('who').onclick=()=>{$('sN').textContent=me().n;sl();$('sync').textContent=trad({ok:'Ta partie est sauvegardée sur cet appareil et dans le compte Claude connecté.',wait:'Ta partie est sauvegardée sur cet appareil. Connexion au compte en cours.',off:'Ta partie est sauvegardée dans ce navigateur, sur cet appareil.',err:'Ta partie est sauvegardée sur cet appareil. Le compte ne répond pas pour l’instant.'}[cloud]);$('set').showModal()};
 $('snd').onclick=()=>{store.mute=!store.mute;local();sl();MINI.unlock()};$('sX').onclick=()=>$('set').close();$('chg').onclick=()=>{$('set').close();store.cur=null;q=null;local();show('hello')};
-let rmId;$('plist').onclick=e=>{const a=e.target.closest('[data-p]'),d=e.target.closest('[data-d]');if(a){store.cur=a.dataset.p;local();map.world();show('play')}if(d){rmId=d.dataset.d;$('rN').textContent=`Effacer ${store.ps[rmId].n} ?`;$('rm').showModal()}};
+let rmId;$('plist').onclick=e=>{const a=e.target.closest('[data-p]'),d=e.target.closest('[data-d]');if(a){store.cur=a.dataset.p;local();map.world();show('play')}if(d){rmId=d.dataset.d;$('rN').textContent=trad`Effacer ${store.ps[rmId].n} ?`;$('rm').showModal()}};
 $('rX').onclick=()=>$('rm').close();$('rY').onclick=()=>{store.ps[rmId].del=true;save(store.ps[rmId]);$('rm').close();plist()};
-$('newp').onsubmit=e=>{e.preventDefault();const id='p'+Date.now().toString(36)+R(100,999),s0=1,f0=+(document.querySelector('[name=first]:checked')?.value||0);/* tout le monde commence au niveau 1 ; les anciens joueurs gardent leur point de départ */store.ps[id]={id,n:$('pname').value.trim()||'Joueur '+(live().length+1),tok:0,st:{},ow:[f0],fav:f0,acc:[],s0,t:0};store.cur=id;save(store.ps[id]);$('pname').value='';show('play');snd(520,780)};
+$('newp').onsubmit=e=>{e.preventDefault();const id='p'+Date.now().toString(36)+R(100,999),s0=1,f0=+(document.querySelector('[name=first]:checked')?.value||0);/* tout le monde commence au niveau 1 ; les anciens joueurs gardent leur point de départ */store.ps[id]={id,n:$('pname').value.trim()||trad`Joueur ${live().length+1}`,tok:0,st:{},ow:[f0],fav:f0,acc:[],s0,t:0};store.cur=id;save(store.ps[id]);$('pname').value='';show('play');snd(520,780)};
 $('pile').innerHTML=[0,50,96,33,20,61,73,15,38,41,81,93,55,98,46,87].map(i=>`<button aria-label="${SQ[i].n}" data-i="${i}">${draw(i)}</button>`).join('');
 $('pile').onclick=e=>{const b=e.target.closest('button');if(b){anim(b);squish(+b.dataset.i)}};
 addEventListener('claude:export',e=>{if(me())e.detail.setRows('#collL',SQ.map(s=>({'N°':String(s.i+1),Nom:s.n,Famille:FAM[s.w],Texture:TX[s.t],Adopté:me().ow.includes(s.i)?'oui':'non'})))});
-const start=d=>{if(store.cur&&(!me()||me().del))store.cur=null;if(d?.name)$('pname').value=d.name;if(d?.st)$(d.st)&&($(d.st).checked=true);if(me()&&d?.q?.qs){q=d.q;q.i<10?show('quiz'):show('play')}else show(me()?(['shop','coll','rank'].includes(d?.view)?d.view:'play'):'hello');connect();map.load()};
+document.querySelectorAll('.langs [data-l]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l==LANGUE.lang);b.onclick=()=>b.dataset.l!=LANGUE.lang&&LANGUE.choisir(b.dataset.l)});
+$('begin').onclick=()=>{MINI.unlock();snd(520,660,780);show('hello')};
+LANGUE.dom(document.body);
+const start=d=>{if(store.cur&&(!me()||me().del))store.cur=null;if(d?.name)$('pname').value=d.name;if(d?.st)$(d.st)&&($(d.st).checked=true);if(me()&&d?.q?.qs){q=d.q;q.i<10?show('quiz'):show('play')}else if(['shop','coll','rank','play'].includes(d?.view)&&me())show(d.view);else show('intro');connect();map.load()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,q:null,name:$('pname').value,st:document.querySelector('[name=st]:checked')?.id}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }

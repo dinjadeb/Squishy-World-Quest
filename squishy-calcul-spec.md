@@ -77,6 +77,13 @@ Légende : [x] fait dans le prototype, [~] à améliorer, [ ] à faire.
   - Squishies
     - [ ] Version 3D : Remplacer les dessins par des modèles 3D selon tes images.
 
+## Écran d’ouverture et langues
+
+- À chaque ouverture (ou actualisation) de la page, le jeu montre un écran d’ouverture : le grand logo, le titre « Joue, gagne des jetons, adopte 100 squishies » et le bouton « Débuter l’aventure ». Ce bouton mène à l’accueil : le choix du joueur s’il y en a déjà, sinon le surnom et le premier squishy.
+- Langue : celle de l’appareil, détectée automatiquement. Français si l’appareil est en français, anglais pour toutes les autres langues. Le joueur peut changer de langue sur l’écran d’ouverture ou dans ses réglages (Français / English) ; ce choix est gardé sur l’appareil (`squishy-lang`).
+- Les noms des squishies ne se traduisent pas : ce sont des noms propres, les mêmes dans toutes les langues.
+- Code : `langue.js` (détection, `trad()`), `langue-en.js` (textes anglais, la clé est le texte français). Pour ajouter une langue : un dictionnaire de plus et une ligne dans la détection.
+
 ## Mini-jeux
 
 Code : `jeux.js` expose `window.MINI = {games, run, stop, unlock, cur}`. Chaque jeu dessine dans un canvas logique 360 × 480 (Canvas 2D, mis à l’échelle, souris et tactile unifiés, clavier en option), avec des bruitages Web Audio qui respectent le réglage du son. Un jeu reçoit une difficulté de 0 à 9 (le numéro du niveau dans la contrée) et finit avec un score de 0 à 1.
