@@ -78,11 +78,11 @@ nav{display:flex;gap:4px}nav button{padding:8px 14px;min-height:44px;border-radi
 nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
 #who,#purse{background:var(--panel);border-radius:14px;min-height:44px;padding:8px 14px;font-weight:800;display:flex;align-items:center;gap:7px;white-space:nowrap}
 #who span{max-width:9em;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:760px){nav{order:9;width:100%}nav button{flex:1;padding:8px 4px}#purse .soft{display:none}#brand{font-size:clamp(14px,4.3vw,21px);letter-spacing:0;white-space:nowrap}#who span{max-width:6em}}
+@media(max-width:760px){nav{order:9;width:100%}nav{gap:2px}nav button{flex:1 1 auto;min-width:0;padding:8px 2px;font-size:clamp(12px,3.6vw,16px);letter-spacing:-.2px}#purse .soft{display:none}#brand{font-size:clamp(14px,4.3vw,21px);letter-spacing:0;white-space:nowrap}#who span{max-width:6em}}
 </style>
 <header id="top" hidden><div class="wrap">
   <span id="brand" class="f">Squishy World Quest</span>
-  <nav aria-label="Sections"><button data-v="play">Jouer</button><button data-v="shop">Boutique</button><button data-v="coll">Collection</button></nav>
+  <nav aria-label="Sections"><button data-v="play">Jouer</button><button data-v="shop">Boutique</button><button data-v="coll">Collection</button><button data-v="rank">Classement</button></nav>
   <span id="purse" aria-live="polite"><i class="coin"></i><b id="tok">0</b><span class="soft">jetons</span></span>
   <button id="who" aria-label="Changer de joueur"><span id="whoName"></span></button>
 </div></header>
@@ -193,6 +193,9 @@ main{padding-bottom:70px}
 .ac[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}.lock{position:absolute;top:4px;right:4px;width:22px;height:22px;display:grid;place-items:center;font-size:11px;background:#3a1238cc;border-radius:50%}
 .dg{opacity:.92}.dg .av{width:100%}#starter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0}#starter legend{margin-bottom:6px}#starter label{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:700;border-radius:16px;padding:6px 2px;cursor:pointer}#starter input{position:absolute;opacity:0}#starter label:has(input:checked){outline:3px solid #fff;background:#ffffff22}#starter label:has(input:focus-visible){outline:3px dashed #fff}
 @media(max-width:560px){#avc{grid-template-columns:1fr;justify-items:center}#avBig{width:min(220px,70%)}#accL{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.rk li{display:grid;grid-template-columns:34px 48px 1fr auto;align-items:center;gap:10px;padding:6px 12px;border-radius:16px;background:#ffffff14}.rk li.me{background:#ffffff33;outline:2px solid #a9b8ff}
+.rk .n{font:900 italic 20px/1 'Exo 2',sans-serif;text-align:center}.rk .av{width:48px}.rk b{display:block}.rk small{color:var(--soft)}.rk .pt{font-weight:900;font-size:18px;text-align:right}.rk .vide{display:block;text-align:center;padding:12px;color:var(--soft)}
+#rkG{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#rkG button{padding:6px 0;min-height:48px;font-size:26px;line-height:1}
 .fam{margin-bottom:30px}.fam>div:first-child{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .it{background:var(--panel);border-radius:22px;padding:12px 8px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -206,6 +209,9 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 #box{display:grid;gap:10px;justify-items:center}#big{width:min(250px,70%);padding:0;touch-action:none}#big svg{transition:transform .18s}#big:active svg{transform:scale(1.22,.66)}
 </style>
 <main id="shop" hidden><div class="wrap"><div class="hd"><h1>La boutique</h1><p id="shopSub"></p><div class="row" id="filt"><button class="alt" data-f="all">Tous</button><button class="alt" data-f="can">Je peux l’acheter</button><button class="alt" data-f="miss">Il me manque</button></div></div><section class="fam" id="dgS"><div><h2>Squishies déguisés</h2><span>Bientôt dans la boutique</span></div><div class="grid" id="dgL"></div></section><div id="shopL"></div></div></main>
+<main id="rank" hidden><div class="wrap"><div class="hd"><h1>Classement</h1><p class="soft">Les joueurs de cet appareil. Plus le niveau est difficile, plus il rapporte de points : score × difficulté (de 1 à 10). L’entraînement compte aussi.</p></div>
+  <section class="card" style="margin-bottom:22px"><h2>Général</h2><ol class="rk" id="rkAll"></ol></section>
+  <section class="card"><h2>Par mini-jeu</h2><div class="row" id="rkG"></div><h3 id="rkT" style="margin:14px 0 6px"></h3><ol class="rk" id="rkL"></ol></section></div></main>
 <main id="coll" hidden><div class="wrap"><div class="hd"><h1 id="cH"></h1><div class="bar"><i id="cBar"></i></div></div>
   <section class="card" style="margin-bottom:28px"><div id="avc"><button id="avBig" aria-label="Presser ton compagnon"></button><div><h2>Mon avatar</h2><p class="soft" id="avTxt"></p><div id="accL"></div></div></div></section>
   <section class="card" style="margin-bottom:28px"><h2>Trophées</h2><p class="soft">Un trophée par contrée, quand ses 10 niveaux sont réussis.</p><div id="trs"></div></section><div id="collL"></div></div></main>
@@ -214,7 +220,7 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="jeux.js?v=2026121806"></script>
+<script src="jeux.js?v=2026121807"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -481,9 +487,9 @@ const me=()=>store.ps[store.cur],live=()=>Object.values(store.ps).filter(p=>!p.d
 const local=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
 const push=id=>{if(!ready)return;clearTimeout(timers[id]);timers[id]=setTimeout(()=>{chain=chain.then(()=>col.doc(id).set(JSON.parse(JSON.stringify(store.ps[id])))).then(()=>{cloud='ok'},()=>{cloud='err'})},900)};
 const save=p=>{p.t=Date.now();local();push(p.id)};
-const clean=(id,o)=>{const st={},ow=[];for(const[k,v]of Object.entries(o.st||{}))if(+k>=1&&+k<=100)st[+k]=Math.min(3,Math.max(0,+v||0));for(const x of o.ow||[])if(SQ[x]&&!ow.includes(+x))ow.push(+x);return{id,n:String(o.n||'Joueur').slice(0,16),tok:Math.max(0,+o.tok||0),st,ow,fav:SQ[o.fav]?+o.fav:0,acc:(o.acc||[]).filter(a=>ACC.some(x=>x.id==a)),s0:+o.s0||1,t:+o.t||0,...(o.del?{del:true}:{})}};
-const merge=(a,b)=>{const n=a.t>=b.t?a:b,m={...n,st:{...a.st},ow:[...new Set([...a.ow,...b.ow])]};for(const k in b.st)m.st[k]=Math.max(m.st[k]||0,b.st[k]);if(a.del||b.del)m.del=true;return m};
-const same=(a,b)=>['n','tok','fav','t','del'].every(k=>a[k]===b[k])&&String(a.acc||[])==String(b.acc||[])&&a.ow.length==b.ow.length&&Object.keys(a.st).length==Object.keys(b.st).length&&Object.keys(a.st).every(k=>a.st[k]===b.st[k]);
+const clean=(id,o)=>{const st={},ow=[];for(const[k,v]of Object.entries(o.st||{}))if(+k>=1&&+k<=100)st[+k]=Math.min(3,Math.max(0,+v||0));for(const x of o.ow||[])if(SQ[x]&&!ow.includes(+x))ow.push(+x);return{id,n:String(o.n||'Joueur').slice(0,16),tok:Math.max(0,+o.tok||0),st,ow,fav:SQ[o.fav]?+o.fav:0,acc:(o.acc||[]).filter(a=>ACC.some(x=>x.id==a)),best:Object.fromEntries(Object.entries(o.best||{}).filter(([w,v])=>+w>=0&&+w<10&&v&&+v.p>=0).map(([w,v])=>[+w,{p:+v.p,f:+v.f||0,t:+v.t||0}])),s0:+o.s0||1,t:+o.t||0,...(o.del?{del:true}:{})}};
+const merge=(a,b)=>{const n=a.t>=b.t?a:b,m={...n,st:{...a.st},ow:[...new Set([...a.ow,...b.ow])]};for(const k in b.st)m.st[k]=Math.max(m.st[k]||0,b.st[k]);m.best={...(a.best||{})};for(const w in b.best||{})if(!m.best[w]||b.best[w].p>m.best[w].p)m.best[w]=b.best[w];if(a.del||b.del)m.del=true;return m};
+const same=(a,b)=>['n','tok','fav','t','del'].every(k=>a[k]===b[k])&&String(a.acc||[])==String(b.acc||[])&&JSON.stringify(a.best||{})==JSON.stringify(b.best||{})&&a.ow.length==b.ow.length&&Object.keys(a.st).length==Object.keys(b.st).length&&Object.keys(a.st).every(k=>a.st[k]===b.st[k]);
 const connect=async()=>{try{const u=await window.claude?.use?.('user');db=await window.claude?.use?.('db');const id=u&&await u.id();if(!db||!id){cloud='off';return}
  col=db.collection('data/users/'+id);
  col.onSnapshot(s=>{const seen={};let ch=false;for(const d of s.docs){const r=clean(d.id,d.data());seen[d.id]=r;const l=store.ps[d.id],m=l?merge(l,r):r;if(!l||!same(l,m)){store.ps[d.id]=m;ch=true}}
@@ -774,7 +780,7 @@ const anim=(el,c='boing')=>{const s=el.querySelector('svg,img.sq')||el;s.classLi
 const open=l=>{const p=me();return l<=p.s0||p.st[l-1]>0},cur=()=>{const p=me();for(let l=p.s0;l<=100;l++)if(!p.st[l])return l;for(let l=1;l<=100;l++)if(!p.st[l])return l;return 100};
 const famOpen=w=>open(w*10+1)||w*10+1<me().s0,trophy=w=>Array.from({length:10},(_,j)=>me().st[w*10+j+1]>0).every(Boolean);
 const head=()=>{const p=me();$('top').hidden=!p||view=='hello';if(!p)return;$('tok').textContent=p.tok;$('whoName').textContent=p.n;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
-const show=(v,keep)=>{view=v;if(v!='quiz')MINI.stop();for(const m of['hello','play','quiz','done','shop','coll'])$(m).hidden=m!=v;head();({hello:plist,play,quiz:ask,done:()=>{},shop,coll})[v]();if(!keep)scrollTo(0,0)};
+const show=(v,keep)=>{view=v;if(v!='quiz')MINI.stop();for(const m of['hello','play','quiz','done','shop','coll','rank'])$(m).hidden=m!=v;head();({hello:plist,play,quiz:ask,done:()=>{},shop,coll,rank})[v]();if(!keep)scrollTo(0,0)};
 const plist=()=>{if(!$('starter').querySelector('input'))$('starter').insertAdjacentHTML('beforeend',STARTERS.map((i,k)=>`<label><input type="radio" name="first" value="${i}"${k?'':' checked'}>${draw(i)}<span>${SQ[i].n}</span></label>`).join(''));const ps=live().sort((a,b)=>b.t-a.t);$('plist').innerHTML=ps.map(p=>`<div class="pl"><button class="pick" data-p="${esc(p.id)}">${draw(p.fav)}<span><b class="f">${esc(p.n)}</b><span class="soft">${p.ow.length} squishies, ${p.tok} jetons</span></span></button><button class="del" data-d="${esc(p.id)}" aria-label="Effacer ${esc(p.n)}">Effacer</button></div>`).join('')};
 const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).length;$('pal').innerHTML=draw(p.fav);$('hi').textContent='Salut '+p.n+' !';
  $('hiSub').textContent=all==100?'Les 100 niveaux sont réussis. Rejoue pour gagner des jetons !':`${SQ[p.fav].n} t’attend. ${all} ${all>1?'niveaux réussis':'niveau réussi'} sur 100.`;$('next').textContent='Jouer le niveau '+l;$('next').dataset.l=l;map.sync();
@@ -792,9 +798,10 @@ const playGame=()=>{if(!q)return;const p=me();$('gintro').hidden=true;
   hud:(a,b)=>{$('ghud').textContent=a;$('qn').textContent=b},prog:f=>{$('qbar').style.width=Math.round(Math.min(1,Math.max(0,f))*100)+'%'},done:finish});MINI.unlock()};
 const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0,o0=q.l?p.st[q.l]||0:0,re=q.l&&o0>0&&s<=o0;/* niveau déjà réussi sans faire mieux : 20 % des jetons ; entraînement libre : aucun jeton */
  let gain=q.l?Math.round(BASE[q.w]*f*(re?.2:1)):0,bonus=0,tr=false;p.tok+=gain;
+ /* record du mini-jeu (niveaux et entraînement) : points = score × numéro du niveau dans la contrée */const pts=Math.round(f*100*(q.t+1)),old=(p.best||={})[q.w],rec=!old||pts>old.p;if(rec)p.best[q.w]={p:pts,f:Math.round(f*100),t:q.t};
  if(q.l){const o=p.st[q.l]||0,had=trophy(q.w),B5=[0,2,3,5];if(s>o){bonus=(B5[s]-B5[o])*REW[q.w];p.st[q.l]=s;p.tok+=bonus}tr=!had&&trophy(q.w)}save(p);
  $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?';if(!q.l&&!tr)$('dh').textContent=s>1?'Bel entraînement !':'Continue, ça vient !';
- $('dp').textContent=`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s&&!o0?' Il faut 50 % pour passer au niveau suivant.':'')+(re?(o0<3?' Niveau déjà réussi : 20 % des jetons. Gagne plus d’étoiles pour tout remporter.':' Niveau déjà réussi avec 3 étoiles : 20 % des jetons.'):'')+(bonus?` Bonus d’étoiles : ${bonus} jetons.`:'');
+ $('dp').textContent=`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s&&!o0?' Il faut 50 % pour passer au niveau suivant.':'')+(rec&&pts?` Nouveau record : ${pts} points !`:'')+(re?(o0<3?' Niveau déjà réussi : 20 % des jetons. Gagne plus d’étoiles pour tout remporter.':' Niveau déjà réussi avec 3 étoiles : 20 % des jetons.'):'')+(bonus?` Bonus d’étoiles : ${bonus} jetons.`:'');
  $('dt').innerHTML=q.l?`+${gain+bonus} <i class="coin"></i>`:'Entraînement : pas de jetons';const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l?(s&&q.l<100?'Niveau '+n:'Retour aux niveaux'):'Retour aux niveaux';$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
  show('done');anim($('dpal'));s?snd(520,660,780,1040):snd(400,500);q=null};
 const item=(s,c)=>{const p=me(),has=p.ow.includes(s.i),o=famOpen(s.w),can=o&&!has&&p.tok>=s.p;
@@ -807,6 +814,13 @@ const shop=()=>{const p=me(),r=SQ.filter(s=>!p.ow.includes(s.i)&&famOpen(s.w)),c
 const coll=()=>{const p=me();avatar();$('cH').textContent=p.ow.length==100?'Collection complète : 100 sur 100 !':`Ma collection : ${p.ow.length} sur 100`;$('cBar').style.width=p.ow.length+'%';
  $('trs').innerHTML=FAM.map((n,w)=>{const t=trophy(w);return`<div class="${t?'':'no'}">${cup(SQ[w*10+2].b,t)}${n}</div>`}).join('');
  $('collL').innerHTML=FAM.map((n,w)=>`<section class="fam"><div><h2>${n}</h2><span>${p.ow.filter(i=>(i/10|0)==w).length} sur 10</span></div><div class="grid">${SQ.slice(w*10,w*10+10).map(s=>item(s,1)).join('')}</div></section>`).join('')};
+let rkW=0;
+const rkRow=(x,i,pt,sub)=>`<li class="${x.id==store.cur?'me':''}"><span class="n">${i+1}</span>${dressed(x.fav,x.acc)}<span><b>${esc(x.n)}</b><small>${sub}</small></span><span class="pt">${pt}</span></li>`;
+const rank=()=>{const ps=live(),stars=x=>Object.values(x.st).reduce((a,b)=>a+b,0),tr=x=>FAM.filter((_,w)=>Array.from({length:10},(_,j)=>x.st[w*10+j+1]>0).every(Boolean)).length;
+ $('rkAll').innerHTML=ps.map(x=>({x,s:stars(x),t:tr(x)})).sort((a,b)=>b.s-a.s||b.t-a.t||b.x.ow.length-a.x.ow.length).map(({x,s,t},i)=>rkRow(x,i,s+' ★',`${t} trophée${t>1?'s':''}, ${x.ow.length} ${x.ow.length>1?'squishies':'squishy'}`)).join('');
+ $('rkG').innerHTML=GN.map((g,w)=>`<button class="alt" data-w="${w}" aria-pressed="${w==rkW}" aria-label="${g.nom}" title="${g.nom}">${g.ico}</button>`).join('');
+ $('rkT').textContent=GN[rkW].ico+' '+GN[rkW].nom;const l=ps.filter(x=>x.best?.[rkW]).sort((a,b)=>b.best[rkW].p-a.best[rkW].p);
+ $('rkL').innerHTML=l.length?l.map((x,i)=>{const r=x.best[rkW];return rkRow(x,i,r.p+' pts',`${r.f} %, difficulté ${r.t+1} sur 10`)}).join(''):'<li style="display:block"><span class="vide">Personne n’a encore joué à ce mini-jeu. Sois le premier !</span></li>'};
 let sel=0,essai=null;
 const avatar=()=>{const p=me(),acc=[...(p.acc||[])];if(essai&&!acc.includes(essai))acc.push(essai);$('avBig').innerHTML=dressed(p.fav,acc);
  $('avTxt').textContent=essai?`Essai : ${ACC.find(a=>a.id==essai).n} sur ${SQ[p.fav].n}. Cet accessoire arrive bientôt.`:`${SQ[p.fav].n} est ton compagnon. Les accessoires arrivent bientôt : touche-les pour les essayer. Pour changer de compagnon, touche un squishy de ta collection.`;
@@ -823,6 +837,7 @@ $('mWorld').onclick=()=>map.world();$('mPrev').onclick=()=>map.go(-1);$('mNext')
 $('worlds').onclick=e=>{const b=e.target.closest('[data-l]');if(b)begin({l:+b.dataset.l})};
 $('ops').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){op=+b.dataset.o;play();$('ops').querySelector('[aria-pressed=true]').focus()}};$('difs').onclick=e=>{const b=e.target.closest('button');if(b){dif=+b.dataset.k;play();$('difs').querySelector('[aria-pressed=true]').focus()}};
 $('freeGo').onclick=()=>begin({op,dif});
+$('rkG').onclick=e=>{const b=e.target.closest('[data-w]');if(b){rkW=+b.dataset.w;rank();$('rkG').querySelector(`[data-w="${rkW}"]`).focus()}};
 $('accL').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;essai=essai==b.dataset.a?null:b.dataset.a;avatar();anim($('avBig'));squish(me().fav);$('accL').querySelector(`[data-a="${b.dataset.a}"]`).focus()};$('avBig').onclick=e=>{anim(e.currentTarget);squish(me().fav)};
 $('pal').onclick=e=>{anim(e.currentTarget);squish(me().fav)};$('big').onclick=e=>{anim(e.currentTarget);squish(sel)};
 $('filt').onclick=e=>{if(e.target.dataset.f){filter=e.target.dataset.f;shop()}};
@@ -838,7 +853,7 @@ $('newp').onsubmit=e=>{e.preventDefault();const id='p'+Date.now().toString(36)+R
 $('pile').innerHTML=[0,50,96,33,20,61,73,15,38,41,81,93,55,98,46,87].map(i=>`<button aria-label="${SQ[i].n}" data-i="${i}">${draw(i)}</button>`).join('');
 $('pile').onclick=e=>{const b=e.target.closest('button');if(b){anim(b);squish(+b.dataset.i)}};
 addEventListener('claude:export',e=>{if(me())e.detail.setRows('#collL',SQ.map(s=>({'N°':String(s.i+1),Nom:s.n,Famille:FAM[s.w],Texture:TX[s.t],Adopté:me().ow.includes(s.i)?'oui':'non'})))});
-const start=d=>{if(store.cur&&(!me()||me().del))store.cur=null;if(d?.name)$('pname').value=d.name;if(d?.st)$(d.st)&&($(d.st).checked=true);if(me()&&d?.q?.qs){q=d.q;q.i<10?show('quiz'):show('play')}else show(me()?(['shop','coll'].includes(d?.view)?d.view:'play'):'hello');connect();map.load()};
+const start=d=>{if(store.cur&&(!me()||me().del))store.cur=null;if(d?.name)$('pname').value=d.name;if(d?.st)$(d.st)&&($(d.st).checked=true);if(me()&&d?.q?.qs){q=d.q;q.i<10?show('quiz'):show('play')}else show(me()?(['shop','coll','rank'].includes(d?.view)?d.view:'play'):'hello');connect();map.load()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,q:null,name:$('pname').value,st:document.querySelector('[name=st]:checked')?.id}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }

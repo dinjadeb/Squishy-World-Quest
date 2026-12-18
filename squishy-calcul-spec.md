@@ -106,6 +106,13 @@ Code : `jeux.js` expose `window.MINI = {games, run, stop, unlock, cur}`. Chaque 
 - **Déblocage** : pour l’instant, tout est barré « Bientôt », sans prix. Le mode de déblocage reste à décider. Un achat réel demanderait de changer la règle « Aucun achat réel » et d’ajouter un contrôle parental.
 - **Placement** : chaque accessoire se place sur n’importe quel squishy grâce à la silhouette et à la position des yeux, mesurées sur chaque image (`BOX`).
 
+## Classement
+
+- Onglet **Classement** dans le menu. Pour l’instant, il compare les joueurs du même appareil (aucun serveur).
+- **Général** : total d’étoiles, puis trophées, puis squishies adoptés.
+- **Par mini-jeu** : meilleur record de chaque pseudo. Points = score (%) × difficulté (1 à 10). Les niveaux et l’entraînement comptent.
+- **Plus tard, en ligne** : les records `best` sont prêts à être envoyés à un service (Supabase, Firebase…), avec l’accord demandé dans les consignes, des pseudos générés et aucune donnée personnelle.
+
 ## Carte et contrées
 
 | N° | Contrée | Niveaux | Calculs | Famille | Valeur | Décor actuel |
@@ -374,6 +381,7 @@ Un enregistrement par joueur :
 | `fav` | nombre | Squishy compagnon |
 | `s0` | nombre | Niveau de départ (1 pour les nouveaux joueurs ; gardé pour les anciennes sauvegardes) |
 | `acc` | liste | Accessoires portés par le compagnon (vide tant que les accessoires sont « Bientôt ») |
+| `best` | objet | Record par mini-jeu : `{contrée: {p: points, f: score %, t: difficulté 0-9}}` |
 | `t` | nombre | Moment de la dernière sauvegarde (millisecondes) |
 | `del` | vrai ou absent | Joueur effacé |
 
