@@ -117,6 +117,9 @@ function bain(K){const{t,g}=K,N=10,M=2+Math.round(t*.8),C=Math.round(M*.4),need=
 
 /* ===================== 2. Le Distributeur de friandises ===================== */
 function friand(K){const{t,g}=K,R=8,n=t<3?6:8,bw=78,bh=80,x0=(W-4*bw-24)/2,y0=H-Math.ceil(n/4)*(bh+8)-10;
+ /* décor de la forêt moelleuse et friandises en images (dessins de secours tant qu'elles chargent) */
+ const FOND=img('friand-fond'),IC=['fraise','glacage','etoile','cerise','chocolat','myrtille','menthe','bonbon'].map(x=>img('fri-'+x));
+ const ing=(k,x,y,s,sq=1)=>{const im=IC[k];if(!okI(im))return ING[k][1](g,x,y,s);const d=s*1.18;g.save();g.translate(x,y);g.scale(1/sq,sq);g.drawImage(im,-d/2,-d/2,d,d);g.restore()};
  let r=0,ok=0,ord=[],got=0,ph='show',tm=0,tmax=1,who=pick(K.pool),fl=null,msg='';
  const len=()=>Math.min(5,2+Math.floor(t/3)+(r>=5?1:0)),inT=()=>2.6+ord.length*(1.45-t*.07);
  const nr=()=>{ord=Array.from({length:len()},()=>ri(0,n-1));got=0;ph='show';tm=tmax=1.3+ord.length*(.8-t*.04);who=pick(K.pool);msg=''};
@@ -131,16 +134,20 @@ function friand(K){const{t,g}=K,R=8,n=t<3?6:8,bw=78,bh=80,x0=(W-4*bw-24)/2,y0=H-
    K.hud(trad`Commande ${Math.min(r+1,R)} / ${R}`,trad`Réussies : ${ok}`);K.prog(r/R)},
   down(x,y){for(let k=0;k<n;k++){const b=bx(k);if(x>b.x&&x<b.x+bw&&y>b.y&&y<b.y+bh)return tap(k)}},
   key(k,d){if(d&&/^[1-8]$/.test(k)&&+k<=n){tap(+k-1);return true}},
-  draw(){K.bg('#ffc3e1','#ffe9d6');K.sq(who,62,128,118,{sy:1+Math.sin(K.time*5)*.03});
-   g.fillStyle='#fff';rr(g,122,48,226,122,24);g.fill();g.beginPath();g.moveTo(128,120);g.lineTo(104,142);g.lineTo(140,132);g.fill();
+  draw(){if(okI(FOND))g.drawImage(FOND,0,0,W,H);else K.bg('#ffc3e1','#ffe9d6');K.sq(who,62,128,118,{sy:1+Math.sin(K.time*5)*.03});
+   g.save();g.shadowColor='rgba(60,30,60,.25)';g.shadowBlur=12;g.shadowOffsetY=4;g.fillStyle='rgba(255,255,255,.94)';rr(g,122,48,226,122,24);g.fill();g.restore();g.fillStyle='rgba(255,255,255,.94)';rr(g,122,48,226,122,24);g.fill();g.beginPath();g.moveTo(128,120);g.lineTo(104,142);g.lineTo(140,132);g.fill();
    const sl=Math.min(46,200/ord.length),sx=235-ord.length*sl/2;
    ord.forEach((k,i)=>{const x=sx+i*sl+sl/2,y=100,see=ph=='show'||ph=='res'||i<got;g.fillStyle=i<got?'#d8ffe6':'#f3ecff';rr(g,x-sl/2+3,y-sl/2+3,sl-6,sl-6,12);g.fill();
-    if(see)ING[k][1](g,x,y,sl*.8);else K.txt('?',x,y,24,'#b9a6e8')});
+    if(see)ing(k,x,y,sl*.8);else K.txt('?',x,y,24,'#b9a6e8')});
    K.txt(ph=='show'?'Retiens la commande !':ph=='in'?'À toi, dans l’ordre !':msg,235,148,15,'#5a2a6a','center','800');
    if(ph=='show'||ph=='in'){g.fillStyle='#ffffff90';rr(g,132,58,206,7,4);g.fill();g.fillStyle=ph=='in'?'#ff5fa2':'#9d8bff';rr(g,132,58,206*cl(tm/tmax,0,1),7,4);g.fill()}
-   K.txt(trad`Commande de ${K.name(who)}`,W/2,196,16,'#7a2a5a','center','800');
-   for(let k=0;k<n;k++){const b=bx(k),f=fl&&fl[0]==k;g.fillStyle=f?(fl[2]?'#c8ffd8':'#ffc8d0'):'#fffaf2';rr(g,b.x,b.y,bw,bh,18);g.fill();g.strokeStyle='#e8b8d8';g.lineWidth=2;g.stroke();
-    ING[k][1](g,b.x+bw/2,b.y+bh/2-9,44);K.txt(ING[k][0],b.x+bw/2,b.y+bh-12,13,'#6a3a5a','center','800');K.txt(String(k+1),b.x+11,b.y+11,11,'#c8a8c8')}}}}
+   {const s=trad`Commande de ${K.name(who)}`;g.font='800 16px system-ui';const w=g.measureText(s).width+28;g.fillStyle='rgba(255,255,255,.82)';rr(g,W/2-w/2,182,w,28,14);g.fill();K.txt(s,W/2,196,16,'#7a2a5a','center','800')}
+   /* boutons en verre posés sur le comptoir ; la friandise rebondit quand on la touche */
+   for(let k=0;k<n;k++){const b=bx(k),f=fl&&fl[0]==k,bo=f?1+Math.sin(fl[1]*25)*.08:1;
+    g.save();g.shadowColor='rgba(70,35,20,.3)';g.shadowBlur=10;g.shadowOffsetY=4;g.fillStyle=f?(fl[2]?'rgba(200,255,216,.9)':'rgba(255,200,208,.9)'):'rgba(255,252,246,.78)';rr(g,b.x,b.y,bw,bh,18);g.fill();g.restore();
+    const gr=g.createLinearGradient(0,b.y,0,b.y+bh);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(.5,'rgba(255,255,255,0)');g.fillStyle=gr;rr(g,b.x,b.y,bw,bh,18);g.fill();
+    g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2;rr(g,b.x,b.y,bw,bh,18);g.stroke();
+    ing(k,b.x+bw/2,b.y+bh/2-11,40,bo);K.txt(ING[k][0],b.x+bw/2,b.y+bh-12,13,'#6a3a5a','center','800');K.txt(String(k+1),b.x+11,b.y+11,11,'#c8a8c8')}}}}
 
 /* ===================== 3. L'Attrape-squishy ===================== */
 function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,belt=t<2?0:12+t*7,pR=.16+t*.035,GY=372;
