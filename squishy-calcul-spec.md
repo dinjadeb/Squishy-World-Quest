@@ -83,7 +83,7 @@ Code : `jeux.js` expose `window.MINI = {games, run, stop, unlock, cur}`. Chaque 
 
 | Contrée | Mini-jeu | But | Ce qui augmente avec la difficulté | Clavier |
 |---|---|---|---|---|
-| 1 | Le Bain moussant | Frotter 10 squishies sales | Taches, boue à éviter | Espace |
+| 1 | Le Bain moussant | Frotter 10 squishies sales qui sautent de la baignoire | Boules de boue et petit crabe pinceur à éviter | Espace |
 | 2 | Le Distributeur de friandises | Refaire une commande de 2 à 5 ingrédients | Longueur, 8 ingrédients, chrono | 1 à 8 |
 | 3 | L’Attrape-squishy | Pince : jetons et œufs, pas de cailloux | Vitesse, cailloux | Flèches, Espace |
 | 4 | Le Memory express | Paires après 2 s d’aperçu | Paires (3 à 8), temps | Flèches, Entrée |

@@ -47,7 +47,11 @@ const sfx={
  win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,f*1.01,.18,'sine',.16,i*.09)),
  charge:p=>tone(220+p*520,230+p*520,.04,'sine',.035),
  land:()=>{noise(.12,600,.2);tone(180,320,.12,'sine',.15)},
- bump:()=>tone(160,110,.1,'square',.06)};
+ bump:()=>tone(160,110,.1,'square',.06),
+ pinch:()=>{noise(.05,4200,.28,0,'highpass');tone(950,520,.06,'square',.07);tone(820,420,.06,'square',.06,.08)}};
+/* images des mini-jeux (rendus 3D pré-calculés), avec un dessin de secours tant qu'elles chargent */
+const IMG={},img=n=>IMG[n]||(IMG[n]=Object.assign(new Image(),{src:'img/jeux/'+n+'.webp'})),okI=i=>i&&i.complete&&i.naturalWidth>0;
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- petits dessins partagés ---------- */
 const star=(g,x,y,r,c)=>{g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fillStyle=c;g.fill()};
@@ -67,31 +71,46 @@ const ING=[
  ['Bonbon',(g,x,y,s)=>{g.fillStyle='#b05cff';[-1,1].forEach(d=>{g.beginPath();g.moveTo(x+d*s*.2,y);g.lineTo(x+d*s*.46,y-s*.2);g.lineTo(x+d*s*.46,y+s*.2);g.closePath();g.fill()});g.beginPath();g.arc(x,y,s*.24,0,TAU);g.fill();g.strokeStyle='#e8c4ff';g.lineWidth=s*.05;g.beginPath();g.arc(x,y,s*.13,0,Math.PI*1.4);g.stroke()}]];
 
 /* ===================== 1. Le Bain moussant ===================== */
-function bain(K){const{t,g}=K,N=10,M=2+Math.round(t*.8),need=110+t*10,grav=560+t*35;
- const q=shuf([...Array(N-1).fill(0),...Array(M).fill(1)]);q.unshift(0);
+function bain(K){const{t,g}=K,N=10,M=2+Math.round(t*.8),C=Math.round(M*.4),need=110+t*10,grav=560+t*35,RIM=378;
+ /* 0 = squishy sale, 1 = boule de boue, 2 = crabe pinceur */
+ const q=shuf([...Array(N-1).fill(0),...Array(M-C).fill(1),...Array(C).fill(2)]);q.unshift(0);
+ const I={fond:img('bain-fond'),bord:img('bain-bord'),boue:[1,2,3,4].map(i=>img('boue-'+i)),crabe:[img('crabe-1'),img('crabe-2')]};
+ const bulles=Array.from({length:9},(_,i)=>({x:rnd(10,W-10),y:rnd(20,RIM),r:rnd(3,10),v:rnd(7,16),p:rnd(0,TAU),h:i*40}));
  let it=[],next=.4,clean=0,lost=0,hits=0,space=false,bt=0;
- const add=k=>{const x=rnd(70,W-70),vy=-rnd(560,610)-t*12,air=-2*vy/grav,to=rnd(60,W-60),r=k?22:40;
-  it.push({k,x,y:H+40,vx:(to-x)/air,vy,r,d:1,i:pick(K.pool),rot:0,vr:rnd(-1.5,1.5),sp:Array.from({length:5},()=>[rnd(-.5,.5)*r,rnd(-.5,.45)*r,rnd(.2,.34)*r])})};
+ const add=k=>{const x=rnd(70,W-70),vy=-rnd(640,690)-t*16,air=-2*vy/grav,to=rnd(60,W-60),r=k==1?rnd(19,29):k==2?27:40;
+  it.push({k,x,y:H+40,vx:(to-x)/air,vy,r,d:1,i:pick(K.pool),v:ri(0,3),p:rnd(0,TAU),rot:k==1?rnd(0,TAU):0,vr:k==1?rnd(-2,2):rnd(-1.5,1.5),
+   sp:Array.from({length:5},()=>[rnd(-.5,.5)*r,rnd(-.5,.45)*r,rnd(.36,.58)*r,ri(1,2),rnd(0,TAU)])})};
  const rub=(o,a,x,y)=>{o.d-=a/need;if(Math.random()<.45)K.burst(x,y,'#fff',1,'bubble',70);if(K.time-bt>.07){bt=K.time;K.sfx.bubble()}
   if(o.d<=0){o.ok=1;clean++;o.vy=-760;o.vx*=.3;K.sfx.good();K.burst(o.x,o.y,'#c8f6ff',14,'star');K.pop(o.x,o.y-46,'Tout propre !')}};
+ const seen=o=>o.y-o.r*.3<RIM;
+ const pic=(im,x,y,s,rot,a=1,sx=1,sy=1)=>{if(!okI(im))return false;const k=s/Math.max(im.naturalWidth,im.naturalHeight);g.save();g.translate(x,y);if(rot)g.rotate(rot);g.scale(sx,sy);g.globalAlpha*=a;g.drawImage(im,-im.naturalWidth*k/2,-im.naturalHeight*k/2,im.naturalWidth*k,im.naturalHeight*k);g.restore();return true};
  return{
   update(dt){next-=dt;if(next<=0&&q.length){add(q.shift());next=rnd(.75,1.25)*(1.35-t*.06)}
-   for(const o of it){o.x+=o.vx*dt;o.vy+=grav*dt;o.y+=o.vy*dt;o.rot+=o.vr*dt;if(o.x<o.r&&o.vx<0||o.x>W-o.r&&o.vx>0)o.vx*=-1;
-    if(space&&!o.k&&!o.ok&&o.y<H-40&&o===it.filter(a=>!a.k&&!a.ok).sort((a,b)=>a.y-b.y)[0])rub(o,need*1.1*dt,o.x+rnd(-20,20),o.y+rnd(-20,20));
-    if(o.y>H+60&&o.vy>0){o.gone=1;if(!o.k&&!o.ok){lost++;K.sfx.bad();K.pop(o.x,H-40,'Raté !','#ffb3c7')}}if(o.ok&&o.y<-90)o.gone=1}
-   it=it.filter(o=>!o.gone);K.hud(`Propres : ${clean} / ${N}`,hits?`Boue : ${hits}`:'');K.prog((clean+lost)/N);
+   if(!CALM)for(const b of bulles){b.y-=b.v*dt;b.p+=dt;if(b.y<-15){b.y=RIM+rnd(0,20);b.x=rnd(10,W-10)}}
+   for(const o of it){const py=o.y;o.x+=o.vx*dt;o.vy+=grav*dt;o.y+=o.vy*dt;o.rot+=o.vr*dt;if(o.x<o.r&&o.vx<0||o.x>W-o.r&&o.vx>0)o.vx*=-1;
+    if((py-RIM)*(o.y-RIM)<0&&!o.hit)K.burst(o.x,RIM+4,'#ffffff',4,'bubble',55);
+    if(space&&!o.k&&!o.ok&&seen(o)&&o===it.filter(a=>!a.k&&!a.ok&&seen(a)).sort((a,b)=>a.y-b.y)[0])rub(o,need*1.1*dt,o.x+rnd(-20,20),o.y+rnd(-20,20));
+    if(o.y>H+60&&o.vy>0){o.gone=1;if(!o.k&&!o.ok){lost++;K.sfx.bad();K.pop(o.x,RIM+30,'Raté !','#ffb3c7')}}if((o.ok||o.hit)&&o.y<-90)o.gone=1}
+   it=it.filter(o=>!o.gone);K.hud(`Propres : ${clean} / ${N}`,hits?`Oups : ${hits}`:'');K.prog((clean+lost)/N);
    if(!q.length&&!it.length)K.end(clean/N-hits*.08)},
   move(x,y,down,mouse,dx,dy){if(!down&&!mouse)return;const d=Math.min(40,Math.hypot(dx,dy));if(!d)return;
-   for(const o of it){if(o.ok||o.gone||Math.hypot(x-o.x,y-o.y)>o.r+(o.k?2:12))continue;
-    if(o.k){o.gone=1;hits++;K.sfx.splat();K.burst(o.x,o.y,'#7a4a2a',16,'dot',230);K.pop(o.x,o.y-20,'Beurk !','#f0c49a')}else rub(o,d,x,y)}},
+   for(const o of it){if(o.ok||o.gone||o.hit||!seen(o)||Math.hypot(x-o.x,y-o.y)>o.r+(o.k?2:12))continue;
+    if(o.k==1){o.gone=1;hits++;K.sfx.splat();K.burst(o.x,o.y,'#6b4022',16,'dot',230);K.pop(o.x,o.y-20,'Beurk !','#f0c49a')}
+    else if(o.k==2){o.hit=1;hits++;o.vy=-520;o.vx=(o.x<W/2?-1:1)*170;o.vr=9;K.sfx.pinch();K.burst(o.x,o.y,'#ff6b5a',10,'star',200);K.pop(o.x,o.y-30,'Ouille !','#ffb0a8')}
+    else rub(o,d,x,y)}},
   down(x,y){this.move(x,y,true,false,6,6)},
   key(k,d){if(k==' '||k=='Enter'){space=d;return true}},
-  draw(){K.bg('#7fd3f5','#e3f7ff');g.fillStyle='#ffffff55';for(let i=0;i<6;i++){g.beginPath();g.arc((i*83+K.time*12)%420-30,60+i*23%90,10+i%3*6,0,TAU);g.fill()}
-   for(const o of it){if(o.k){g.fillStyle='#5e3a1e';g.beginPath();g.arc(o.x,o.y,o.r,0,TAU);g.fill();g.fillStyle='#7e5230';g.beginPath();g.arc(o.x-6,o.y-6,o.r*.55,0,TAU);g.fill();g.fillStyle='#4a2c14';g.beginPath();g.arc(o.x+8,o.y+7,5,0,TAU);g.fill();continue}
-    K.sq(o.i,o.x,o.y,o.r*2.4,{rot:o.rot*.3});if(o.d>0){g.save();g.translate(o.x,o.y);g.rotate(o.rot*.3);g.fillStyle=`rgba(112,72,36,${.88*o.d})`;o.sp.forEach(([a,b,r])=>{g.beginPath();g.arc(a,b,r,0,TAU);g.fill()});g.restore()}}
-   g.fillStyle='#fff';rr(g,-10,H-74,W+20,100,40);g.fill();g.fillStyle='#dff3ff';rr(g,-10,H-50,W+20,80,30);g.fill();
-   g.fillStyle='#ffffff';for(let i=0;i<9;i++){g.beginPath();g.arc(i*45+10,H-74+Math.sin(K.time*2+i)*3,22,0,TAU);g.fill()}
-   g.fillStyle='#b8e2f8';for(let i=0;i<9;i++){g.beginPath();g.arc(i*45+30,H-66+Math.sin(K.time*2+i)*3,6,0,TAU);g.fill()}}}}
+  draw(){if(!okI(I.fond))K.bg('#7fd3f5','#e3f7ff');else g.drawImage(I.fond,0,0,W,H);
+   /* bulles de fond, discrètes */
+   for(const b of bulles){const x=b.x+Math.sin(b.p*1.3)*6;g.globalAlpha=.55;g.strokeStyle=`hsl(${(b.h+K.time*30)%360},80%,88%)`;g.lineWidth=1.2;g.beginPath();g.arc(x,b.y,b.r,0,TAU);g.stroke();
+    g.fillStyle='rgba(255,255,255,.14)';g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(x-b.r*.38,b.y-b.r*.38,b.r*.22,0,TAU);g.fill();g.globalAlpha=1}
+   for(const o of it){if(o.k==1){const w=1+Math.sin(K.time*7+o.p)*.06;if(!pic(I.boue[o.v],o.x,o.y,o.r*2.5,o.rot*.4,1,w,2-w)){g.fillStyle='#5e3a1e';g.beginPath();g.arc(o.x,o.y,o.r,0,TAU);g.fill()}continue}
+    if(o.k==2){const open=o.hit||Math.sin(K.time*9+o.p)>0;if(!pic(I.crabe[open?0:1],o.x,o.y,o.r*2.7,o.hit?o.rot:Math.sin(K.time*6+o.p)*.15)){g.fillStyle='#e8553f';g.beginPath();g.arc(o.x,o.y,o.r,0,TAU);g.fill()}continue}
+    K.sq(o.i,o.x,o.y,o.r*2.4,{rot:o.rot*.3});
+    if(o.d>0){g.save();g.translate(o.x,o.y);g.rotate(o.rot*.3);o.sp.forEach(([a,b,r,v,ro])=>{if(!pic(I.boue[v],a,b,r,ro,.95*Math.min(1,o.d*1.25))){g.fillStyle=`rgba(112,72,36,${.88*o.d})`;g.beginPath();g.arc(a,b,r*.45,0,TAU);g.fill()}});g.restore()}}
+   /* bord de la baignoire et mousse, devant tout le reste */
+   if(okI(I.bord))g.drawImage(I.bord,0,H-I.bord.naturalHeight/2,W,I.bord.naturalHeight/2);
+   else{g.fillStyle='#fff';rr(g,-10,H-74,W+20,100,40);g.fill();g.fillStyle='#ffffff';for(let i=0;i<9;i++){g.beginPath();g.arc(i*45+10,H-74+Math.sin(K.time*2+i)*3,22,0,TAU);g.fill()}}}}}
 
 /* ===================== 2. Le Distributeur de friandises ===================== */
 function friand(K){const{t,g}=K,R=8,n=t<3?6:8,bw=78,bh=80,x0=(W-4*bw-24)/2,y0=H-Math.ceil(n/4)*(bh+8)-10;
@@ -322,7 +341,7 @@ function fusion(K){const{t,g}=K,L=30,RW=W-30,B=H-20,TOP=132,RS=[13,18,24,31,39,4
    K.txt('Suivante',W-54,22,12,'#fff');jelly(W-54,48,12,nx)}}}
 
 const GAMES=[
- {nom:'Le Bain moussant',ico:'🛁',genre:'Adresse',how:'Des squishies tout sales sautent hors du bain. Frotte-les vite (doigt ou souris) pour les laver avant qu’ils retombent. Évite les boules de boue !',keys:'Clavier : maintiens Espace pour frotter.',make:bain},
+ {nom:'Le Bain moussant',ico:'🛁',genre:'Adresse',how:'Des squishies tout sales sautent hors du bain. Frotte-les vite (doigt ou souris) pour les laver avant qu’ils retombent. Ne touche pas la boue ni le petit crabe pinceur !',keys:'Clavier : maintiens Espace pour frotter.',make:bain},
  {nom:'Le Distributeur de friandises',ico:'🍓',genre:'Mémoire',how:'Un squishy passe sa commande. Retiens les ingrédients, puis touche-les dans le même ordre avant la fin du chrono.',keys:'Clavier : touches 1 à 8.',make:friand},
  {nom:'L’Attrape-squishy',ico:'🧸',genre:'Timing',how:'La pince se balance au-dessus du nid. Touche l’écran au bon moment pour attraper les jetons et les œufs. Évite les rochers !',keys:'Clavier : Espace pour lâcher la pince.',make:pince},
  {nom:'Le Memory express',ico:'🃏',genre:'Observation',how:'Les cartes se montrent 2 secondes, puis se cachent. Retrouve toutes les paires de squishies avant la fin du temps.',keys:'Clavier : flèches pour choisir, Espace pour retourner.',make:memo},
