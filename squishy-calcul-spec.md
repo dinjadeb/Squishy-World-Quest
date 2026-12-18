@@ -271,6 +271,8 @@ Toujours : 10 questions, résultat entier et positif, pas de doublon dans un niv
 
 Images 3D : `img/sq/001.webp` à `100.webp` (384 px, fond transparent). Quand une image manque, le jeu dessine le squishy en SVG. Fait : les 100 squishies.
 
+Toucher : dans la fiche d’un squishy, on le presse au doigt là où on veut (dessus, côté, avec deux doigts) : la mousse se creuse sous le doigt avec une ombre douce, le squishy s’aplatit dans le sens de la pression, et le creux suit le doigt. Au relâchement, il reprend sa forme selon sa texture : Lisse, Duveteux et Alvéolé remontent lentement (« slow rise »), Gel tremblote, À pois rebondit, Marbré résiste et revient vite. Clavier : Entrée garde l’ancien rebond. Petite vibration sur les téléphones qui le permettent.
+
 Son : chaque texture a son propre son quand on presse le squishy. Lisse = moelleux, Gel = jelly, Pailleté = pétillant, Marbré = dur, À pois = rebondissant, Duveteux = duveteux, Nacré = cristallin, Nervuré = craquant, Granité = croustillant, Alvéolé = spongieux. La hauteur du son change selon le squishy et la famille : les 100 sons sont tous différents. Le bouton Son coupe tout.
 
 | N° | Nom | Famille | Texture | Corps | Couleurs | Accessoires |

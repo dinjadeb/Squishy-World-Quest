@@ -227,7 +227,7 @@ main{padding-bottom:70px}
 #trs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:12px}#trs div{text-align:center;font-size:14px;font-weight:700;line-height:1.2}#trs svg{width:56px;margin:auto}#trs .no{color:var(--soft)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}#trs{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padding:24px;width:min(420px,calc(100vw - 32px));text-align:center}dialog::backdrop{background:#1d0820b8}
-#box{display:grid;gap:10px;justify-items:center}#big{width:min(250px,70%);padding:0;touch-action:none}#big svg{transition:transform .18s}#big:active svg{transform:scale(1.22,.66)}
+#box{display:grid;gap:10px;justify-items:center}#big{width:min(250px,70%);padding:0;touch-action:none}#big svg{transition:transform .18s}#big:active svg{transform:scale(1.22,.66)}#big{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 </style>
 <main id="shop" hidden><div class="wrap"><div class="hd"><h1>La boutique</h1><p id="shopSub"></p><div class="row" id="filt"><button class="alt" data-f="all">Tous</button><button class="alt" data-f="can">Je peux l’acheter</button><button class="alt" data-f="miss">Il me manque</button><button class="alt" data-f="excl">✨ Exclusivités</button></div></div><section class="fam" id="dgS" hidden><div><h2>Squishies déguisés</h2><span>Exclusivités, bientôt dans la boutique</span></div><div class="grid" id="dgL"></div></section><div id="shopL"></div></div></main>
 <main id="rank" hidden><div class="wrap"><div class="hd"><h1>Classement</h1><p class="soft">Les joueurs de cet appareil. Plus le niveau est difficile, plus il rapporte de points : score × difficulté (de 1 à 10). L’entraînement compte aussi.</p></div>
@@ -241,10 +241,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121818"></script>
-<script src="langue.js?v=2026121818"></script>
-<script src="jeux.js?v=2026121818"></script>
-<script src="musique.js?v=2026121818"></script>
+<script src="langue-en.js?v=2026121819"></script>
+<script src="langue.js?v=2026121819"></script>
+<script src="jeux.js?v=2026121819"></script>
+<script src="musique.js?v=2026121819"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -925,6 +925,64 @@ case 7:for(let j=0;j<7;j++)hiss('highpass',3200,1,.24,j*.034,.026);tone('triangl
 case 8:for(let j=0;j<11;j++)hiss('bandpass',1100+Math.random()*2200,1.2,.35+Math.random()*.4,j*.021+Math.random()*.01,.032);break;
 default:hiss('lowpass',1500,7,.4,0,.36,200);for(let j=0;j<3;j++)tone('sine',480+j*170,1100+j*200,.14,.12+j*.07,.06)}}catch(e){}};
 const anim=(el,c='boing')=>{const s=el.querySelector('svg,img.sq')||el;s.classList.remove(c);s.getBoundingClientRect();s.classList.add(c)};
+/* ---------- squishy pressable au doigt ----------
+   L'image du squishy est découpée en une grille de triangles qu'on déforme :
+   - là où le doigt appuie, la mousse se creuse ;
+   - tout le squishy s'aplatit dans le sens de la pression (appuyer dessus l'écrase vers le bas, sur le côté le pousse de l'autre côté)
+     et s'élargit un peu de travers, comme une vraie mousse ;
+   - en glissant le doigt, le creux suit ; deux doigts = deux creux ;
+   - au relâchement, il reprend sa forme selon sa texture (sans rebond si « réduire les animations ») ;
+   - une ombre douce se forme dans le creux ; petite vibration sur les téléphones qui le permettent (pas l'iPhone).
+   Toucher par texture (même ordre que TX) : p = profondeur max, k et c = ressort et freinage au relâchement.
+   c >= 2√k : remonte lentement sans rebond (mousse « slow rise ») ; c petit : tremblote (gel). */
+const TOUCHER=[{p:1,k:28,c:12},{p:1.15,k:95,c:3.2},{p:.9,k:80,c:7},{p:.5,k:210,c:22},{p:.95,k:130,c:4.5},{p:1.1,k:18,c:9.5},{p:.85,k:75,c:9},{p:.7,k:150,c:15},{p:.7,k:120,c:13},{p:1.15,k:24,c:10.5}];
+const pate=(()=>{const N=12,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),calm=matchMedia('(prefers-reduced-motion:reduce)');let cv=null,ctx=null,im=null,host=null,raf=0,last=0,used=0;const pts=new Map;let ct=[];
+ const st=()=>{if(raf)return;last=performance.now();raf=requestAnimationFrame(tick)};
+ const pos=(e)=>{const b=cv.getBoundingClientRect();return[cl((e.clientX-b.left)/b.width,-.1,1.1),cl((e.clientY-b.top)/b.height,-.1,1.1)]};
+ const warp=(x,y)=>{let X=x,Y=y;const m=1/Math.sqrt(Math.max(1,ct.length));for(const c of ct){if(Math.abs(c.d)<.002)continue;const[fx,fy]=c.f;let ux=fx-.5,uy=fy-.56;const L=Math.hypot(ux,uy)||1;ux/=L;uy/=L;
+   /* aplatissement : ancre du côté opposé au doigt */
+   const ax=.5-ux*.44,ay=.56-uy*.44,rx=X-ax,ry=Y-ay,al=rx*ux+ry*uy,px=rx-al*ux,py=ry-al*uy,k=.16*c.d*c.p*m;
+   const nal=al*(1-k),bul=1+k*.6*Math.sin(cl(al/.88,0,1)*Math.PI);X=ax+nal*ux+px*bul;Y=ay+nal*uy+py*bul;
+   /* creux sous le doigt */
+   const dx=x-fx,dy=y-fy,w=Math.exp(-(dx*dx+dy*dy)/(2*.2*.2));X-=ux*w*.09*c.d*c.p*m;Y-=uy*w*.09*c.d*c.p*m}return[X,Y]};
+ const tri=(W,H,s0,s1,s2,d0,d1,d2)=>{const[x0,y0]=s0,[x1,y1]=s1,[x2,y2]=s2,[u0,v0]=d0,[u1,v1]=d1,[u2,v2]=d2;
+   const den=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(!den)return;
+   const a=((u1-u0)*(y2-y0)-(u2-u0)*(y1-y0))/den,b=((v1-v0)*(y2-y0)-(v2-v0)*(y1-y0))/den,c=((u2-u0)*(x1-x0)-(u1-u0)*(x2-x0))/den,d=((v2-v0)*(x1-x0)-(v1-v0)*(x2-x0))/den,e=u0-a*x0-c*y0,f=v0-b*x0-d*y0;
+   /* triangle de découpe agrandi d'un demi-pixel pour cacher les coutures */
+   const mx=(u0+u1+u2)/3,my=(v0+v1+v2)/3,g=p=>{const l=Math.hypot(p[0]-mx,p[1]-my)||1;return[p[0]+(p[0]-mx)/l*.8,p[1]+(p[1]-my)/l*.8]};
+   ctx.save();ctx.beginPath();const q0=g(d0),q1=g(d1),q2=g(d2);ctx.moveTo(q0[0],q0[1]);ctx.lineTo(q1[0],q1[1]);ctx.lineTo(q2[0],q2[1]);ctx.closePath();ctx.clip();
+   ctx.setTransform(a*dpr,b*dpr,c*dpr,d*dpr,e*dpr,f*dpr);ctx.drawImage(im,0,0,W,H);ctx.restore()};
+ let dpr=1;
+ const paint=()=>{const W=cv.clientWidth,H=cv.clientHeight;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(dpr,0,0,dpr,0,0);
+   const P=[];for(let j=0;j<=N;j++){const row=[];for(let i=0;i<=N;i++){const[x,y]=warp(i/N,j/N);row.push([x*W,y*H])}P.push(row)}
+   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const s=(a,b)=>[a/N*W,b/N*H];
+    tri(W,H,s(i,j),s(i+1,j),s(i,j+1),P[j][i],P[j][i+1],P[j+1][i]);tri(W,H,s(i+1,j),s(i+1,j+1),s(i,j+1),P[j][i+1],P[j+1][i+1],P[j+1][i])}
+   /* ombre dans le creux, seulement sur le squishy (source-atop) */
+   ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-atop';
+   for(const c of ct){if(c.d<=.01)continue;const[x,y]=warp(c.f[0],c.f[1]),R=W*.2,gr=ctx.createRadialGradient(x*W,y*H,0,x*W,y*H,R);
+    gr.addColorStop(0,`rgba(60,25,70,${.26*cl(c.d,0,1)*c.p})`);gr.addColorStop(1,'rgba(60,25,70,0)');ctx.fillStyle=gr;ctx.fillRect(x*W-R,y*H-R,2*R,2*R)}ctx.restore()};
+ const tick=t=>{raf=0;const dt=Math.min(.05,(t-last)/1000);last=t;const soft=calm.matches;
+   for(const c of ct){const goal=c.on?1:0,K=c.on?260:c.k,C=c.on?30:soft?Math.max(c.c,2*Math.sqrt(c.k)):c.c;c.v+=(-K*(c.d-goal)-C*c.v)*dt;c.d+=c.v*dt;
+    if(c.on&&c.t){c.f[0]+=(c.t[0]-c.f[0])*Math.min(1,dt*18);c.f[1]+=(c.t[1]-c.f[1])*Math.min(1,dt*18)}}
+   ct=ct.filter(c=>c.on||Math.abs(c.d)>.003||Math.abs(c.v)>.01);paint();
+   if(ct.length)raf=requestAnimationFrame(tick);else fin()};
+ const fin=()=>{if(cv){cv.remove();cv=null}if(im)im.style.visibility='';};
+ const prep=el=>{const img=el.querySelector('img.sq');if(!img||!img.complete||!img.naturalWidth||img.classList.contains('shade'))return false;
+   if(host!==el||!cv){fin();host=el;im=img;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
+    const b=img.getBoundingClientRect(),hb=el.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);
+    cv.style.cssText=`position:absolute;left:${b.left-hb.left}px;top:${b.top-hb.top}px;width:${b.width}px;height:${b.height}px;pointer-events:none`;cv.width=Math.round(b.width*dpr);cv.height=Math.round(b.height*dpr);
+    el.style.position='relative';el.appendChild(cv);ctx=cv.getContext('2d');img.style.visibility='hidden'}return true};
+ return{
+  /* branche le squishy pressable sur un bouton qui contient une image de squishy ; son(i) joue le son du squishy */
+  attache(el,son,tex){
+   el.addEventListener('pointerdown',e=>{if(e.button>0||!prep(el))return;try{el.setPointerCapture(e.pointerId)}catch(x){}
+    const f=pos(e),T=TOUCHER[tex()]||TOUCHER[0],c={f:[...f],t:f,d:0,v:0,on:true,...T};pts.set(e.pointerId,c);ct.push(c);used=performance.now();son();try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}st()});
+   el.addEventListener('pointermove',e=>{const c=pts.get(e.pointerId);if(c&&cv)c.t=pos(e)});
+   const up=e=>{const c=pts.get(e.pointerId);if(c){c.on=false;pts.delete(e.pointerId);used=performance.now();st()}};
+   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up)},
+  /* vrai juste après une pression au doigt : le clic qui suit ne relance pas l'ancien rebond */
+  get recent(){return performance.now()-used<700},
+  stop(){pts.clear();ct=[];if(raf)cancelAnimationFrame(raf);raf=0;fin();host=null}}})();
 
 /* ---------- écrans ---------- */
 const open=l=>{const p=me();return l<=p.s0||p.st[l-1]>0},cur=()=>{const p=me();for(let l=p.s0;l<=100;l++)if(!p.st[l])return l;for(let l=1;l<=100;l++)if(!p.st[l])return l;return 100};
@@ -980,7 +1038,7 @@ let sel=0,essai=null;
 const avatar=()=>{const p=me(),acc=[...(p.acc||[])];if(essai&&!acc.includes(essai))acc.push(essai);$('avBig').innerHTML=dressed(p.fav,acc);
  $('avTxt').textContent=essai?trad`Essai : ${ACC.find(a=>a.id==essai).n} sur ${SQ[p.fav].n}. Cet accessoire arrive bientôt.`:trad`${SQ[p.fav].n} est ton compagnon. Les accessoires arrivent bientôt : touche-les pour les essayer. Pour changer de compagnon, touche un squishy de ta collection.`;
  $('accL').innerHTML=ACC.map(a=>`<button class="ac alt" data-a="${a.id}" aria-pressed="${essai==a.id}" aria-label="${trad`${a.n}, bientôt, essayer`}"><img src="img/acc/${a.id}.webp" alt=""><span>${a.n}</span><small>${trad('Bientôt')}</small><span class="lock" aria-hidden="true">🔒</span></button>`).join('')};
-const detail=(i,msg='')=>{sel=i;const s=SQ[i],p=me(),has=p.ow.includes(i),o=famOpen(s.w);$('big').innerHTML=draw(i,!o&&!has);if(!msg&&(o||has))squish(i);$('dN').textContent=o||has?s.n:trad('Mystère');$('dD').textContent=trad`N° ${i+1}, famille ${FAM[s.w]}, texture ${TX[s.t].toLowerCase()}, son ${TS[s.t]}`;
+const detail=(i,msg='')=>{pate.stop();sel=i;const s=SQ[i],p=me(),has=p.ow.includes(i),o=famOpen(s.w);$('big').innerHTML=draw(i,!o&&!has);if(!msg&&(o||has))squish(i);$('dN').textContent=o||has?s.n:trad('Mystère');$('dD').textContent=trad`N° ${i+1}, famille ${FAM[s.w]}, texture ${TX[s.t].toLowerCase()}, son ${TS[s.t]}`;
  $('dM').textContent=msg||(has?trad('Presse-le !'):!o?trad`Arrive au niveau ${s.w*10+1} pour ouvrir cette famille.`:p.tok<s.p?trad`Il te manque ${s.p-p.tok} jetons.`:trad`Il te restera ${p.tok-s.p} jetons.`);const b=$('dB');b.hidden=!has&&!o;b.disabled=has?p.fav==i:p.tok<s.p;b.innerHTML=has?trad(p.fav==i?'C’est ton compagnon':'Choisir comme compagnon'):trad`Adopter pour ${s.p}`+' <i class="coin"></i>';if(!$('dlg').open)$('dlg').showModal()};
 
 /* ---------- actions ---------- */
@@ -994,11 +1052,11 @@ $('ops').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){op=+b
 $('freeGo').onclick=()=>begin({op,dif});
 $('rkG').onclick=e=>{const b=e.target.closest('[data-w]');if(b){rkW=+b.dataset.w;rank();$('rkG').querySelector(`[data-w="${rkW}"]`).focus()}};
 $('accL').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;essai=essai==b.dataset.a?null:b.dataset.a;avatar();anim($('avBig'));squish(me().fav);$('accL').querySelector(`[data-a="${b.dataset.a}"]`).focus()};$('avBig').onclick=e=>{anim(e.currentTarget);squish(me().fav)};
-$('pal').onclick=e=>{anim(e.currentTarget);squish(me().fav)};$('big').onclick=e=>{anim(e.currentTarget);squish(sel)};
+$('pal').onclick=e=>{anim(e.currentTarget);squish(me().fav)};$('big').onclick=e=>{if(pate.recent)return;anim(e.currentTarget);squish(sel)};pate.attache($('big'),()=>squish(sel),()=>SQ[sel].t);
 $('filt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;shop();$('filt').querySelector(`[data-f="${filter}"]`).focus()}};
 $('shopL').onclick=$('collL').onclick=e=>{const b=e.target.closest('.it');if(b)detail(+b.dataset.i)};
 $('dB').onclick=()=>{const p=me(),s=SQ[sel];if(p.ow.includes(sel)){p.fav=sel;save(p);detail(sel,trad`${s.n} jouera avec toi !`)}else if(famOpen(s.w)&&p.tok>=s.p){p.tok-=s.p;p.ow.push(sel);save(p);detail(sel,trad`${s.n} rejoint ta collection !`);anim($('big'));snd(520,660,880,1180);setTimeout(()=>squish(sel),450)}head()};
-$('dX').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(view=='shop'||view=='coll')show(view,true)};
+$('dX').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{pate.stop();if(view=='shop'||view=='coll')show(view,true)};
 const sl=()=>{$('snd').textContent=trad(store.mute?'Activer les sons':'Couper les sons');$('mus').textContent=trad(store.music===false?'Activer la musique':'Couper la musique');$('mus').disabled=store.mute};
 let enRoute=false;MUSIQUE.regle(()=>enRoute&&!store.mute&&store.music!==false);
 $('mus').onclick=()=>{store.music=store.music===false;local();sl();MINI.unlock();MUSIQUE.maj()};
