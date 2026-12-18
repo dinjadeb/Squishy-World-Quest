@@ -17,3 +17,7 @@ Jouer : https://dinjadeb.github.io/Squishy-World-Quest/
 - `squishy-calcul-production.xlsx` : tableau de production.
 - `img/` : images de la carte du monde et des contrées ; `img/sq/` : images 3D des squishies ; `img/jeux/` : décors et objets 3D des mini-jeux ; `img/acc/` : accessoires d’avatar.
 - `references/` : images de référence à déposer (liste dans la spécification).
+
+## Tester un mini-jeu directement
+
+Ajouter `?jeu=N` à l’adresse (N de 1 à 10) lance tout de suite le mini-jeu N en entraînement libre, même si sa contrée est encore fermée. `&dif=1`, `2` ou `3` choisit Facile, Moyen ou Difficile. Aucun jeton ni étoile n’est gagné : la sauvegarde ne change pas. Exemple : `https://dinjadeb.github.io/Squishy-World-Quest/?jeu=3&dif=2`.
