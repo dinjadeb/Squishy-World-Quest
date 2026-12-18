@@ -10,5 +10,5 @@ Jouer : https://dinjadeb.github.io/Squishy-World-Quest/
 - `jeux.js` : les 10 mini-jeux (Canvas 2D, Web Audio, souris, tactile et clavier).
 - `squishy-calcul-spec.md` : spécification du jeu (règles, niveaux, jetons, squishies, sauvegarde, étapes).
 - `squishy-calcul-production.xlsx` : tableau de production.
-- `img/` : images de la carte du monde et des contrées ; `img/sq/` : images 3D des squishies ; `img/jeux/` : décors et objets 3D des mini-jeux.
+- `img/` : images de la carte du monde et des contrées ; `img/sq/` : images 3D des squishies ; `img/jeux/` : décors et objets 3D des mini-jeux ; `img/acc/` : accessoires d’avatar.
 - `references/` : images de référence à déposer (liste dans la spécification).

@@ -98,6 +98,14 @@ Code : `jeux.js` expose `window.MINI = {games, run, stop, unlock, cur}`. Chaque 
 - **Jetons** : `round(BASE[contrée] × score)` ; un niveau déjà réussi rejoué sans gagner plus d’étoiles ne rapporte que 20 % de ces jetons, avec `BASE = [25, 35, 55, 50, 60, 70, 80, 85, 130, 110]`, plus le bonus d’étoiles inchangé.
 - **Entraînement libre** : les mini-jeux des contrées déjà ouvertes, en Facile, Moyen ou Difficile. Ni jetons ni étoiles : on s’y entraîne seulement.
 
+## Avatar et accessoires
+
+- **Premier squishy** : à l’inscription, le joueur choisit son premier squishy parmi 4 dumplings (Ravi, Baobou, Baluchon, Shumi). Il devient son compagnon ; il peut ensuite en choisir un autre parmi ceux qu’il a adoptés.
+- **Mon avatar** (page Collection) : le compagnon en grand et 8 accessoires (chapeau magique, couronne, lunettes cœur, gros nœud, écharpe, fleur, casque audio, cape). Toucher un accessoire l’essaie sur le compagnon.
+- **Squishies déguisés** (Boutique) : 4 squishies avec des accessoires déjà choisis (Dorado royal, Matcha DJ, Bleu-Riz d’hiver, Betterave fleurie).
+- **Déblocage** : pour l’instant, tout est barré « Bientôt », sans prix. Le mode de déblocage reste à décider. Un achat réel demanderait de changer la règle « Aucun achat réel » et d’ajouter un contrôle parental.
+- **Placement** : chaque accessoire se place sur n’importe quel squishy grâce à la silhouette et à la position des yeux, mesurées sur chaque image (`BOX`).
+
 ## Carte et contrées
 
 | N° | Contrée | Niveaux | Calculs | Famille | Valeur | Décor actuel |
@@ -365,6 +373,7 @@ Un enregistrement par joueur :
 | `ow` | liste | Squishies adoptés, numérotés de 0 à 99 |
 | `fav` | nombre | Squishy compagnon |
 | `s0` | nombre | Niveau de départ (1 pour les nouveaux joueurs ; gardé pour les anciennes sauvegardes) |
+| `acc` | liste | Accessoires portés par le compagnon (vide tant que les accessoires sont « Bientôt ») |
 | `t` | nombre | Moment de la dernière sauvegarde (millisecondes) |
 | `del` | vrai ou absent | Joueur effacé |
 
