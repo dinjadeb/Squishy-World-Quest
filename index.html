@@ -81,7 +81,7 @@ nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
 @media(max-width:760px){nav{order:9;width:100%}nav{gap:2px}nav button{flex:1 1 auto;min-width:0;padding:8px 2px;font-size:clamp(12px,3.6vw,16px);letter-spacing:-.2px}#purse .soft{display:none}#brand{font-size:clamp(14px,4.3vw,21px);letter-spacing:0;white-space:nowrap}#who span{max-width:6em}}
 </style>
 <header id="top" hidden><div class="wrap">
-  <span id="brand" class="f">Squishy World Quest</span>
+  <span id="brand"><img src="img/logo-bandeau.webp" alt="Squishy World Quest" width="640" height="139"></span>
   <nav aria-label="Sections"><button data-v="play">Jouer</button><button data-v="shop">Boutique</button><button data-v="coll">Collection</button><button data-v="rank">Classement</button></nav>
   <span id="purse" aria-live="polite"><i class="coin"></i><b id="tok">0</b><span class="soft">jetons</span></span>
   <button id="who" aria-label="Changer de joueur"><span id="whoName"></span></button>
@@ -99,10 +99,13 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-we
 .opt:has(:checked){outline:3px solid var(--pink)}
 #plist{display:grid;gap:8px;margin-top:20px}.pl{display:flex;gap:8px}.pl .pick{flex:1;display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:18px;padding:8px 14px;text-align:left}.pl .pick svg{width:52px;flex:none}.pl .pick b{display:block;overflow-wrap:anywhere}
 .pl .del{background:var(--panel);border-radius:18px;padding:0 14px;font-size:15px;font-weight:700}
-@media(max-width:760px){#hello .wrap{grid-template-columns:minmax(0,1fr)}#pile{order:-1;grid-template-columns:repeat(6,minmax(0,1fr))}#pile button:nth-child(n+13){display:none}}
+#brand img{display:block;height:46px;width:auto;filter:drop-shadow(0 3px 6px #0005)}#brand{background:none;-webkit-text-stroke:0;filter:none;line-height:0}
+#logo{display:block;width:min(100%,460px);height:auto;margin:-10px auto 4px;filter:drop-shadow(0 12px 24px #0006)}#hello h1{font-size:clamp(22px,3.4vw,34px);text-align:center}
+@media(max-width:760px){#brand img{height:clamp(32px,10.5vw,44px)}#logo{width:min(92%,380px);margin-top:-14px}#hello .wrap{grid-template-columns:minmax(0,1fr)}#pile{order:1;grid-template-columns:repeat(6,minmax(0,1fr))}#pile button:nth-child(n+13){display:none}}
 </style>
 <main id="hello" hidden><div class="wrap">
   <div>
+    <img id="logo" src="img/logo.webp" alt="Squishy World Quest" width="760" height="591">
     <h1>Joue, gagne des jetons, adopte 100 squishies</h1>
     <div id="plist"></div>
     <form id="newp" autocomplete="off">

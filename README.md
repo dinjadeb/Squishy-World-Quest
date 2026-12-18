@@ -8,6 +8,7 @@ Jouer : https://dinjadeb.github.io/Squishy-World-Quest/
 
 - `index.html` : prototype jouable (un seul fichier, Three.js r128). S'ouvre directement dans un navigateur.
 - `jeux.js` : les 10 mini-jeux (Canvas 2D, Web Audio, souris, tactile et clavier).
+- `img/logo.webp` (accueil) et `img/logo-bandeau.webp` (en-tête) : logos du jeu.
 - `squishy-calcul-spec.md` : spécification du jeu (règles, niveaux, jetons, squishies, sauvegarde, étapes).
 - `squishy-calcul-production.xlsx` : tableau de production.
 - `img/` : images de la carte du monde et des contrées ; `img/sq/` : images 3D des squishies ; `img/jeux/` : décors et objets 3D des mini-jeux ; `img/acc/` : accessoires d’avatar.
