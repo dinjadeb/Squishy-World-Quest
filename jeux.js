@@ -72,13 +72,14 @@ const ING=[
  ['Bonbon',(g,x,y,s)=>{g.fillStyle='#b05cff';[-1,1].forEach(d=>{g.beginPath();g.moveTo(x+d*s*.2,y);g.lineTo(x+d*s*.46,y-s*.2);g.lineTo(x+d*s*.46,y+s*.2);g.closePath();g.fill()});g.beginPath();g.arc(x,y,s*.24,0,TAU);g.fill();g.strokeStyle='#e8c4ff';g.lineWidth=s*.05;g.beginPath();g.arc(x,y,s*.13,0,Math.PI*1.4);g.stroke()}]];
 
 /* ===================== 1. Le Bain moussant ===================== */
-function bain(K){const{t,g}=K,N=10,M=2+Math.round(t*.8),C=Math.round(M*.4),need=110+t*10,grav=560+t*35,RIM=424,Y0=446;/* RIM : surface de la mousse ; Y0 : départ, caché derrière le bord avant */
+function bain(K){const{t,g}=K,B=K.mode=='boss',MY=K.mode=='mys',N=B?14:10,M=2+Math.round(t*.8)+(B?3:0),C=Math.round(M*.4),need=110+t*10,grav=560+t*35,RIM=424,Y0=446;/* RIM : surface de la mousse ; Y0 : départ, caché derrière le bord avant */
  /* 0 = squishy sale, 1 = boule de boue, 2 = crabe pinceur */
  const q=shuf([...Array(N-1).fill(0),...Array(M-C).fill(1),...Array(C).fill(2)]);q.unshift(0);
- const I={fond:img('bain-fond'),bord:img('bain-bord'),boue:img('boue-1'),tache:[img('boue-2'),img('boue-3')],crabe:[img('crabe-1'),img('crabe-2')]};
+ const I={fond:K.fond('bain-fond'),bord:img('bain-bord'),boue:img('boue-1'),tache:[img('boue-2'),img('boue-3')],crabe:[img('crabe-1'),img('crabe-2')]};
  const bulles=Array.from({length:9},(_,i)=>({x:rnd(10,W-10),y:rnd(20,RIM),r:rnd(3,10),v:rnd(7,16),p:rnd(0,TAU),h:i*40}));
  let it=[],next=.4,clean=0,lost=0,hits=0,space=false,bt=0;
- const add=k=>{const x=rnd(85,W-85),vy=-Math.sqrt(2*grav*rnd(285,320)),air=-2*vy/grav,to=rnd(70,W-70),r=k==1?rnd(22,27):k==2?27:40;
+ /* mystère : certains squishies sortent à peine de la mousse */
+ const add=k=>{const x=rnd(85,W-85),vy=-Math.sqrt(2*grav*(MY&&!k&&Math.random()<.4?rnd(150,190):rnd(285,320))),air=-2*vy/grav,to=rnd(70,W-70),r=k==1?rnd(22,27):k==2?27:40;
   K.burst(x,RIM,'#ffffff',6,'bubble',60);it.push({k,x,y:Y0,vx:(to-x)/air,vy,r,d:1,i:pick(K.pool),v:ri(0,3),p:rnd(0,TAU),rot:k==1?rnd(0,TAU):0,vr:k==1?rnd(-2,2):rnd(-1.5,1.5),
    sp:Array.from({length:5},()=>[rnd(-.5,.5)*r,rnd(-.5,.45)*r,rnd(.36,.58)*r,ri(0,1),rnd(0,TAU)])})};
  const rub=(o,a,x,y)=>{o.d-=a/need;if(Math.random()<.45)K.burst(x,y,'#fff',1,'bubble',70);if(K.time-bt>.07){bt=K.time;K.sfx.bubble()}
@@ -92,7 +93,7 @@ function bain(K){const{t,g}=K,N=10,M=2+Math.round(t*.8),C=Math.round(M*.4),need=
     if((py-RIM)*(o.y-RIM)<0&&!o.hit)K.burst(o.x,RIM+4,'#ffffff',4,'bubble',55);
     if(space&&!o.k&&!o.ok&&seen(o)&&o===it.filter(a=>!a.k&&!a.ok&&seen(a)).sort((a,b)=>a.y-b.y)[0])rub(o,need*1.1*dt,o.x+rnd(-20,20),o.y+rnd(-20,20));
     if(o.y>Y0+10&&o.vy>0&&!o.hit){o.gone=1;if(!o.k&&!o.ok){lost++;K.sfx.bad();K.pop(o.x,RIM+30,'Raté !','#ffb3c7')}}if((o.ok||o.hit)&&o.y<-90||o.hit&&o.y>H+60)o.gone=1}
-   it=it.filter(o=>!o.gone);K.hud(trad`Propres : ${clean} / ${N}`,hits?trad`Oups : ${hits}`:'');K.prog((clean+lost)/N);
+   it=it.filter(o=>!o.gone);K.hud(trad`Propres : ${clean} / ${N}`,hits?trad`Oups : ${hits}`:'');K.prog((clean+lost)/N);K.boss(clean/N);
    if(!q.length&&!it.length)K.end(clean/N-hits*.08)},
   move(x,y,down,mouse,dx,dy){if(!down&&!mouse)return;const d=Math.min(40,Math.hypot(dx,dy));if(!d)return;
    for(const o of it){if(o.ok||o.gone||o.hit||!seen(o)||Math.hypot(x-o.x,y-o.y)>o.r+(o.k?2:12))continue;
@@ -116,13 +117,14 @@ function bain(K){const{t,g}=K,N=10,M=2+Math.round(t*.8),C=Math.round(M*.4),need=
    else{g.fillStyle='#fff';rr(g,-10,H-74,W+20,100,40);g.fill();g.fillStyle='#ffffff';for(let i=0;i<9;i++){g.beginPath();g.arc(i*45+10,H-74+Math.sin(K.time*2+i)*3,22,0,TAU);g.fill()}}}}}
 
 /* ===================== 2. Le Distributeur de friandises ===================== */
-function friand(K){const{t,g}=K,R=8,n=t<3?6:8,bw=78,bh=80,x0=(W-4*bw-24)/2,y0=H-Math.ceil(n/4)*(bh+8)-10;
+function friand(K){const{t,g}=K,B=K.mode=='boss',MY=K.mode=='mys',R=B?10:8,n=t<3?6:8,bw=78,bh=80,x0=(W-4*bw-24)/2,y0=H-Math.ceil(n/4)*(bh+8)-10;
  /* décor de la forêt moelleuse et friandises en images (dessins de secours tant qu'elles chargent) */
- const FOND=img('friand-fond'),IC=['fraise','glacage','etoile','cerise','chocolat','myrtille','menthe','bonbon'].map(x=>img('fri-'+x));
+ const FOND=K.fond('friand-fond'),IC=['fraise','glacage','etoile','cerise','chocolat','myrtille','menthe','bonbon'].map(x=>img('fri-'+x));
  const ing=(k,x,y,s,sq=1)=>{const im=IC[k];if(!okI(im))return ING[k][1](g,x,y,s);const d=s*1.18;g.save();g.translate(x,y);g.scale(1/sq,sq);g.drawImage(im,-d/2,-d/2,d,d);g.restore()};
  let r=0,ok=0,ord=[],got=0,ph='show',tm=0,tmax=1,who=pick(K.pool),fl=null,msg='';
- const len=()=>Math.min(5,2+Math.floor(t/3)+(r>=5?1:0)),inT=()=>2.6+ord.length*(1.45-t*.07);
- const nr=()=>{ord=Array.from({length:len()},()=>ri(0,n-1));got=0;ph='show';tm=tmax=1.3+ord.length*(.8-t*.04);who=pick(K.pool);msg=''};
+ const len=()=>Math.min(B?6:5,2+Math.floor(t/3)+(r>=5?1:0)+(B?1:0)),inT=()=>2.6+ord.length*(1.45-t*.07);
+ /* mystère : chaque commande a une friandise en double, à la suite */
+ const nr=()=>{ord=Array.from({length:len()},()=>ri(0,n-1));if(MY&&ord.length>1){const i=ri(1,ord.length-1);ord[i]=ord[i-1]}got=0;ph='show';tm=tmax=1.3+ord.length*(.8-t*.04);who=pick(K.pool);msg=''};
  const bx=k=>({x:x0+(k%4)*(bw+8),y:y0+Math.floor(k/4)*(bh+8)});
  const tap=k=>{if(ph=='res'||K.over)return;if(ph=='show'){ph='in';tm=tmax=inT()}
   if(k===ord[got]){got++;K.sfx.pop();fl=[k,.25,1];if(got==ord.length){ok++;K.sfx.good();msg='Miam, parfait !';K.burst(250,110,'#ffd84a',14,'star');ph='res';tm=.9}}
@@ -131,7 +133,7 @@ function friand(K){const{t,g}=K,R=8,n=t<3?6:8,bw=78,bh=80,x0=(W-4*bw-24)/2,y0=H-
  return{
   update(dt){tm-=dt;if(fl&&(fl[1]-=dt)<=0)fl=null;
    if(ph=='show'&&tm<=0){ph='in';tm=tmax=inT()}else if(ph=='in'&&tm<=0){K.sfx.bad();msg='Trop tard !';ph='res';tm=1.2}else if(ph=='res'&&tm<=0){r++;if(r>=R)K.end(ok/R);else nr()}
-   K.hud(trad`Commande ${Math.min(r+1,R)} / ${R}`,trad`Réussies : ${ok}`);K.prog(r/R)},
+   K.hud(trad`Commande ${Math.min(r+1,R)} / ${R}`,trad`Réussies : ${ok}`);K.prog(r/R);K.boss(ok/R)},
   down(x,y){for(let k=0;k<n;k++){const b=bx(k);if(x>b.x&&x<b.x+bw&&y>b.y&&y<b.y+bh)return tap(k)}},
   key(k,d){if(d&&/^[1-8]$/.test(k)&&+k<=n){tap(+k-1);return true}},
   draw(){if(okI(FOND))g.drawImage(FOND,0,0,W,H);else K.bg('#ffc3e1','#ffe9d6');K.sq(who,62,128,118,{sy:1+Math.sin(K.time*5)*.03});
@@ -150,7 +152,7 @@ function friand(K){const{t,g}=K,R=8,n=t<3?6:8,bw=78,bh=80,x0=(W-4*bw-24)/2,y0=H-
     ing(k,b.x+bw/2,b.y+bh/2-11,40,bo);K.txt(ING[k][0],b.x+bw/2,b.y+bh-12,13,'#6a3a5a','center','800');K.txt(String(k+1),b.x+12,b.y+12,12,'#8a5a8a','center','800')}}}}
 
 /* ===================== 3. L'Attrape-squishy ===================== */
-function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,cache=t>=2,pR=.16+t*.035,GY=372;
+function pince(K){const{t,g}=K,B=K.mode=='boss',MY=K.mode=='mys',TR=B?10:8,sp=(1.4+t*.22)*(MY?1.25:1),cache=t>=2,pR=.16+t*.035+(B?.08:0),GY=372;
  let ph=0,x=W/2,st='move',cy=92,tries=0,pts=0,held=null,show=0;
  const mk=()=>{const r=Math.random();return r<pR?'rock':r<pR+.24?'egg':'coin'};
  /* 6 places fixes dans la paille. Dès le niveau moyen, les objets s'enfoncent dans la paille et ressortent au hasard (h : 0 caché, 1 sorti) :
@@ -159,7 +161,7 @@ function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,cache=t>=2,pR=.16+t*.035,GY=372
  const sl=Array.from({length:6},(_,k)=>({x:k*58+35,k:mk(),re:0,v:k%2,h:1,up:true,tm:cache?.6+Math.random()*3:0}));
  /* décor du verger géant et objets en images (dessins de secours tant qu'elles chargent) */
  const RIM0=393,RIMC=-5;/* haut du bord avant du panier dans l'image de fond */
- const I={fond:img('pince-fond'),po:img('pince-ouverte'),pf:img('pince-fermee'),coin:img('jeton'),egg:img('oeuf'),rock:[img('rocher-1'),img('rocher-2')],};
+ const I={fond:K.fond('pince-fond'),po:img('pince-ouverte'),pf:img('pince-fermee'),coin:img('jeton'),egg:img('oeuf'),rock:[img('rocher-1'),img('rocher-2')],};
  const pic=(im,x,y,s,rot=0)=>{if(!okI(im))return false;const k=s/Math.max(im.naturalWidth,im.naturalHeight);g.save();g.translate(x,y);if(rot)g.rotate(rot);g.drawImage(im,-im.naturalWidth*k/2,-im.naturalHeight*k/2,im.naturalWidth*k,im.naturalHeight*k);g.restore();return true};
  const drop=()=>{if(st=='move'&&!K.over){st='down';K.sfx.whoosh()}};
  return{
@@ -171,7 +173,7 @@ function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,cache=t>=2,pR=.16+t*.035,GY=372
    else if(st=='up'){cy-=360*dt;if(cy<=92){cy=92;st='move';tries++;
     if(held=='coin'){pts+=1;K.sfx.good();K.pop(x,140,'+1 jeton','#ffe680')}else if(held=='egg'){pts+=1.5;K.sfx.win();K.pop(x,140,'Un œuf !','#fff')}else if(held=='rock'){pts-=1;K.sfx.bad();K.pop(x,140,'Un rocher…','#ffb3c7')}else{K.sfx.bump();K.pop(x,140,'Raté','#ddd')}
     if(held&&held!='rock')K.burst(x,110,'#ffd23a',10,'star');held=null;if(tries>=TR)K.end(pts/TR)}}
-   K.hud(trad`Essais : ${tries} / ${TR}`,trad`Points : ${pts}`);K.prog(tries/TR)},
+   K.hud(trad`Essais : ${tries} / ${TR}`,trad`Points : ${pts}`);K.prog(tries/TR);K.boss(Math.max(0,pts)/TR)},
   down:drop,key(k,d){if(d&&(k==' '||k=='Enter')){drop();return true}},
   draw(){const deco=okI(I.fond);
    if(deco)g.drawImage(I.fond,0,0,W,H);else{K.bg('#6a4cc9','#f6a6d8');g.fillStyle='#ffffff22';rr(g,14,40,W-28,H-56,26);g.fill();g.strokeStyle='#ffffff70';g.lineWidth=4;g.stroke();
@@ -182,6 +184,8 @@ function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,cache=t>=2,pR=.16+t*.035,GY=372
     else{g.fillStyle='#7c7f8f';g.beginPath();g.moveTo(ix-18,iy+10);g.lineTo(ix-14,iy-8);g.lineTo(ix,iy-16);g.lineTo(ix+16,iy-6);g.lineTo(ix+18,iy+10);g.closePath();g.fill();g.fillStyle='#9ea2b4';g.beginPath();g.arc(ix-3,iy-6,5,0,TAU);g.fill()}};
    /* objets dans la paille ; le bord avant du panier est redessiné par-dessus : ils ont l'air dedans, et s'y enfoncent */
    for(const s of sl)if(s.k&&s.h>.02)item(s.k,s.x,GY+8+(s.k=='egg'?-3:0)+(1-s.h)*56,s.v);
+   /* mystère : lucioles dans le verger de nuit */
+   if(MY)for(let i=0;i<14;i++){const fx=(i*97+Math.sin(K.time*.6+i)*30+400)%W,fy=90+(i*53)%250+Math.sin(K.time*.9+i*2)*14,a=.45+.45*Math.sin(K.time*3+i);g.fillStyle=`rgba(255,240,120,${a*.35})`;g.beginPath();g.arc(fx,fy,6,0,TAU);g.fill();g.fillStyle=`rgba(255,250,190,${a})`;g.beginPath();g.arc(fx,fy,2.2,0,TAU);g.fill()}
    if(deco){g.save();g.beginPath();g.moveTo(0,H);for(let i=0;i<=24;i++){const px=i/24*W,u=px/W*2-1;g.lineTo(px,RIM0+RIMC*u*u)}g.lineTo(W,H);g.closePath();g.clip();g.drawImage(I.fond,0,0,W,H);g.restore()}
    g.strokeStyle=deco?'#6a5a7a':'#d8d8e8';g.lineWidth=3;g.beginPath();g.moveTo(x,deco?72:60);g.lineTo(x,cy-12);g.stroke();
    const open=st=='down'?1:st=='up'?.15:.7;
@@ -192,33 +196,37 @@ function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,cache=t>=2,pR=.16+t*.035,GY=372
    g.setLineDash([4,6]);g.strokeStyle='#ffffff50';g.lineWidth=2;g.beginPath();g.moveTo(x,cy+40);g.lineTo(x,GY-20);g.stroke();g.setLineDash([])}}}
 
 /* ===================== 4. Le Memory express ===================== */
-function memo(K){const{t,g}=K,P=3+Math.round(t*5/9),cols=P<=3?3:4,N=P*2,rows=Math.ceil(N/cols),T=P*(6.5-t*.3);
+function memo(K){const{t,g}=K,B=K.mode=='boss',MY=K.mode=='mys',P=Math.min(8,3+Math.round(t*5/9)+(B?1:0)),cols=P<=3?3:4,N=P*2,rows=Math.ceil(N/cols),T=P*(6.5-t*.3);
  const faces=shuf([...new Set(K.pool)]).slice(0,P);while(faces.length<P)faces.push(faces[faces.length%Math.max(1,faces.length)]);
  const cs=Math.min((W-24)/cols-8,(H-40)/rows-8),gx=(W-cols*(cs+8)+8)/2,gy=(H-rows*(cs+8)+8)/2;
- const C=shuf([...faces.keys(),...faces.keys()]).map((f,k)=>({f,k,up:1,ok:0,fl:1,x:gx+(k%cols)*(cs+8),y:gy+Math.floor(k/cols)*(cs+8)}));
- let ph='peek',tm=2,open=[],wait=0,found=0,err=0,foc=0,kb=false;
+ const C=shuf([...faces.keys(),...faces.keys()]).map((f,k)=>({f,k,up:1,ok:0,fl:1,x:gx+(k%cols)*(cs+8),y:gy+Math.floor(k/cols)*(cs+8)}));C.forEach(c=>{c.tx=c.x;c.ty=c.y});
+ let ph='peek',tm=B?1.6:2,mix=MY?0:1,open=[],wait=0,found=0,err=0,foc=0,kb=false;
  /* décor des montagnes (terrasse du chalet), cartes et flocons en images ; dessins de secours tant qu'elles chargent */
- const I={fond:img('memo-fond'),dos:img('carte-dos'),face:img('carte-face'),or:img('carte-or'),flo:img('flocon')};
+ const I={fond:K.fond('memo-fond'),dos:img('carte-dos'),face:img('carte-face'),or:img('carte-or'),flo:img('flocon')};
  const flo=Array.from({length:7},()=>({x:Math.random()*W,y:Math.random()*H,v:10+Math.random()*14,s:10+Math.random()*12,p:Math.random()*6}));
+ const at=i=>{const x=gx+(i%cols)*(cs+8),y=gy+Math.floor(i/cols)*(cs+8);return C.find(c=>Math.abs(c.tx-x)<1&&Math.abs(c.ty-y)<1)};
  const score=()=>found/P-Math.max(0,err-P)*.04;
  const flip=c=>{if(ph!='play'||wait>0||!c||c.up||c.ok)return;c.up=1;K.sfx.tick();open.push(c);
   if(open.length==2){if(open[0].f==open[1].f){open.forEach(o=>{o.ok=1;K.burst(o.x+cs/2,o.y+cs/2,'#ffd84a',8,'star')});found++;K.sfx.good();open=[];if(found==P){K.sfx.win();K.end(score())}}else{err++;wait=.75}}};
  return{
   update(dt){tm-=dt;if(ph=='peek'&&tm<=0){ph='play';tm=T;C.forEach(c=>c.up=0);K.sfx.whoosh()}else if(ph=='play'&&tm<=0){ph='end';K.pop(W/2,H/2,'Temps écoulé !','#fff');K.end(score())}
    if(wait>0&&(wait-=dt)<=0){open.forEach(c=>c.up=0);open=[]}
+   /* mystère : à mi-temps, les cartes encore cachées échangent leurs places (on les voit bouger) */
+   if(!mix&&ph=='play'&&tm<T*.55&&!open.length&&wait<=0){const h=C.filter(c=>!c.ok);if(h.length>2){const pos=shuf(h.map(c=>[c.tx,c.ty]));h.forEach((c,i)=>{[c.tx,c.ty]=pos[i]});K.sfx.whoosh();K.pop(W/2,H/2,'Les cartes se mélangent !','#f4dcff')}mix=1}
+   for(const c of C){c.x+=(c.tx-c.x)*Math.min(1,dt*5);c.y+=(c.ty-c.y)*Math.min(1,dt*5)}
    for(const c of C){const to=c.up||c.ok?1:0;c.fl+=cl(to-c.fl,-dt*6,dt*6)}
    for(const f of flo){f.y+=f.v*dt;f.p+=dt;if(f.y>H+20){f.y=-20;f.x=Math.random()*W}}
-   K.hud(ph=='peek'?trad('Regarde bien !'):trad`Paires : ${found} / ${P}`,ph=='play'?trad`${Math.ceil(tm)} s`:'');K.prog(found/P)},
+   K.hud(ph=='peek'?trad('Regarde bien !'):trad`Paires : ${found} / ${P}`,ph=='play'?trad`${Math.ceil(tm)} s`:'');K.prog(found/P);K.boss(found/P)},
   down(x,y){kb=false;flip(C.find(c=>x>c.x&&x<c.x+cs&&y>c.y&&y<c.y+cs))},
-  key(k,d){if(!d)return;const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[k];if(m){kb=true;foc=cl(foc+m,0,N-1);return true}if(k==' '||k=='Enter'){kb=true;flip(C[foc]);return true}},
+  key(k,d){if(!d)return;const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[k];if(m){kb=true;foc=cl(foc+m,0,N-1);return true}if(k==' '||k=='Enter'){kb=true;flip(at(foc));return true}},
   draw(){if(okI(I.fond))g.drawImage(I.fond,0,0,W,H);else K.bg('#2fb4c9','#b9f0e4');
    if(okI(I.flo))for(const f of flo){g.save();g.globalAlpha=.75;g.translate(f.x+Math.sin(f.p)*8,f.y);g.rotate(f.p*.4);g.drawImage(I.flo,-f.s/2,-f.s/2,f.s,f.s);g.restore()}
    const img3=okI(I.dos)&&okI(I.face)&&okI(I.or);
    for(const c of C){const s=Math.abs(c.fl*2-1),w=cs*s,x=c.x+(cs-w)/2;g.fillStyle='#0003';rr(g,x+2,c.y+4,w,cs,14);g.fill();
     if(c.fl>.5){if(img3)g.drawImage(c.ok?I.or:I.face,x,c.y,w,cs);else{g.fillStyle=c.ok?'#fff6c8':'#fffdf6';rr(g,x,c.y,w,cs,14);g.fill();if(c.ok){g.strokeStyle='#ffc23a';g.lineWidth=4;g.stroke()}}g.save();g.beginPath();g.rect(x,c.y,w,cs);g.clip();K.sq(faces[c.f],c.x+cs/2,c.y+cs/2,cs*.74,{sx:s});g.restore()}
     else if(img3)g.drawImage(I.dos,x,c.y,w,cs);else{const gr=g.createLinearGradient(x,c.y,x+w,c.y+cs);gr.addColorStop(0,'#7c5cff');gr.addColorStop(1,'#c05cff');g.fillStyle=gr;rr(g,x,c.y,w,cs,14);g.fill();if(s>.3)K.txt('?',c.x+cs/2,c.y+cs/2,cs*.42,'#ffffffd0')}
-    if(kb&&C[foc]===c){g.strokeStyle='#fff';g.lineWidth=4;rr(g,c.x-4,c.y-4,cs+8,cs+8,17);g.stroke()}}
-   if(ph=='peek')K.txt('Mémorise les paires…',W/2,22,18,'#fff')}}}
+    if(kb&&at(foc)===c){g.strokeStyle='#fff';g.lineWidth=4;rr(g,c.x-4,c.y-4,cs+8,cs+8,17);g.stroke()}}
+   if(ph=='peek')K.txt('Mémorise les paires…',W/2,B?Math.max(60,gy-14):22,18,'#fff')}}}
 
 /* ===================== 5. Le Tri de la nurserie ===================== */
 function tri(K){const{t,g}=K,N=12,lim=3.4-t*.17,hue=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,gg=(n>>8&255)/255,b=(n&255)/255,M=Math.max(r,gg,b),m=Math.min(r,gg,b),d=M-m;if(!d)return -1;let x=M==r?((gg-b)/d)%6:M==gg?(b-r)/d+2:(r-gg)/d+4;return(x*60+360)%360};
@@ -235,7 +243,7 @@ function tri(K){const{t,g}=K,N=12,lim=3.4-t*.17,hue=h=>{const n=parseInt(h.slice
   update(dt){if(ban>0){if((ban-=dt)<=0)nb()}
    else if(cur){if(cur.fly){cur.x+=(cur.tx-cur.x)*Math.min(1,dt*9);cur.y+=(cur.ty-cur.y)*Math.min(1,dt*9);cur.sc-=dt*2.4;if(cur.sc<=.15){cur=null;nb()}}
     else{cur.sc=Math.min(1,cur.sc+dt*4);if((cur.tm-=dt)<=0){K.sfx.bad();K.pop(W/2,150,'Trop lent !','#ffb3c7');cur.fly=1;cur.tx=W/2;cur.ty=H+60}}}
-   K.hud(trad`Bébés : ${n} / ${N}`,trad`Bien triés : ${ok}`);K.prog(Math.max(0,n-1)/N)},
+   K.hud(trad`Bébés : ${n} / ${N}`,trad`Bien triés : ${ok}`);K.prog(Math.max(0,n-1)/N);K.boss(ok/N)},
   down(x,y){sx=x;sy=y},
   up(x,y){const dx=x-sx;if(Math.abs(dx)>30)sort(dx>0?1:0);else if(Math.hypot(x-sx,y-sy)<20)sort(x<W/2?0:1)},
   key(k,d){if(!d)return;if(k=='ArrowLeft'){sort(0);return true}if(k=='ArrowRight'){sort(1);return true}},
@@ -259,7 +267,7 @@ function eclo(K){const{t,g}=K,N=12,cx=W/2,cy=250,R=48,D=1.75-t*.09;
   update(dt){wait-=dt;if(wait<=0&&made<N){rings.push({r:R+170,v:170/D});made++;wait=D*.55+rnd(.35,.8)*(t>=5&&Math.random()<.3?.4:1)}
    for(const r of rings){r.r-=r.v*dt;if(r.r<R-20){rings.splice(rings.indexOf(r),1);judge(0,'Trop tard !','#ffb3c7');break}}
    if(born&&(born.t-=dt)<=0)born=null;if(made>=N&&!rings.length&&judged>=N)K.end(sum/N);
-   K.hud(trad`Œufs éclos : ${hatch}`,trad`Cercles : ${judged} / ${N}`);K.prog(judged/N)},
+   K.hud(trad`Œufs éclos : ${hatch}`,trad`Cercles : ${judged} / ${N}`);K.prog(judged/N);K.boss(sum/N)},
   down:tap,key(k,d){if(d&&(k==' '||k=='Enter')){tap();return true}},
   draw(){K.bg('#ffcf8a','#ff8fb8');g.fillStyle='#9a6234';g.beginPath();g.ellipse(cx,cy+58,104,34,0,0,TAU);g.fill();g.fillStyle='#c48a4e';g.beginPath();g.ellipse(cx,cy+50,88,24,0,0,TAU);g.fill();
    g.setLineDash([6,8]);g.strokeStyle='#ffffffa0';g.lineWidth=3;g.beginPath();g.arc(cx,cy,R,0,TAU);g.stroke();g.setLineDash([]);
@@ -282,7 +290,7 @@ function simon(K){const{t,g}=K,L=4+Math.round(t*6/9),gap=.62-t*.03,ids=shuf([...
   update(dt){if(lt>0&&(lt-=dt)<=0)lit=-1;tm-=dt;
    if(ph=='wait'&&tm<=0&&!K.over){ph='show';si=0;tm=.2;msg='Écoute bien…'}
    else if(ph=='show'&&tm<=0){if(si<seq.length){light(seq[si]);si++;tm=gap}else{ph='in';pos=0;msg='À toi de danser !'}}
-   K.hud(trad`Suite : ${seq.length} / ${L}`,trad`Vies : ${'♥'.repeat(Math.max(0,lives))}`);K.prog(best/L)},
+   K.hud(trad`Suite : ${seq.length} / ${L}`,trad`Vies : ${'♥'.repeat(Math.max(0,lives))}`);K.prog(best/L);K.boss(best/L)},
   down(x,y){P.forEach((p,k)=>{if(Math.hypot(x-p.x,y-p.y)<74)press(k)})},
   key(k,d){if(!d)return;const m={1:0,2:1,3:2,4:3,ArrowUp:0,ArrowRight:1,ArrowLeft:2,ArrowDown:3}[k];if(m!=null){press(m);return true}},
   draw(){K.bg('#2a1d6a','#5a2a8a');for(let i=0;i<4;i++){g.fillStyle=`rgba(255,255,255,${.04+.02*Math.sin(K.time*2+i)})`;g.beginPath();g.moveTo(40+i*95,0);g.lineTo(i*95-10,H);g.lineTo(i*95+90,H);g.fill()}
@@ -304,7 +312,7 @@ function saut(K){const{t,g}=K,TR=10,G=900,ang=1;
     if(vy>0)for(let i=on;i<C.length;i++){const[x,y]=pos(C[i]),top=y-18;if(oy<=top+2&&py>=top&&Math.abs(px-x)<=C[i].w/2+6){py=top;st='idle';off=cl(px-x,-C[i].w/2+10,C[i].w/2-10);if(i>on){on=i;ok++;K.sfx.land();K.burst(px-cam,py+10,'#fff',10,'dot',120);K.pop(px-cam,py-50,pick(['Hop !','Bravo !','Super saut !']))}else{K.sfx.bump();K.pop(px-cam,py-50,'Trop court','#ffe')}if(on>=C.length-2)add();break}}
     if(py>H+40){st='fall';rs=.7;K.sfx.bad();K.pop(W/2,H-80,'Plouf !','#ffb3c7')}}
    else if(st=='fall'&&(rs-=dt)<=0)st='idle';
-   cam+=(px-100-cam)*Math.min(1,dt*3);K.hud(trad`Sauts : ${tries} / ${TR}`,trad`Réussis : ${ok}`);K.prog(tries/TR)},
+   cam+=(px-100-cam)*Math.min(1,dt*3);K.hud(trad`Sauts : ${tries} / ${TR}`,trad`Réussis : ${ok}`);K.prog(tries/TR);K.boss(ok/TR)},
   down:go,up:rel,key(k,d){if(k==' '||k=='Enter'){d?go():rel();return true}},
   draw(){K.bg('#7ab8ff','#ffd6ec');g.fillStyle='#ffffff60';for(let i=0;i<8;i++){const x=((i*140-cam*.3)%1120+1120)%1120-100;cloud(g,x,60+(i*53)%160,60+i%3*20,'#ffffff70','#ffffff30')}
    C.forEach((c,i)=>{const[x,y]=pos(c);cloud(g,x-cam,y+4,c.w,i<=on?'#ffffff':'#fffdf2')});
@@ -329,7 +337,7 @@ function glisse(K){const{t,g}=K,n=6+Math.floor(t/4),NP=3,lo=2+Math.floor(t/3),sl
  const resetBtn={x:W-118,y:H-40,w:108,h:32};
  return{
   update(dt){const s=dt*14;let moving=false;if(ax!=x){ax+=cl(x-ax,-s,s);moving=true}if(ay!=y){ay+=cl(y-ay,-s,s);moving=true}if(this.was&&!moving)arrived();this.was=moving;
-   K.hud(trad`Puzzle ${Math.min(pz+1,NP)} / ${NP}`,trad`Coups : ${mv} / ${lim}`);K.prog(pz/NP)},
+   K.hud(trad`Puzzle ${Math.min(pz+1,NP)} / ${NP}`,trad`Coups : ${mv} / ${lim}`);K.prog(pz/NP);K.boss(sc/NP)},
   down(a,b){sx=a;sy=b},
   up(a,b){const dx=a-sx,dy=b-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>24)return move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));
    const r=resetBtn;if(a>r.x&&a<r.x+r.w&&b>r.y&&b<r.y+r.h){if(!busy&&mv){fails++;reset();K.sfx.tick()}return}
@@ -359,7 +367,7 @@ function fusion(K){const{t,g}=K,L=30,RW=W-30,B=H-20,TOP=132,RS=[13,18,24,31,39,4
   update(dt){cool-=dt;if(!K.over){time-=dt;for(let k=0;k<5;k++)step(dt/5)}
    const hi=bs.some(b=>b.age>1.2&&b.y-b.r<TOP&&Math.abs(b.vy)<120);danger=hi?danger+dt:Math.max(0,danger-dt*2);
    if(!K.over){if(score>=target){K.sfx.win();K.pop(W/2,90,'Objectif atteint !');K.end(1)}else if(danger>1.6){K.sfx.bad();K.pop(W/2,90,'Ça déborde !','#ffb3c7');K.end(score/target)}else if(time<=0){K.pop(W/2,90,'Temps écoulé !');K.end(score/target)}}
-   K.hud(trad`Score : ${score} / ${target}`,trad`${Math.max(0,Math.ceil(time))} s`);K.prog(score/target)},
+   K.hud(trad`Score : ${score} / ${target}`,trad`${Math.max(0,Math.ceil(time))} s`);K.prog(score/target);K.boss(score/target)},
   move(x,y,down,mouse){if(down||mouse)aim=x},down(x){aim=x},up(x){aim=x;drop()},
   key(k,d){if(!d)return;if(k=='ArrowLeft'){aim=Math.max(L,aim-14);return true}if(k=='ArrowRight'){aim=Math.min(RW,aim+14);return true}if(k==' '||k=='Enter'){drop();return true}},
   draw(){K.bg('#3b2a7a','#ff9fc8');g.fillStyle='#ffffff26';rr(g,L-8,TOP-60,RW-L+16,B-TOP+70,28);g.fill();g.strokeStyle='#ffffffb0';g.lineWidth=4;g.stroke();
@@ -371,24 +379,25 @@ function fusion(K){const{t,g}=K,L=30,RW=W-30,B=H-20,TOP=132,RS=[13,18,24,31,39,4
    K.txt('Suivante',W-54,22,12,'#fff');jelly(W-54,48,12,nx)}}}
 
 const GAMES=[
- {nom:'Le Bain moussant',ico:'🛁',genre:'Adresse',how:'Des squishies tout sales sautent hors du bain. Frotte-les vite (doigt ou souris) pour les laver avant qu’ils retombent. Ne touche pas la boue ni le petit crabe pinceur !',keys:'Clavier : maintiens Espace pour frotter.',fa:[85,5,50,10,60],make:bain},
- {nom:'Le Distributeur de friandises',ico:'🍓',genre:'Mémoire',how:'Un squishy passe sa commande. Retiens les ingrédients, puis touche-les dans le même ordre avant la fin du chrono.',keys:'Clavier : touches 1 à 8.',fa:[50,95,20,15,50],make:friand},
- {nom:'L’Attrape-squishy',ico:'🧸',genre:'Timing',how:'La pince se balance au-dessus du panier. Touche l’écran au bon moment pour attraper les jetons et les œufs. Évite les rochers ! En moyen et difficile, ils se cachent dans la paille.',keys:'Clavier : Espace pour lâcher la pince.',fa:[30,5,90,20,60],make:pince},
- {nom:'Le Memory express',ico:'🃏',genre:'Observation',how:'Les cartes se montrent 2 secondes, puis se cachent. Retrouve toutes les paires de squishies avant la fin du temps.',keys:'Clavier : flèches pour choisir, Espace pour retourner.',fa:[40,95,10,20,85],make:memo},
+ {nom:'Le Bain moussant',ico:'🛁',genre:'Adresse',how:'Des squishies tout sales sautent hors du bain. Frotte-les vite (doigt ou souris) pour les laver avant qu’ils retombent. Ne touche pas la boue ni le petit crabe pinceur !',keys:'Clavier : maintiens Espace pour frotter.',fa:[85,5,50,10,60],bn:'Le Roi Gadoue',mys:'Bain de minuit : certains squishies sortent à peine de la mousse. Sois rapide !',boss:'Le Roi Gadoue envahit le bain : plus de squishies à laver et plus de boue. Chaque squishy propre lui enlève de la vie !',make:bain},
+ {nom:'Le Distributeur de friandises',ico:'🍓',genre:'Mémoire',how:'Un squishy passe sa commande. Retiens les ingrédients, puis touche-les dans le même ordre avant la fin du chrono.',keys:'Clavier : touches 1 à 8.',fa:[50,95,20,15,50],bn:'Gourmandin',mys:'Machine dorée : chaque commande contient une friandise en double, l’une après l’autre.',boss:'Gourmandin a très faim : des commandes plus longues, et plus nombreuses. Chaque commande réussie lui enlève de la vie !',make:friand},
+ {nom:'L’Attrape-squishy',ico:'🧸',genre:'Timing',how:'La pince se balance au-dessus du panier. Touche l’écran au bon moment pour attraper les jetons et les œufs. Évite les rochers ! En moyen et difficile, ils se cachent dans la paille.',keys:'Clavier : Espace pour lâcher la pince.',fa:[30,5,90,20,60],bn:'Fripon',mys:'Verger de nuit : la pince se balance plus vite, à la lumière des lucioles.',boss:'Fripon a semé des rochers partout. Attrape jetons et œufs pour lui enlever de la vie !',make:pince},
+ {nom:'Le Memory express',ico:'🃏',genre:'Observation',how:'Les cartes se montrent 2 secondes, puis se cachent. Retrouve toutes les paires de squishies avant la fin du temps.',keys:'Clavier : flèches pour choisir, Espace pour retourner.',fa:[40,95,10,20,85],bn:'Frimas',mys:'Grotte de glace : à mi-temps, les cartes encore cachées se mélangent. Suis-les des yeux !',boss:'Frimas cache plus de paires et les montre moins longtemps. Chaque paire trouvée lui enlève de la vie !',make:memo},
  {nom:'Le Tri de la nurserie',ico:'🧺',genre:'Logique',how:'Des bébés squishies arrivent. Glisse chacun vers le bon panier (à gauche ou à droite) selon ce qui est écrit sur les paniers.',keys:'Clavier : flèches gauche et droite.',fa:[75,15,20,85,55],make:tri},
  {nom:'L’Éclosion rythmée',ico:'🥚',genre:'Précision',how:'Des cercles se referment sur l’œuf. Touche l’écran pile quand un cercle touche l’œuf : trois bons coups et il éclot !',keys:'Clavier : Espace.',fa:[40,5,95,5,50],make:eclo},
  {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre squishies chantent chacun une note. Écoute la suite, puis répète-la. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',fa:[20,95,45,15,40],make:simon},
  {nom:'Le Saut de nuage',ico:'☁️',genre:'Arcade',how:'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.',keys:'Clavier : maintiens puis relâche Espace.',fa:[30,5,90,15,60],make:saut},
  {nom:'Le Labyrinthe glissant',ico:'🧊',genre:'Puzzle',how:'Sur la glace, ton squishy glisse jusqu’au prochain obstacle. Fais-le arriver au coffre avant d’avoir épuisé tes coups.',keys:'Clavier : flèches.',fa:[10,35,10,95,70],make:glisse},
  {nom:'La Fusion de gelées',ico:'🍮',genre:'Puzzle',how:'Lâche des gelées dans le bocal. Deux gelées pareilles qui se touchent fusionnent. Atteins le score sans faire déborder le bocal !',keys:'Clavier : flèches pour viser, Espace pour lâcher.',fa:[30,20,65,80,60],make:fusion}];
-GAMES.forEach(x=>{x.nom=trad(x.nom);x.how=trad(x.how);x.keys=trad(x.keys);x.genre=trad(x.genre)});
+GAMES.forEach(x=>{x.mys=trad(x.mys||'Défi mystère : tout va un peu plus vite. Tiens bon !');x.boss=trad(x.boss||'Le boss de la contrée arrive ! Chaque réussite lui enlève de la vie.');x.nom=trad(x.nom);x.how=trad(x.how);x.keys=trad(x.keys);x.genre=trad(x.genre)});
 
 /* ---------- moteur commun ---------- */
 let cur=null;
 const stop=()=>{if(!cur)return;cancelAnimationFrame(cur.st.raf);cur.off();cur=null};
 const run=(cv,gi,t,api)=>{stop();const g=cv.getContext('2d');if(api.mute)muted=api.mute;
  const st={over:0,raf:0,last:performance.now(),down:false,px:null,py:null};
- const K={W,H,t,g,rnd,ri,pick,cl,sfx,pool:api.pool,all:api.all,fav:api.fav,info:api.info,fam:api.fam,name:api.name,time:0,parts:[],pops:[],get over(){return st.over},
+ const md=api.mode||'',G0=GAMES[gi];let bv=0,pv=0,hitT=0;
+ const K={W,H,t,g,mode:md,rnd,ri,pick,cl,sfx,pool:api.pool,all:api.all,fav:api.fav,info:api.info,fam:api.fam,name:api.name,time:0,parts:[],pops:[],get over(){return st.over},
   sq(i,x,y,s,o={}){if(s<=0)return;const im=api.img(i);g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);g.scale(o.sx||1,o.sy||1);g.globalAlpha*=o.a??1;
    if(im&&im.complete&&im.naturalWidth)g.drawImage(im,-s/2,-s/2,s,s);else{g.fillStyle=api.info(i).a;g.beginPath();g.arc(0,s*.1,s*.36,0,TAU);g.fill();face(g,0,s*.1,s*.36)}g.restore()},
   txt(s,x,y,size=20,c='#fff',al='center',w='700'){g.font=`${w} ${size}px Fredoka,Nunito,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.lineJoin='round';s=LX(s);
@@ -399,7 +408,10 @@ const run=(cv,gi,t,api)=>{stop();const g=cv.getContext('2d');if(api.mute)muted=a
   burst(x,y,c,n=10,kind='dot',sp=160){for(let i=0;i<n;i++){const a=rnd(0,TAU),v=rnd(.3,1)*sp;K.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(kind=='bubble'?40:0),l:1,d:rnd(.6,1.1),r:kind=='bubble'?rnd(4,9):rnd(2.5,5),c,kind})}},
   pop(x,y,s,c='#fff'){K.pops.push({x,y,s,c,l:1})},
   hud:api.hud,prog:api.prog,
-  end(f){if(st.over)return;st.over=1;setTimeout(()=>{if(cur&&cur.K===K){stop();api.done(cl(+f||0,0,1))}},900)},
+  /* défi mystère (niveau 5) et boss (niveau 10) : décor de variante s'il existe, sinon le décor normal */
+  fond(n){if(!md)return img(n);const k=n+'-'+md;return IMG[k]||(IMG[k]=Object.assign(new Image(),{onerror(){this.onerror=null;this.src='img/jeux/'+n+'.webp'},src:'img/jeux/'+k+'.webp'}))},
+  boss(v){bv=cl(+v||0,0,1)},
+  end(f){if(st.over)return;st.over=1;st.f=+f||0;setTimeout(()=>{if(cur&&cur.K===K){stop();api.done(cl(+f||0,0,1))}},900)},
   bg(a,b){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,W,H)}};
  const game=GAMES[gi].make(K);
  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(w&&(cv.width!=w||cv.height!=h)){cv.width=w;cv.height=h}};
@@ -407,9 +419,21 @@ const run=(cv,gi,t,api)=>{stop();const g=cv.getContext('2d');if(api.mute)muted=a
   game.update(dt);
   K.parts=K.parts.filter(p=>(p.l-=dt/p.d)>0);for(const p of K.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.kind!='bubble')p.vy+=300*dt;else p.vx*=.96}
   K.pops=K.pops.filter(p=>(p.l-=dt/1.1)>0);for(const p of K.pops)p.y-=40*dt;
-  g.setTransform(cv.width/W,0,0,cv.height/H,0,0);g.globalAlpha=1;game.draw(g);
+  g.setTransform(cv.width/W,0,0,cv.height/H,0,0);g.globalAlpha=1;game.draw(g);if(md)over(dt);
   for(const p of K.parts){g.globalAlpha=Math.min(1,p.l*1.5);if(p.kind=='star')star(g,p.x,p.y,p.r*1.6,p.c);else if(p.kind=='bubble'){g.strokeStyle=p.c;g.lineWidth=1.5;g.beginPath();g.arc(p.x,p.y,p.r,0,TAU);g.stroke();g.fillStyle='#ffffff40';g.fill()}else{g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,TAU);g.fill()}}
   for(const p of K.pops){g.globalAlpha=Math.min(1,p.l*2);K.txt(p.s,p.x,p.y,22,p.c)}g.globalAlpha=1};
+/* boss : portrait en haut à gauche et barre de vie qui baisse à chaque réussite ; bannière d'annonce au début */
+ const BI=md=='boss'?img('boss-'+(gi+1)):null,bn=G0.bn||LX('Le boss');
+ let BW=null;const white=()=>{if(BW||!okI(BI))return BW;const c=document.createElement('canvas');c.width=BI.naturalWidth;c.height=BI.naturalHeight;const x=c.getContext('2d');x.drawImage(BI,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return BW=c};
+ const over=dt=>{if(md=='boss'){if(bv>pv+.001){hitT=.4;pv=bv;sfx.pop()}hitT=Math.max(0,hitT-dt);const won=st.over&&st.f>=.5;if(won){bv=Math.min(1,bv+dt*1.6);pv=bv}const hp=1-bv,sh=hitT>0&&!CALM?Math.sin(hitT*60)*4:0;
+   g.save();g.fillStyle='rgba(20,16,60,.55)';rr(g,74,10,W-84,22,11);g.fill();const gr=g.createLinearGradient(78,0,W-14,0);gr.addColorStop(0,'#ff3d7f');gr.addColorStop(1,'#ffb03a');g.fillStyle=gr;if(hp>0){rr(g,78,14,(W-92)*hp,14,7);g.fill()}
+   g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=2;rr(g,74,10,W-84,22,11);g.stroke();g.restore();K.txt(bn,80+(W-92)/2,42,12,'#fff','center','800');
+   const s=66*(won?Math.max(0,1-(K.time-(st.wt??=K.time))*1.2):1)*(1+(CALM?0:Math.sin(K.time*3)*.03));
+   if(s>0){g.save();g.translate(40+sh,38);if(won)g.rotate((K.time-st.wt)*6);if(okI(BI))g.drawImage(BI,-s/2,-s/2,s,s);else{g.font=s*.7+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('👑',0,0)}
+    const wb=white();if(hitT>0&&wb){g.globalAlpha=Math.min(1,hitT*1.8);g.drawImage(wb,-s/2,-s/2,s,s)}g.restore()}
+   if(won){g.fillStyle='rgba(20,16,60,.6)';rr(g,30,H/2-36,W-60,72,20);g.fill();K.txt(LX('Boss battu !'),W/2,H/2,30,'#ffe27a','center','800')}}
+  const a=K.time<2.4?Math.min(1,(2.4-K.time)*2.5):0;if(a>0){g.save();g.globalAlpha=a;g.fillStyle=md=='boss'?'rgba(120,20,60,.72)':'rgba(70,30,140,.72)';rr(g,24,H*.36-30,W-48,60,18);g.fill();g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.stroke();
+   K.txt(md=='boss'?(G0.bn?trad`${bn} arrive !`:LX('Le boss arrive !')):LX('Défi mystère !'),W/2,H*.36,24,md=='boss'?'#ffe27a':'#f4dcff','center','800');g.restore()}};
  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
  const pd=e=>{e.preventDefault();A();cv.focus({preventScroll:true});try{cv.setPointerCapture(e.pointerId)}catch(x){}st.down=true;const[x,y]=pt(e);st.px=x;st.py=y;if(!st.over)game.down?.(x,y)};
  const pm=e=>{const[x,y]=pt(e);if(!st.over)game.move?.(x,y,st.down,e.pointerType=='mouse',x-(st.px??x),y-(st.py??y));st.px=x;st.py=y};

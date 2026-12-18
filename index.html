@@ -204,6 +204,12 @@ img.gi{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.42em;objec
 /* habiletés demandées par le mini-jeu : une barre par habileté */
 #gfac{display:grid;gap:3px;width:min(300px,100%);font-size:13px;font-weight:800}#gfac>div{display:grid;grid-template-columns:8.8em 1fr 3em;align-items:center;gap:8px;text-align:left}
 #gfac i{height:9px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;box-shadow:inset 0 1px 2px #0004}#gfac b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7c5cff,#ff6fd8)}#gfac small{text-align:right;opacity:.85}#gkeys{font-size:14px}#gintro .go{min-width:12em}
+#gmode{max-width:30em;margin:0;padding:8px 14px;border-radius:14px;font-weight:700;font-size:.92em;line-height:1.35;background:linear-gradient(135deg,#7c3cff,#d84cff);color:#fff;box-shadow:0 0 18px #b06cff88}#gmode.boss{background:linear-gradient(135deg,#d8285f,#ff9a2e);box-shadow:0 0 18px #ff6a5a88}
+.pin.mys{background:linear-gradient(135deg,#9b5cff,#ff6fd8);color:#fff;border-color:#fff;animation:mysG 2.2s ease-in-out infinite}.pin.mys.lock{background:linear-gradient(135deg,#7a5ab8,#b06ac8);color:#ffffffcc}.pin .kr{font-size:.95em;line-height:1;opacity:.85}
+@keyframes mysG{50%{box-shadow:0 0 0 4px #ffffff33,0 0 22px #e07bff,0 8px 18px #0008}}
+.pin.boss{border-color:#ffd23a;box-shadow:0 0 0 4px #ffd23a55,0 8px 18px #0008}.pin .crown{position:absolute;top:-.95em;font-style:normal;font-size:.85em;line-height:1;filter:drop-shadow(0 2px 2px #0008)}
+.lv button.mys{background:linear-gradient(135deg,#9b5cff,#ff6fd8);color:#fff}.lv button.boss{outline:2px solid #ffd23a}
+@media(prefers-reduced-motion:reduce){.pin.mys{animation:none}}
 #ops button:disabled{opacity:.4}.pin .ico{font-size:.95em;line-height:1}
 #done .wrap{max-width:620px;text-align:center;padding-top:26px}#done .card{display:grid;gap:14px;justify-items:center}#dpal{width:190px}#dstars{display:flex;gap:8px}#dstars svg{width:58px}
 </style>
@@ -211,7 +217,7 @@ img.gi{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.42em;objec
   <div id="qtop"><button class="alt" id="quit">Quitter</button><div class="bar"><i id="qbar"></i></div><b id="qn"></b></div>
   <div id="gbox"><div id="ghead"><span id="qlab"></span><span id="ghud" role="status"></span></div>
    <div id="gwrap"><canvas id="gcv" tabindex="0" aria-label="Zone de jeu"></canvas>
-    <div id="gintro"><div id="gico" aria-hidden="true"></div><h2 id="gname"></h2><p id="ghow"></p><div id="gfac" role="list" aria-label="Habiletés demandées"></div><p id="gkeys" class="soft"></p><button class="go" id="gstart">Jouer !</button></div></div></div>
+    <div id="gintro"><div id="gico" aria-hidden="true"></div><h2 id="gname"></h2><p id="ghow"></p><p id="gmode" hidden></p><div id="gfac" role="list" aria-label="Habiletés demandées"></div><p id="gkeys" class="soft"></p><button class="go" id="gstart">Jouer !</button></div></div></div>
 </div></main>
 <main id="done" hidden><div class="wrap"><div class="card"><div id="dpal"></div><div id="dstars"></div><h1 id="dh"></h1><p id="dp"></p><p class="f" id="dt" style="font-size:30px"></p><div class="row" style="justify-content:center"><button class="go" id="dnext"></button><button class="alt" id="dagain">Recommencer</button><button class="alt" id="dshop">Boutique</button></div></div></div></main>
 
@@ -252,10 +258,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121834"></script>
-<script src="langue.js?v=2026121834"></script>
-<script src="jeux.js?v=2026121834"></script>
-<script src="musique.js?v=2026121834"></script>
+<script src="langue-en.js?v=2026121835"></script>
+<script src="langue.js?v=2026121835"></script>
+<script src="jeux.js?v=2026121835"></script>
+<script src="musique.js?v=2026121835"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -874,7 +880,8 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
    P.pts.forEach(([x,y],w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open',t_={lock:trad('fermée'),done:trad('trophée gagné'),now:trad('tu es ici'),open:trad('ouverte')}[st];
     h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t_}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GI(w)}</span>`}<span class="nm">${PL[w]}</span></button>`})}
   else P.pts.forEach(([x,y],i)=>{const l=cw*10+i+1,s=p.st[l]||0,st=l==c?'now':s>0?'done':open(l)||l<p.s0?'open':'lock';
-   h+=`<button class="pin ${st}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="${st=='lock'?trad`Niveau ${l}, verrouillé`:trad`Niveau ${l}, ${s} étoiles sur 3`}">${st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
+   const md=MODE(l),mx=md=='mys'?', '+trad('défi mystère'):md=='boss'?', '+trad('boss'):'';
+   h+=`<button class="pin ${st} ${md}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="${st=='lock'?trad`Niveau ${l}, verrouillé`+mx:trad`Niveau ${l}, ${s} étoiles sur 3`+mx}">${md=='boss'&&st!='lock'?'<i class="crown" aria-hidden="true">👑</i>':''}${md=='mys'?'?':md=='boss'&&st=='lock'?'<span class="kr" aria-hidden="true">👑</span>':st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
   const b=mode=='world'?P.pts[cl((c-1)/10|0,0,9)]:focusPt();h+=`<div id="buddy" style="left:${b[0]}%;top:${b[1]-4}%">${draw(p.fav)}</div>`;
   $('pins').innerHTML=h;const f=focusPt();place(f[0],f[1],snap);fxWake()};
  {const P=$('pic'),pts=new Map;let pinch=null,scroll=0,tap=0;
@@ -1024,21 +1031,23 @@ const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).leng
  if(!famOpen(op))op=0;
  $('ops').innerHTML=GN.map((x,w)=>`<button class="alt" data-o="${w}" aria-pressed="${w==op}" ${famOpen(w)?'':'disabled'}>${GI(w)} ${x.nom}</button>`).join('');
  $('difs').innerHTML=DIF.map(([n,,m],i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n}</button>`).join('');
- $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?trad(', trophée gagné'):''}</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''}" aria-label="${trad`Niveau ${k}, ${s} étoiles sur 3`}">${k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
+ $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?trad(', trophée gagné'):''}</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;const md=MODE(k);return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''} ${md}" aria-label="${trad`Niveau ${k}, ${s} étoiles sur 3`+(md=='mys'?', '+trad('défi mystère'):md=='boss'?', '+trad('boss'):'')}">${md=='mys'?'?':md=='boss'?'👑':k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
 const FAC=[['⚡',trad('Rapidité')],['🧠',trad('Mémoire')],['🎯',trad('Précision')],['🧩',trad('Logique')],['👀',trad('Observation')]];
-const begin=o=>{const w=o.l?(o.l-1)/10|0:o.op,t=o.l?(o.l-1)%10:DIF[o.dif][1];if(o.l)map.at(w);MINI.stop();q={...o,w,t};show('quiz')};
+/* dans chaque contrée : niveau 5 = défi mystère (décor et règle qui changent), niveau 10 = boss */
+const MODE=l=>!l?'':(l-1)%10==4?'mys':(l-1)%10==9?'boss':'';
+const begin=o=>{const w=o.l?(o.l-1)/10|0:o.op,t=o.l?(o.l-1)%10:DIF[o.dif][1];if(o.l)map.at(w);MINI.stop();q={...o,w,t,mode:o.l?MODE(o.l):o.mode||''};show('quiz')};
 const IMG={},sqImg=i=>SQIMG.has(i)?IMG[i]||(IMG[i]=Object.assign(new Image,{src:`img/sq/${String(i+1).padStart(3,'0')}.webp`})):null;
-const ask=()=>{if(!q||q.w==null)return show('play');MINI.stop();const G=GN[q.w];$('qlab').textContent=(q.l?trad`Niveau ${q.l}`:trad`Entraînement, ${DIF[q.dif][0].toLowerCase()}`)+' · '+G.nom;$('qn').textContent='';$('ghud').textContent='';$('qbar').style.width='0%';
- $('gico').innerHTML=GI(q.w,'gi big');$('gname').textContent=G.nom;$('ghow').textContent=G.how;$('gfac').innerHTML=FAC.map((f,i)=>{const v=G.fa?G.fa[i]:0;return`<div role="listitem" aria-label="${f[1]} ${v} %"><span>${f[0]} ${f[1]}</span><i><b style="width:${v}%"></b></i><small>${v} %</small></div>`}).join('');$('gkeys').textContent=G.keys;$('gintro').hidden=false;$('gstart').focus({preventScroll:true});
+const ask=()=>{if(!q||q.w==null)return show('play');MINI.stop();const G=GN[q.w];$('qlab').textContent=(q.l?trad`Niveau ${q.l}`:trad`Entraînement, ${DIF[q.dif][0].toLowerCase()}`)+' · '+(q.mode=='mys'?trad('Défi mystère'):q.mode=='boss'?trad('Boss'):G.nom);$('qn').textContent='';$('ghud').textContent='';$('qbar').style.width='0%';
+ $('gico').innerHTML=GI(q.w,'gi big');$('gname').textContent=G.nom;$('ghow').textContent=G.how;$('gmode').hidden=!q.mode;$('gfac').hidden=!!q.mode;if(q.mode=='boss'&&G.bn)$('gico').innerHTML=`<img class="gi big" src="img/jeux/boss-${q.w+1}.webp" alt="" draggable="false">`;$('gmode').className=q.mode||'';$('gmode').textContent=q.mode=='mys'?'✨ '+G.mys:q.mode=='boss'?'👑 '+G.boss:'';$('gfac').innerHTML=FAC.map((f,i)=>{const v=G.fa?G.fa[i]:0;return`<div role="listitem" aria-label="${f[1]} ${v} %"><span>${f[0]} ${f[1]}</span><i><b style="width:${v}%"></b></i><small>${v} %</small></div>`}).join('');$('gkeys').textContent=G.keys;$('gintro').hidden=false;$('gstart').focus({preventScroll:true});
  const cv=$('gcv'),c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height)};
 const playGame=()=>{if(!q)return;const p=me();$('gintro').hidden=true;
- MINI.run($('gcv'),q.w,q.t,{pool:SQ.filter(s=>famOpen(s.w)).map(s=>s.i),all:SQ.map(s=>s.i),fav:p.fav,fam:FAM,info:i=>SQ[i],name:i=>SQ[i].n,img:sqImg,mute:()=>store.mute,
+ MINI.run($('gcv'),q.w,q.t,{pool:SQ.filter(s=>famOpen(s.w)).map(s=>s.i),all:SQ.map(s=>s.i),fav:p.fav,fam:FAM,info:i=>SQ[i],name:i=>SQ[i].n,img:sqImg,mode:q.mode,mute:()=>store.mute,
   hud:(a,b)=>{$('ghud').textContent=a;$('qn').textContent=b},prog:f=>{$('qbar').style.width=Math.round(Math.min(1,Math.max(0,f))*100)+'%'},done:finish});MINI.unlock()};
 const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0,o0=q.l?p.st[q.l]||0:0,re=q.l&&o0>0&&s<=o0;/* niveau déjà réussi sans faire mieux : 20 % des jetons ; entraînement libre : aucun jeton */
  let gain=q.l?Math.round(BASE[q.w]*f*(re?.2:1)):0,bonus=0,tr=false;p.tok+=gain;
  /* record du mini-jeu (niveaux et entraînement) : points = score × numéro du niveau dans la contrée */const pts=Math.round(f*100*(q.t+1)),old=(p.best||={})[q.w],rec=!old||pts>old.p;if(rec)p.best[q.w]={p:pts,f:Math.round(f*100),t:q.t};
  if(q.l){const o=p.st[q.l]||0,had=trophy(q.w),B5=[0,2,3,5];if(s>o){bonus=(B5[s]-B5[o])*REW[q.w];p.st[q.l]=s;p.tok+=bonus}tr=!had&&trophy(q.w)}save(p);
- $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=trad(tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?');if(!q.l&&!tr)$('dh').textContent=trad(s>1?'Bel entraînement !':'Continue, ça vient !');
+ $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=trad(tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?');if(q.mode=='boss'&&s&&!tr)$('dh').textContent=trad('Boss battu !');if(q.mode=='mys'&&s&&!tr)$('dh').textContent=trad('Mystère résolu !');if(!q.l&&!tr)$('dh').textContent=trad(s>1?'Bel entraînement !':'Continue, ça vient !');
  $('dp').textContent=trad`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s&&!o0?' '+trad('Il faut 50 % pour passer au niveau suivant.'):'')+(rec&&pts?' '+trad`Nouveau record : ${pts} points !`:'')+(re?' '+trad(o0<3?'Niveau déjà réussi : 20 % des jetons. Gagne plus d’étoiles pour tout remporter.':'Niveau déjà réussi avec 3 étoiles : 20 % des jetons.'):'')+(bonus?' '+trad`Bonus d’étoiles : ${bonus} jetons.`:'');
  $('dt').innerHTML=q.l?`+${gain+bonus} <i class="coin"></i>`:trad('Entraînement : pas de jetons');const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l&&s&&q.l<100?trad`Niveau ${n}`:trad('Retour aux niveaux');$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';delete $('dnext').dataset.w;
  /* dernier niveau d'une contrée réussi : on ne file pas au niveau suivant, on va voir la nouvelle contrée sur la carte */
@@ -1103,7 +1112,7 @@ $('begin').onclick=()=>{MINI.unlock();snd(520,660,780);enRoute=true;hStep='choix
 LANGUE.dom(document.body);
 /* raccourci de test : ?jeu=3 (et &dif=1, 2 ou 3) lance directement ce mini-jeu en entraînement libre, même si sa contrée est fermée.
    Aucun jeton ni étoile : la sauvegarde ne change pas. Sans joueur, on choisit d'abord son joueur, puis le jeu se lance. */
-let devJeu=(()=>{const u=new URLSearchParams(location.search),j=+u.get('jeu'),d=+u.get('dif')||1;return j>=1&&j<=10?{op:j-1,dif:Math.min(3,Math.max(1,d))-1}:null})();
+let devJeu=(()=>{const u=new URLSearchParams(location.search),j=+u.get('jeu'),d=+u.get('dif')||1;const m=u.get('mode');return j>=1&&j<=10?{op:j-1,dif:Math.min(3,Math.max(1,d))-1,mode:['mys','boss'].includes(m)?m:''}:null})();
 const devLance=()=>{if(!devJeu||!me())return false;const o=devJeu;devJeu=null;enRoute=true;MUSIQUE.maj();begin(o);return true};
 const start=d=>{if(store.cur&&(!me()||me().del))store.cur=null;if(devJeu&&me()){connect();map.load();devLance();return}if(devJeu){enRoute=true;hStep='liste';show('hello');connect();map.load();return}if(d?.name)$('pname').value=d.name;if(d?.st)$(d.st)&&($(d.st).checked=true);if(me()&&d?.q?.qs){q=d.q;q.i<10?show('quiz'):show('play')}else if(['shop','coll','rank','play'].includes(d?.view)&&me())show(d.view);else show('intro');connect();map.load()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,q:null,name:$('pname').value,st:document.querySelector('[name=st]:checked')?.id}));

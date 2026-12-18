@@ -163,4 +163,16 @@ window.SQUISHY_EN={
 'Hop !':'Hop!','Super saut !':'Super jump!','Trop court':'Too short','Plouf !':'Splash!','Maintiens, puis relâche pour sauter':'Hold, then let go to jump',
 'Coffre trouvé, parfait !':'Chest found, perfect!','Coffre trouvé !':'Chest found!','Puzzle suivant…':'Next puzzle…','Plus de coups ! On recommence.':'Out of moves! Let’s try again.',
 '↺ Recommencer':'↺ Restart','Objectif atteint !':'Goal reached!','Ça déborde !':'It’s overflowing!','Suivante':'Next'
+,'Défi mystère':'Mystery challenge','Boss':'Boss','Boss battu !':'Boss defeated!','Mystère résolu !':'Mystery solved!','défi mystère':'mystery challenge','boss':'boss',
+'Le boss':'The boss','Défi mystère !':'Mystery challenge!','Le boss arrive !':'The boss is coming!','{} arrive !':'{} is coming!','Les cartes se mélangent !':'The cards are shuffling!',
+'Défi mystère : tout va un peu plus vite. Tiens bon !':'Mystery challenge: everything goes a bit faster. Hang in there!',
+'Le boss de la contrée arrive ! Chaque réussite lui enlève de la vie.':'The land’s boss is coming! Every success takes away some of its health.',
+'Bain de minuit : certains squishies sortent à peine de la mousse. Sois rapide !':'Midnight bath: some squishies barely pop out of the foam. Be quick!',
+'Le Roi Gadoue envahit le bain : plus de squishies à laver et plus de boue. Chaque squishy propre lui enlève de la vie !':'Le Roi Gadoue invades the bath: more squishies to wash and more mud. Every clean squishy takes away some of its health!',
+'Machine dorée : chaque commande contient une friandise en double, l’une après l’autre.':'Golden machine: every order has one treat twice in a row.',
+'Gourmandin a très faim : des commandes plus longues, et plus nombreuses. Chaque commande réussie lui enlève de la vie !':'Gourmandin is very hungry: longer orders, and more of them. Every order you get right takes away some of its health!',
+'Verger de nuit : la pince se balance plus vite, à la lumière des lucioles.':'Night orchard: the claw swings faster, by the light of the fireflies.',
+'Fripon a semé des rochers partout. Attrape jetons et œufs pour lui enlever de la vie !':'Fripon has scattered rocks everywhere. Grab tokens and eggs to take away its health!',
+'Grotte de glace : à mi-temps, les cartes encore cachées se mélangent. Suis-les des yeux !':'Ice cave: halfway through, the hidden cards shuffle. Follow them with your eyes!',
+'Frimas cache plus de paires et les montre moins longtemps. Chaque paire trouvée lui enlève de la vie !':'Frimas hides more pairs and shows them for less time. Every pair you find takes away some of its health!'
 };
