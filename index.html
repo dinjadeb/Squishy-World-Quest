@@ -241,10 +241,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121813"></script>
-<script src="langue.js?v=2026121813"></script>
-<script src="jeux.js?v=2026121813"></script>
-<script src="musique.js?v=2026121813"></script>
+<script src="langue-en.js?v=2026121814"></script>
+<script src="langue.js?v=2026121814"></script>
+<script src="jeux.js?v=2026121814"></script>
+<script src="musique.js?v=2026121814"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -1010,7 +1010,7 @@ $('pile').innerHTML=[0,50,96,33,20,61,73,15,38,41,81,93,55,98,46,87].map(i=>`<bu
 $('pile').onclick=e=>{const b=e.target.closest('button');if(b){anim(b);squish(+b.dataset.i)}};
 addEventListener('claude:export',e=>{if(me())e.detail.setRows('#collL',SQ.map(s=>({'N°':String(s.i+1),Nom:s.n,Famille:FAM[s.w],Texture:TX[s.t],Adopté:me().ow.includes(s.i)?'oui':'non'})))});
 document.querySelectorAll('.langs [data-l]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l==LANGUE.lang);b.onclick=()=>b.dataset.l!=LANGUE.lang&&LANGUE.choisir(b.dataset.l)});
-$('begin').onclick=()=>{MINI.unlock();snd(520,660,780);enRoute=true;hStep='choix';MUSIQUE.theme('village');MUSIQUE.maj();show('hello')};
+$('begin').onclick=()=>{MINI.unlock();snd(520,660,780);enRoute=true;hStep='choix';MUSIQUE.maj();show('hello')};
 LANGUE.dom(document.body);
 const start=d=>{if(store.cur&&(!me()||me().del))store.cur=null;if(d?.name)$('pname').value=d.name;if(d?.st)$(d.st)&&($(d.st).checked=true);if(me()&&d?.q?.qs){q=d.q;q.i<10?show('quiz'):show('play')}else if(['shop','coll','rank','play'].includes(d?.view)&&me())show(d.view);else show('intro');connect();map.load()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,q:null,name:$('pname').value,st:document.querySelector('[name=st]:checked')?.id}));
