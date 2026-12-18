@@ -147,7 +147,7 @@ function friand(K){const{t,g}=K,R=8,n=t<3?6:8,bw=78,bh=80,x0=(W-4*bw-24)/2,y0=H-
     g.save();g.shadowColor='rgba(70,35,20,.3)';g.shadowBlur=10;g.shadowOffsetY=4;g.fillStyle=f?(fl[2]?'rgba(200,255,216,.9)':'rgba(255,200,208,.9)'):'rgba(255,252,246,.78)';rr(g,b.x,b.y,bw,bh,18);g.fill();g.restore();
     const gr=g.createLinearGradient(0,b.y,0,b.y+bh);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(.5,'rgba(255,255,255,0)');g.fillStyle=gr;rr(g,b.x,b.y,bw,bh,18);g.fill();
     g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2;rr(g,b.x,b.y,bw,bh,18);g.stroke();
-    ing(k,b.x+bw/2,b.y+bh/2-11,40,bo);K.txt(ING[k][0],b.x+bw/2,b.y+bh-12,13,'#6a3a5a','center','800');K.txt(String(k+1),b.x+11,b.y+11,11,'#c8a8c8')}}}}
+    ing(k,b.x+bw/2,b.y+bh/2-11,40,bo);K.txt(ING[k][0],b.x+bw/2,b.y+bh-12,13,'#6a3a5a','center','800');K.txt(String(k+1),b.x+12,b.y+12,12,'#8a5a8a','center','800')}}}}
 
 /* ===================== 3. L'Attrape-squishy ===================== */
 function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,belt=t<2?0:12+t*7,pR=.16+t*.035,GY=372;
@@ -371,7 +371,11 @@ const run=(cv,gi,t,api)=>{stop();const g=cv.getContext('2d');if(api.mute)muted=a
  const K={W,H,t,g,rnd,ri,pick,cl,sfx,pool:api.pool,all:api.all,fav:api.fav,info:api.info,fam:api.fam,name:api.name,time:0,parts:[],pops:[],get over(){return st.over},
   sq(i,x,y,s,o={}){if(s<=0)return;const im=api.img(i);g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);g.scale(o.sx||1,o.sy||1);g.globalAlpha*=o.a??1;
    if(im&&im.complete&&im.naturalWidth)g.drawImage(im,-s/2,-s/2,s,s);else{g.fillStyle=api.info(i).a;g.beginPath();g.arc(0,s*.1,s*.36,0,TAU);g.fill();face(g,0,s*.1,s*.36)}g.restore()},
-  txt(s,x,y,size=20,c='#fff',al='center',w='700'){g.font=`${w} ${size}px Fredoka,Nunito,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=Math.max(3,size/5);g.strokeStyle='rgba(30,20,80,.5)';s=LX(s);g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)},
+  txt(s,x,y,size=20,c='#fff',al='center',w='700'){g.font=`${w} ${size}px Fredoka,Nunito,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.lineJoin='round';s=LX(s);
+   /* contour qui contraste avec la couleur du texte : texte foncé = halo blanc net, texte clair = contour sombre (avant : contour sombre partout, flou sur le texte foncé) */
+   const h=/^#([0-9a-f]{6})/i.exec(c),n=h?parseInt(h[1],16):0xffffff,lum=h?(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255:1;
+   if(lum<.55){g.lineWidth=Math.max(3,size/4);g.strokeStyle='rgba(255,255,255,.92)'}else{g.lineWidth=Math.max(3,size/5);g.strokeStyle='rgba(30,20,80,.5)'}
+   g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)},
   burst(x,y,c,n=10,kind='dot',sp=160){for(let i=0;i<n;i++){const a=rnd(0,TAU),v=rnd(.3,1)*sp;K.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(kind=='bubble'?40:0),l:1,d:rnd(.6,1.1),r:kind=='bubble'?rnd(4,9):rnd(2.5,5),c,kind})}},
   pop(x,y,s,c='#fff'){K.pops.push({x,y,s,c,l:1})},
   hud:api.hud,prog:api.prog,
