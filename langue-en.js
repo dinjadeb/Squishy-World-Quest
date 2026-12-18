@@ -13,11 +13,12 @@ window.SQUISHY_EN={
 'Choisis ton premier squishy':'Choose your first squishy','C’est parti !':'Let’s go!',
 'Aucun mot de passe. Ta collection est gardée en mémoire ici.':'No password. Your collection is saved right here.',
 'Quelques squishies à presser':'Some squishies to squeeze',
-'{} squishies, {} jetons':'{} squishies, {} tokens',
+'{} jetons':'{} tokens','{} jeton':'{} token',
 'Effacer':'Delete','Effacer {}':'Delete {}','Effacer {} ?':'Delete {}?',
 'Sa collection et ses jetons seront perdus pour de bon.':'Their collection and tokens will be lost for good.',
 'Oui, effacer':'Yes, delete','Non, garder':'No, keep',
 'Joueur {}':'Player {}',
+'Créer ton avatar':'Create your avatar','Partie existante':'Continue a game','Retour':'Back','Choisis ta partie':'Choose your game','Crée ton avatar':'Create your avatar',
 
 /* ---- carte et niveaux ---- */
 'Presser ton squishy':'Squeeze your squishy',
@@ -105,7 +106,7 @@ window.SQUISHY_EN={
 'Personne n’a encore joué à ce mini-jeu. Sois le premier !':'Nobody has played this mini-game yet. Be the first!',
 
 /* ---- réglages ---- */
-'Activer les sons':'Turn sounds on','Couper les sons':'Turn sounds off',
+'Activer les sons':'Turn sounds on','Couper les sons':'Turn sounds off','Activer la musique':'Turn music on','Couper la musique':'Turn music off',
 'Ta partie est sauvegardée sur cet appareil et dans le compte Claude connecté.':'Your game is saved on this device and in the connected Claude account.',
 'Ta partie est sauvegardée sur cet appareil. Connexion au compte en cours.':'Your game is saved on this device. Connecting to the account.',
 'Ta partie est sauvegardée dans ce navigateur, sur cet appareil.':'Your game is saved in this browser, on this device.',

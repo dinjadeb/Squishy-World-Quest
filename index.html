@@ -97,7 +97,7 @@ input[type=text]{width:100%;background:var(--tile);border:2px solid transparent;
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-weight:800;padding:0;margin-bottom:6px;display:block}
 .opt{display:flex;gap:10px;align-items:center;background:var(--tile);border-radius:14px;padding:10px 14px;min-height:48px;cursor:pointer}.opt input{accent-color:var(--pink);width:20px;height:20px;flex:none}
 .opt:has(:checked){outline:3px solid var(--pink)}
-#plist{display:grid;gap:8px;margin-top:20px}.pl{display:flex;gap:8px}.pl .pick{flex:1;display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:18px;padding:8px 14px;text-align:left}.pl .pick svg{width:52px;flex:none}.pl .pick b{display:block;overflow-wrap:anywhere}
+#plist{display:grid;gap:8px;margin-top:20px}#choix{display:grid;gap:14px;margin-top:26px}#choix button:disabled{opacity:.38;filter:grayscale(.6);cursor:not-allowed}#choix button{min-height:66px;font-size:clamp(19px,4.8vw,23px);border-radius:20px}#hBack{margin-top:16px;min-height:44px;padding:8px 18px}#hT2{text-align:center;margin-top:6px}.pl{display:flex;gap:8px}.pl .pick{flex:1;display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:18px;padding:8px 14px;text-align:left}.pl .pick svg,.pl .pick img.sq{width:56px;flex:none}.pl .pick .soft{font-size:15px;white-space:nowrap}.pl .pick b{display:block;overflow-wrap:anywhere}
 .pl .del{background:var(--panel);border-radius:18px;padding:0 14px;font-size:15px;font-weight:700}
 #brand img{display:block;height:46px;width:auto;filter:drop-shadow(0 3px 6px #0005)}#brand{background:none;-webkit-text-stroke:0;filter:none;line-height:0}
 #logo{display:block;width:min(100%,460px);height:auto;margin:-10px auto 4px;filter:drop-shadow(0 12px 24px #0006)}#hello h1{font-size:clamp(22px,3.4vw,34px);text-align:center}
@@ -121,7 +121,10 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-we
 <main id="hello" hidden><div class="wrap">
   <div>
     <img id="logo" src="img/logo.webp" alt="Squishy World Quest" width="760" height="591">
-    <h1>Joue, gagne des jetons, adopte 100 squishies</h1>
+    <h1 id="hT">Joue, gagne des jetons, adopte 100 squishies</h1>
+    <h2 id="hT2" hidden></h2>
+    <div id="choix"><button class="go" id="cNew"><span aria-hidden="true">✨</span> Créer ton avatar</button><button class="alt" id="cOld"><span aria-hidden="true">🎮</span> Partie existante</button></div>
+    <button class="alt" id="hBack" hidden><span aria-hidden="true">‹</span> Retour</button>
     <div id="plist"></div>
     <form id="newp" autocomplete="off">
       <div><label class="l" for="pname">Ton surnom de joueur</label><input type="text" id="pname" maxlength="16" placeholder="Ex. : Dumpling22"></div>
@@ -143,7 +146,7 @@ main{padding-bottom:70px}
 #map canvas,#pic{transition:opacity .23s}#hero.fade #map canvas,#hero.fade #pic{opacity:0}
 #pic{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:transparent}#pic:active{cursor:grabbing}
 #stage{position:absolute;left:0;top:0;transform-origin:0 0}#stage img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
-#pins{position:absolute;inset:0}
+#pins{position:absolute;inset:0}#fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;font:700 22px/1 Fredoka,Nunito,sans-serif;color:#3a1238;background:#fffdf6;border:4px solid #3a1238;width:52px;height:52px;box-shadow:0 6px 0 #3a123880,0 10px 18px #0006;padding:0}
 .pin small{position:absolute;bottom:-17px;font-size:12px;letter-spacing:1px;color:#ffb400;text-shadow:0 1px 2px #000,0 0 3px #000}
 .pin.done{background:#ffbe1a}.pin.now{background:#f0307a;color:#fff}.pin.lock{background:#b9aec0}.pin svg{width:46%}
@@ -173,7 +176,7 @@ main{padding-bottom:70px}
 @media(max-width:760px){#worlds{grid-template-columns:minmax(0,1fr)}#hud .in{padding:12px 14px}#hud .go{width:100%}}
 </style>
 <main id="play" hidden>
-  <section id="hero"><button id="pal" aria-label="Presser ton squishy"></button><div id="pic" hidden><div id="stage"><img id="picImg" alt=""><div id="pins"></div></div></div><div id="map" role="img" aria-label="Carte de la quête en 3D. Les mêmes niveaux sont dans la liste plus bas."></div>
+  <section id="hero"><button id="pal" aria-label="Presser ton squishy"></button><div id="pic" hidden><div id="stage"><img id="picImg" alt=""><canvas id="fx" aria-hidden="true"></canvas><div id="pins"></div></div></div><div id="map" role="img" aria-label="Carte de la quête en 3D. Les mêmes niveaux sont dans la liste plus bas."></div>
     <div id="place"><button id="mWorld" hidden aria-label="Carte du monde">Carte</button><button id="mPrev" aria-label="Contrée précédente">‹</button><div><b class="f" id="plN"></b><small id="plS"></small></div><button id="mNext" aria-label="Contrée suivante">›</button></div>
     <div id="hud"><div class="wrap"><div class="in"><div><h1 id="hi"></h1><p id="hiSub" role="status"></p></div><button class="go" id="next"></button></div></div></div></section>
   <div class="wrap">
@@ -235,12 +238,13 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
   <section class="card" style="margin-bottom:28px"><h2>Trophées</h2><p class="soft">Un trophée par contrée, quand ses 10 niveaux sont réussis.</p><div id="trs"></div></section><div id="collL"></div></div></main>
 
 <dialog id="dlg" aria-labelledby="dN"><div id="box"><button id="big" aria-label="Presser"></button><h2 id="dN"></h2><p id="dD" class="soft"></p><p id="dM" role="status"></p><div class="row" style="justify-content:center"><button class="go" id="dB"></button><button class="alt" id="dX">Fermer</button></div></div></dialog>
-<dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
+<dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121810"></script>
-<script src="langue.js?v=2026121810"></script>
-<script src="jeux.js?v=2026121810"></script>
+<script src="langue-en.js?v=2026121812"></script>
+<script src="langue.js?v=2026121812"></script>
+<script src="jeux.js?v=2026121812"></script>
+<script src="musique.js?v=2026121812"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -728,6 +732,53 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
   uz=cl(uz,frm.min,frm.max);stg.w=frm.sw0*uz;stg.h=stg.w*9/16;stg.x=W/2-fx/100*stg.w;stg.y=(frm.port?frm.top+frm.h/2:frm.cy)-fy/100*stg.h;putS(snap)};
  const zoomAt=(nz,mx,my)=>{const fx=(mx-stg.x)/stg.w,fy=(my-stg.y)/stg.h;uz=cl(nz,frm.min,frm.max);stg.w=frm.sw0*uz;stg.h=stg.w*9/16;stg.x=mx-fx*stg.w;stg.y=my-fy*stg.h;putS(true)};
  const focusPt=()=>{const P=pic();if(mode=='world')return P.pts[sel];const c=cur(),i=c>cw*10&&c<=cw*10+10?c-cw*10-1:c>cw*10+10?9:0;return P.pts[i]};
+
+ /* ---------- animations du décor : eau, cascades, fumée, oiseaux, papillons ----------
+    Une toile transparente sur l'image de la contrée. Positions en % de l'image (x en % de la largeur, y en % de la hauteur).
+    Arrêtées pendant les mini-jeux, quand la page est cachée, et si l'appareil demande moins de mouvement. */
+ const FX={0:{
+  /* tronçons de rivière visibles (coupés sous les ponts et sous l'arbre) */
+  eau:[[[27.5,25.6],[30,29.4],[33.1,32.2],[37.5,33.6],[43.8,34.7],[45.6,35.3]],[[50,39.1],[51.9,41.3],[53,43.9]],
+   [[57,53.3],[62.5,54.4],[66.3,55.6],[69.4,57.2],[71.9,60.6],[74.4,63.9],[76.9,67.8],[79.4,72.2],[82.5,75]],
+   [[52.5,69.8],[49.4,71.1],[45,72.2],[43.1,72.8]],[[33.8,77.8],[30.6,81.1],[28.1,85.6]]],
+  chutes:[[33.7,31.7,2.4,3],[53.1,44.2,3.4,9],[51.1,63.2,3.9,6]],
+  fumee:[[10.7,33.9],[82,23.9]],
+  ciel:[3,14],
+  fleurs:[[60.9,84.8],[65.7,80.5],[38,63.2],[74.5,75.3]]}};
+ const R9=.5625;/* hauteur de l'image / largeur : y en % de hauteur × R9 = y en % de largeur */
+ const fxInit=F=>{const S={t:0,smoke:[],st:0,birds:[],bt:1.5,glint:[],flies:F.fleurs.map(([x,y],i)=>({x,y,a:Math.random()*6,c:['#ffd23a','#ff8fc4','#9fd0ff','#ffffff'][i%4]}))};
+  for(const l of F.eau){const P=l.map(([x,y])=>[x,y*R9]);let L=0;const D=[0];for(let i=1;i<P.length;i++){L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);D.push(L)}
+   for(let k=0;k<Math.round(L*1.3);k++)S.glint.push({P,D,L,s:Math.random()*L,v:1.2+Math.random()*1.6,o:(Math.random()-.5)*1.1,ph:Math.random()*6})}
+  return S};
+ const along=(P,D,s)=>{let i=1;while(i<D.length-1&&D[i]<s)i++;const f=(s-D[i-1])/((D[i]-D[i-1])||1),a=P[i-1],b=P[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]};
+ const fxDraw=(g,F,S,dt,W)=>{const u=W/100,X=x=>x*u,Y=y=>y*R9*u;S.t+=dt;const t=S.t;
+  /* reflets qui glissent sur la rivière */
+  for(const q of S.glint){q.s=(q.s+q.v*dt)%q.L;const[x,y,an]=along(q.P,q.D,q.s),e=Math.min(1,q.s/1.5,(q.L-q.s)/1.5),a=(.12+.2*Math.sin(t*2.6+q.ph))*e;if(a<=.02)continue;
+   g.fillStyle=`rgba(255,255,255,${a.toFixed(3)})`;g.beginPath();g.ellipse(X(x-Math.sin(an)*q.o),(y+Math.cos(an)*q.o)*u,.42*u,.09*u,an,0,6.2832);g.fill()}
+  /* cascades : filets d'eau qui tombent et brume en bas */
+  F.chutes.forEach(([x,y,w,h],j)=>{g.lineCap='round';for(let k=0;k<9;k++){const ph=((t*(1.1+k%3*.25)+k*.37+j*.2)%1),cx=X(x+w*(.12+.76*((k*.618)%1))),y0=Y(y+h*ph*.85);
+    g.strokeStyle=`rgba(255,255,255,${(Math.sin(ph*Math.PI)*.4).toFixed(3)})`;g.lineWidth=.13*u;g.beginPath();g.moveTo(cx,y0);g.lineTo(cx,y0+Y(h*.16));g.stroke()}
+   for(let k=0;k<5;k++){const ph=(t*.7+k/5)%1,mx=X(x+w*(.2+.6*((k*.43)%1))),my=Y(y+h)-ph*1.2*u,mr=(.5+ph*1.1)*u,gr=g.createRadialGradient(mx,my,0,mx,my,mr);gr.addColorStop(0,`rgba(255,255,255,${((1-ph)*.28).toFixed(3)})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(mx,my,mr,0,6.2832);g.fill()}});
+  /* fumée des cheminées */
+  if((S.st-=dt)<=0){S.st=.5;F.fumee.forEach(([x,y])=>S.smoke.push({x,y,a:0,d:Math.random()*.6}))}
+  S.smoke=S.smoke.filter(p=>(p.a+=dt)<3.6);for(const p of S.smoke){const f=p.a/3.6,r=(.45+f*1.3)*u,al=.42*(1-f)*Math.min(1,p.a*3);
+   g.fillStyle=`rgba(246,244,240,${al.toFixed(3)})`;g.beginPath();g.arc(X(p.x+f*(1.6+p.d)+Math.sin(p.a*2+p.d*9)*.25),Y(p.y)-f*5*u,r,0,6.2832);g.fill()}
+  /* oiseaux en petits groupes */
+  if((S.bt-=dt)<=0){S.bt=7+Math.random()*7;const dir=Math.random()<.5?1:-1,y=F.ciel[0]+Math.random()*(F.ciel[1]-F.ciel[0]),n=2+(Math.random()*3|0),v=(4+Math.random()*2)*dir;
+   for(let i=0;i<n;i++)S.birds.push({x:dir>0?-3-i*2.2:103+i*2.2,y:y+(i%2?1.6:-1)*Math.ceil(i/2)*1.1,v,ph:Math.random()*6,s:.75+Math.random()*.3})}
+  S.birds=S.birds.filter(b=>b.x>-12&&b.x<112);g.strokeStyle='#4a3436';g.lineCap='round';g.lineJoin='round';
+  for(const b of S.birds){b.x+=b.v*dt;const x=X(b.x),y=Y(b.y)+Math.sin(t*2+b.ph)*.4*u,s=b.s*u,w=Math.sin(t*11+b.ph);g.lineWidth=s*.2;
+   g.beginPath();g.moveTo(x-s*1.2,y-w*s*.6);g.quadraticCurveTo(x-s*.5,y-s*.35-w*s*.25,x,y);g.quadraticCurveTo(x+s*.5,y-s*.35-w*s*.25,x+s*1.2,y-w*s*.6);g.stroke()}
+  /* papillons au-dessus des fleurs */
+  for(const f of S.flies){f.a+=dt;const x=X(f.x+2.2*Math.sin(f.a*.7)+.8*Math.sin(f.a*2.3)),y=Y(f.y+2*Math.sin(f.a*1.1))-1.2*u,s=.42*u,o=.35+.65*Math.abs(Math.sin(t*13+f.a));
+   g.fillStyle=f.c;for(const d of[-1,1]){g.beginPath();g.ellipse(x+d*s*.55*o,y,s*.6*o+.05,s*.75,0,0,6.2832);g.fill()}g.fillStyle='#3a1238';g.fillRect(x-.04*u,y-s*.45,.08*u,s*.9)}};
+ let fxRaf=0,fxLast=0,fxF=null,fxS=null;
+ const fxTick=now=>{fxRaf=0;const cv=$('fx'),F=view=='play'&&!calm&&!document.hidden&&mode=='sector'&&PIC.s[cw]&&!$('pic').hidden?FX[cw]:null;
+  if(!F){if(cv.width>1){cv.width=1;cv.height=1}fxLast=0;return}
+  if(fxF!==F){fxF=F;fxS=fxInit(F)}const dt=fxLast?Math.min(.05,(now-fxLast)/1000):0;fxLast=now;
+  const W=stg.w,d=Math.min(devicePixelRatio||1,2,3200/Math.max(1,W)),cw2=Math.round(W*d),ch=Math.round(stg.h*d);if(cv.width!=cw2||cv.height!=ch){cv.width=cw2;cv.height=ch}
+  const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,stg.h);fxDraw(g,F,fxS,dt,W);fxRaf=requestAnimationFrame(fxTick)};
+ const fxWake=()=>{if(!fxRaf)fxRaf=requestAnimationFrame(fxTick)};
  const paint=snap=>{const P=pic();$('pic').hidden=!P;el.style.visibility=P?'hidden':'';if(!P){$('hero').classList.remove('port');$('hero').style.height='';return}const img=$('picImg');if(!img.src.endsWith(P.src))img.src=P.src;const p=me(),c=cur();let h='';
   if(mode=='world'){P.pts.forEach(([x,y],w)=>{if(!famOpen(w))h+=`<i class="fog" style="left:${x}%;top:${y}%"></i>`});
    P.pts.forEach(([x,y],w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open',t_={lock:trad('fermée'),done:trad('trophée gagné'),now:trad('tu es ici'),open:trad('ouverte')}[st];
@@ -735,7 +786,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
   else P.pts.forEach(([x,y],i)=>{const l=cw*10+i+1,s=p.st[l]||0,st=l==c?'now':s>0?'done':open(l)||l<p.s0?'open':'lock';
    h+=`<button class="pin ${st}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="${st=='lock'?trad`Niveau ${l}, verrouillé`:trad`Niveau ${l}, ${s} étoiles sur 3`}">${st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
   const b=mode=='world'?P.pts[cl((c-1)/10|0,0,9)]:focusPt();h+=`<div id="buddy" style="left:${b[0]}%;top:${b[1]-4}%">${draw(p.fav)}</div>`;
-  $('pins').innerHTML=h;const f=focusPt();place(f[0],f[1],snap)};
+  $('pins').innerHTML=h;const f=focusPt();place(f[0],f[1],snap);fxWake()};
  {const P=$('pic'),pts=new Map;let pinch=null,scroll=0,tap=0;
   const rel=e=>{const r=P.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
   const two=()=>{const[a,b]=[...pts.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
@@ -774,7 +825,8 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
    el.onpointerup=e=>{const d=drag;drag=null;if(!d||d.m>8)return;if(mode=='world'){const w=nearReg(e);if(w<0)return;sel=w;tint();label();if(famOpen(w))enter(w);else wake();return}
     const l=nearPad(e);if(!l)return;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=trad`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${cur()}.`};el.onpointercancel=()=>drag=null;
    if(me()&&view=='play')sync()}catch(e){console.warn('Carte 3D indisponible',e);ready3=false;el.hidden=true;$('pal').hidden=false;if(me())label()}};s.onerror=()=>{el.hidden=true;if(me())label()};document.body.append(s)};
- return{load,sync,go,enter,world,at:at0,mode:()=>ready3?mode:'flat'}})();
+ document.addEventListener('visibilitychange',fxWake);
+ return{load,sync,go,enter,world,at:at0,fx:fxWake,mode:()=>ready3?mode:'flat'}})();
 
 /* ---------- sons ---------- */
 let ac;const snd=(...fs)=>{if(store.mute)return;try{ac=MINI.ctx();if(!ac)return;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.25,t+.1);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}};
@@ -800,10 +852,14 @@ const anim=(el,c='boing')=>{const s=el.querySelector('svg,img.sq')||el;s.classLi
 const open=l=>{const p=me();return l<=p.s0||p.st[l-1]>0},cur=()=>{const p=me();for(let l=p.s0;l<=100;l++)if(!p.st[l])return l;for(let l=1;l<=100;l++)if(!p.st[l])return l;return 100};
 const famOpen=w=>open(w*10+1)||w*10+1<me().s0,trophy=w=>Array.from({length:10},(_,j)=>me().st[w*10+j+1]>0).every(Boolean);
 const head=()=>{const p=me();$('top').hidden=!p||view=='hello'||view=='intro';if(!p)return;$('tok').textContent=p.tok;$('whoName').textContent=p.n;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
-const show=(v,keep)=>{view=v;if(v!='quiz')MINI.stop();for(const m of['intro','hello','play','quiz','done','shop','coll','rank'])$(m).hidden=m!=v;head();({intro:()=>{},hello:plist,play,quiz:ask,done:()=>{},shop,coll,rank})[v]();if(!keep)scrollTo(0,0)};
-const plist=()=>{if(!$('starter').querySelector('input'))$('starter').insertAdjacentHTML('beforeend',STARTERS.map((i,k)=>`<label><input type="radio" name="first" value="${i}"${k?'':' checked'}>${draw(i)}<span>${SQ[i].n}</span></label>`).join(''));const ps=live().sort((a,b)=>b.t-a.t);$('plist').innerHTML=ps.map(p=>`<div class="pl"><button class="pick" data-p="${esc(p.id)}">${draw(p.fav)}<span><b class="f">${esc(p.n)}</b><span class="soft">${trad`${p.ow.length} squishies, ${p.tok} jetons`}</span></span></button><button class="del" data-d="${esc(p.id)}" aria-label="${trad`Effacer ${esc(p.n)}`}">${trad('Effacer')}</button></div>`).join('')};
+const show=(v,keep)=>{view=v;if(v!='quiz')MINI.stop();MUSIQUE.doux(v=='quiz'||v=='done');for(const m of['intro','hello','play','quiz','done','shop','coll','rank'])$(m).hidden=m!=v;head();({intro:()=>{},hello:plist,play,quiz:ask,done:()=>{},shop,coll,rank})[v]();if(!keep)scrollTo(0,0)};
+let hStep='choix';
+/* accueil en étapes : choix (créer ou reprendre), liste des parties, ou création d'un joueur */
+const plist=()=>{const n=live().length;if(!n&&hStep=='liste')hStep='choix';$('cOld').disabled=!n;
+ $('choix').hidden=hStep!='choix';$('plist').hidden=hStep!='liste';$('newp').hidden=hStep!='nouveau';$('hBack').hidden=hStep=='choix';$('hT').hidden=hStep!='choix';$('hT2').hidden=hStep=='choix';$('hT2').textContent=hStep=='liste'?trad('Choisis ta partie'):trad('Crée ton avatar');
+ if(!$('starter').querySelector('input'))$('starter').insertAdjacentHTML('beforeend',STARTERS.map((i,k)=>`<label><input type="radio" name="first" value="${i}"${k?'':' checked'}>${draw(i)}<span>${SQ[i].n}</span></label>`).join(''));const ps=live().sort((a,b)=>b.t-a.t);$('plist').innerHTML=ps.map(p=>`<div class="pl"><button class="pick" data-p="${esc(p.id)}">${draw(p.fav)}<span><b class="f">${esc(p.n)}</b><span class="soft">${p.ow.length>1?trad`${p.ow.length} squishies`:trad`${p.ow.length} squishy`} · ${p.tok>1?trad`${p.tok} jetons`:trad`${p.tok} jeton`}</span></span></button><button class="del" data-d="${esc(p.id)}" aria-label="${trad`Effacer ${esc(p.n)}`}">${trad('Effacer')}</button></div>`).join('')};
 const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).length;$('pal').innerHTML=draw(p.fav);$('hi').textContent=trad`Salut ${p.n} !`;
- $('hiSub').textContent=all==100?trad('Les 100 niveaux sont réussis. Rejoue pour gagner des jetons !'):all>1?trad`${SQ[p.fav].n} t’attend. ${all} niveaux réussis sur 100.`:trad`${SQ[p.fav].n} t’attend. ${all} niveau réussi sur 100.`;$('next').textContent=trad`Jouer le niveau ${l}`;$('next').dataset.l=l;map.sync();
+ $('hiSub').textContent=all==100?trad('Les 100 niveaux sont réussis. Rejoue pour gagner des jetons !'):all>1?trad`${SQ[p.fav].n} t’attend. ${all} niveaux réussis sur 100.`:trad`${SQ[p.fav].n} t’attend. ${all} niveau réussi sur 100.`;$('next').textContent=trad`Jouer le niveau ${l}`;$('next').dataset.l=l;map.sync();map.fx();
  if(!famOpen(op))op=0;
  $('ops').innerHTML=GN.map((x,w)=>`<button class="alt" data-o="${w}" aria-pressed="${w==op}" ${famOpen(w)?'':'disabled'}>${x.ico} ${x.nom}</button>`).join('');
  $('difs').innerHTML=DIF.map(([n,,m],i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n}</button>`).join('');
@@ -865,9 +921,12 @@ $('filt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.datase
 $('shopL').onclick=$('collL').onclick=e=>{const b=e.target.closest('.it');if(b)detail(+b.dataset.i)};
 $('dB').onclick=()=>{const p=me(),s=SQ[sel];if(p.ow.includes(sel)){p.fav=sel;save(p);detail(sel,trad`${s.n} jouera avec toi !`)}else if(famOpen(s.w)&&p.tok>=s.p){p.tok-=s.p;p.ow.push(sel);save(p);detail(sel,trad`${s.n} rejoint ta collection !`);anim($('big'));snd(520,660,880,1180);setTimeout(()=>squish(sel),450)}head()};
 $('dX').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(view=='shop'||view=='coll')show(view,true)};
-const sl=()=>$('snd').textContent=trad(store.mute?'Activer les sons':'Couper les sons');
+const sl=()=>{$('snd').textContent=trad(store.mute?'Activer les sons':'Couper les sons');$('mus').textContent=trad(store.music===false?'Activer la musique':'Couper la musique');$('mus').disabled=store.mute};
+let enRoute=false;MUSIQUE.regle(()=>enRoute&&!store.mute&&store.music!==false);
+$('mus').onclick=()=>{store.music=store.music===false;local();sl();MINI.unlock();MUSIQUE.maj()};
 $('who').onclick=()=>{$('sN').textContent=me().n;sl();$('sync').textContent=trad({ok:'Ta partie est sauvegardée sur cet appareil et dans le compte Claude connecté.',wait:'Ta partie est sauvegardée sur cet appareil. Connexion au compte en cours.',off:'Ta partie est sauvegardée dans ce navigateur, sur cet appareil.',err:'Ta partie est sauvegardée sur cet appareil. Le compte ne répond pas pour l’instant.'}[cloud]);$('set').showModal()};
-$('snd').onclick=()=>{store.mute=!store.mute;local();sl();MINI.unlock()};$('sX').onclick=()=>$('set').close();$('chg').onclick=()=>{$('set').close();store.cur=null;q=null;local();show('hello')};
+$('snd').onclick=()=>{store.mute=!store.mute;local();sl();MINI.unlock();MUSIQUE.maj()};$('sX').onclick=()=>$('set').close();$('chg').onclick=()=>{$('set').close();store.cur=null;q=null;local();hStep='liste';show('hello')};
+$('cNew').onclick=()=>{hStep='nouveau';plist();$('pname').focus()};$('cOld').onclick=()=>{hStep='liste';plist();$('plist').querySelector('button')?.focus()};$('hBack').onclick=()=>{hStep='choix';plist();$('cNew').focus()};
 let rmId;$('plist').onclick=e=>{const a=e.target.closest('[data-p]'),d=e.target.closest('[data-d]');if(a){store.cur=a.dataset.p;local();map.world();show('play')}if(d){rmId=d.dataset.d;$('rN').textContent=trad`Effacer ${store.ps[rmId].n} ?`;$('rm').showModal()}};
 $('rX').onclick=()=>$('rm').close();$('rY').onclick=()=>{store.ps[rmId].del=true;save(store.ps[rmId]);$('rm').close();plist()};
 $('newp').onsubmit=e=>{e.preventDefault();const id='p'+Date.now().toString(36)+R(100,999),s0=1,f0=+(document.querySelector('[name=first]:checked')?.value||0);/* tout le monde commence au niveau 1 ; les anciens joueurs gardent leur point de départ */store.ps[id]={id,n:$('pname').value.trim()||trad`Joueur ${live().length+1}`,tok:0,st:{},ow:[f0],fav:f0,acc:[],s0,t:0};store.cur=id;save(store.ps[id]);$('pname').value='';show('play');snd(520,780)};
@@ -875,7 +934,7 @@ $('pile').innerHTML=[0,50,96,33,20,61,73,15,38,41,81,93,55,98,46,87].map(i=>`<bu
 $('pile').onclick=e=>{const b=e.target.closest('button');if(b){anim(b);squish(+b.dataset.i)}};
 addEventListener('claude:export',e=>{if(me())e.detail.setRows('#collL',SQ.map(s=>({'N°':String(s.i+1),Nom:s.n,Famille:FAM[s.w],Texture:TX[s.t],Adopté:me().ow.includes(s.i)?'oui':'non'})))});
 document.querySelectorAll('.langs [data-l]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l==LANGUE.lang);b.onclick=()=>b.dataset.l!=LANGUE.lang&&LANGUE.choisir(b.dataset.l)});
-$('begin').onclick=()=>{MINI.unlock();snd(520,660,780);show('hello')};
+$('begin').onclick=()=>{MINI.unlock();snd(520,660,780);enRoute=true;hStep='choix';MUSIQUE.theme('village');MUSIQUE.maj();show('hello')};
 LANGUE.dom(document.body);
 const start=d=>{if(store.cur&&(!me()||me().del))store.cur=null;if(d?.name)$('pname').value=d.name;if(d?.st)$(d.st)&&($(d.st).checked=true);if(me()&&d?.q?.qs){q=d.q;q.i<10?show('quiz'):show('play')}else if(['shop','coll','rank','play'].includes(d?.view)&&me())show(d.view);else show('intro');connect();map.load()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,q:null,name:$('pname').value,st:document.querySelector('[name=st]:checked')?.id}));
