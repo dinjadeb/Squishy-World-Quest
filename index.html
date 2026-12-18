@@ -107,11 +107,6 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-we
     <div id="plist"></div>
     <form id="newp" autocomplete="off">
       <div><label class="l" for="pname">Ton surnom de joueur</label><input type="text" id="pname" maxlength="16" placeholder="Ex. : Dumpling22"></div>
-      <fieldset><legend>Par où commencer ?</legend>
-        <label class="opt"><input type="radio" id="s1" name="st" value="1" checked>Le Bain moussant (niveau 1)</label>
-        <label class="opt"><input type="radio" id="s2" name="st" value="31">Le Memory express (niveau 31)</label>
-        <label class="opt"><input type="radio" id="s3" name="st" value="71">Le Saut de nuage (niveau 71)</label>
-      </fieldset>
       <button class="go">C’est parti !</button>
       <p class="soft" style="font-size:15px">Aucun mot de passe. Ta collection est gardée en mémoire ici.</p>
     </form>
@@ -817,7 +812,7 @@ $('who').onclick=()=>{$('sN').textContent=me().n;sl();$('sync').textContent={ok:
 $('snd').onclick=()=>{store.mute=!store.mute;local();sl();MINI.unlock()};$('sX').onclick=()=>$('set').close();$('chg').onclick=()=>{$('set').close();store.cur=null;q=null;local();show('hello')};
 let rmId;$('plist').onclick=e=>{const a=e.target.closest('[data-p]'),d=e.target.closest('[data-d]');if(a){store.cur=a.dataset.p;local();map.world();show('play')}if(d){rmId=d.dataset.d;$('rN').textContent=`Effacer ${store.ps[rmId].n} ?`;$('rm').showModal()}};
 $('rX').onclick=()=>$('rm').close();$('rY').onclick=()=>{store.ps[rmId].del=true;save(store.ps[rmId]);$('rm').close();plist()};
-$('newp').onsubmit=e=>{e.preventDefault();const id='p'+Date.now().toString(36)+R(100,999),s0=+document.querySelector('[name=st]:checked').value;store.ps[id]={id,n:$('pname').value.trim()||'Joueur '+(live().length+1),tok:0,st:{},ow:[0],fav:0,s0,t:0};store.cur=id;save(store.ps[id]);$('pname').value='';show('play');snd(520,780)};
+$('newp').onsubmit=e=>{e.preventDefault();const id='p'+Date.now().toString(36)+R(100,999),s0=1;/* tout le monde commence au niveau 1 ; les anciens joueurs gardent leur point de départ */store.ps[id]={id,n:$('pname').value.trim()||'Joueur '+(live().length+1),tok:0,st:{},ow:[0],fav:0,s0,t:0};store.cur=id;save(store.ps[id]);$('pname').value='';show('play');snd(520,780)};
 $('pile').innerHTML=[0,50,96,33,20,61,73,15,38,41,81,93,55,98,46,87].map(i=>`<button aria-label="${SQ[i].n}" data-i="${i}">${draw(i)}</button>`).join('');
 $('pile').onclick=e=>{const b=e.target.closest('button');if(b){anim(b);squish(+b.dataset.i)}};
 addEventListener('claude:export',e=>{if(me())e.detail.setRows('#collL',SQ.map(s=>({'N°':String(s.i+1),Nom:s.n,Famille:FAM[s.w],Texture:TX[s.t],Adopté:me().ow.includes(s.i)?'oui':'non'})))});

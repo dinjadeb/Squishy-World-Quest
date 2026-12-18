@@ -18,7 +18,7 @@ Légende : [x] fait dans le prototype, [~] à améliorer, [ ] à faire.
   - Profil
     - [x] Surnom : 16 caractères au plus. Aucun mot de passe, aucun courriel.
     - [x] Plusieurs joueurs : Chaque enfant a sa partie sur le même appareil.
-    - [x] Point de départ : Niveau 1, 31 ou 71 selon l’âge.
+    - [x] Point de départ : Tout le monde commence au niveau 1 (le choix 1, 31 ou 71 a été retiré ; les anciens joueurs gardent le leur).
     - [x] Compagnon : Un squishy adopté suit le joueur sur la carte et dans les calculs.
   - Compte
     - [ ] Connexion hors de Claude : Compte parent facultatif pour retrouver la partie sur un autre appareil.
@@ -364,7 +364,7 @@ Un enregistrement par joueur :
 | `st` | objet | Meilleures étoiles par niveau réussi ou essayé |
 | `ow` | liste | Squishies adoptés, numérotés de 0 à 99 |
 | `fav` | nombre | Squishy compagnon |
-| `s0` | nombre | Niveau de départ choisi |
+| `s0` | nombre | Niveau de départ (1 pour les nouveaux joueurs ; gardé pour les anciennes sauvegardes) |
 | `t` | nombre | Moment de la dernière sauvegarde (millisecondes) |
 | `del` | vrai ou absent | Joueur effacé |
 
