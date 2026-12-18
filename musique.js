@@ -19,13 +19,15 @@ const VILLAGE={
  acc:[[55,59,62],[54,57,62],[55,59,64],[55,60,64],[55,59,62],[55,60,64],[54,57,62],[55,59,62]],
  bas:[43,50,52,48,43,48,50,43]
 };
-const THEMES={village:VILLAGE,accueil:{src:'musique/accueil.mp3?v=1',vol:.21,secours:VILLAGE}};let th=THEMES.accueil;
+const THEMES={village:VILLAGE,accueil:{src:'musique/accueil.mp3?v=2',vol:.21,boucle:2.5,secours:VILLAGE}};let th=THEMES.accueil;
 /* ---------- thèmes enregistrés ---------- */
 const BUF={};let src=null,charge=0,repli=null;
 const lire=url=>BUF[url]||(BUF[url]=fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>ac.decodeAudioData(b,ok,ko))));
 /* bornes de la boucle : on saute le petit silence que l'encodeur MP3 ajoute au début et à la fin */
 const bornes=b=>{const d=b.getChannelData(0),n=d.length,s=b.sampleRate,lim=.0008;let a=0,z=n-1;while(a<s*.2&&Math.abs(d[a])<lim)a++;while(z>n-s*.2&&Math.abs(d[z])<lim)z--;return[a/s,(z+1)/s]};
-const joueFichier=T=>{const k=++charge;lire(T.src).then(b=>{if(k!==charge||!out)return;const s=ac.createBufferSource(),[a,z]=bornes(b);s.buffer=b;s.loop=true;s.loopStart=a;s.loopEnd=z;s.connect(out);s.start(ac.currentTime+.05,a);src=s},
+const joueFichier=T=>{const k=++charge;lire(T.src).then(b=>{if(k!==charge||!out)return;const s=ac.createBufferSource(),[a,z]=bornes(b);s.buffer=b;s.loop=true;s.loopStart=a+(T.boucle||0);s.loopEnd=z;s.connect(out);
+  /* le morceau part de son vrai début, avec un fondu d'entrée doux ; la boucle reprend ensuite à T.boucle secondes (raccord préparé dans le fichier) */
+  const t=ac.currentTime+.05,v=(T.vol||VOL)*(doux?DOUX:1);out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(v,t+2.5);s.start(t,a);src=s},
  ()=>{if(k!==charge||!out)return;repli=th;th=T.secours;t0=ac.currentTime+.15;pas=0;timer=setInterval(tic,60);tic()})};
 
 /* ---------- instruments ---------- */
