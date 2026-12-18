@@ -74,12 +74,12 @@ const ING=[
 function bain(K){const{t,g}=K,N=10,M=2+Math.round(t*.8),C=Math.round(M*.4),need=110+t*10,grav=560+t*35,RIM=378;
  /* 0 = squishy sale, 1 = boule de boue, 2 = crabe pinceur */
  const q=shuf([...Array(N-1).fill(0),...Array(M-C).fill(1),...Array(C).fill(2)]);q.unshift(0);
- const I={fond:img('bain-fond'),bord:img('bain-bord'),boue:img('boue-1'),crabe:[img('crabe-1'),img('crabe-2')]};
+ const I={fond:img('bain-fond'),bord:img('bain-bord'),boue:img('boue-1'),tache:[img('boue-2'),img('boue-3')],crabe:[img('crabe-1'),img('crabe-2')]};
  const bulles=Array.from({length:9},(_,i)=>({x:rnd(10,W-10),y:rnd(20,RIM),r:rnd(3,10),v:rnd(7,16),p:rnd(0,TAU),h:i*40}));
  let it=[],next=.4,clean=0,lost=0,hits=0,space=false,bt=0;
  const add=k=>{const x=rnd(70,W-70),vy=-rnd(640,690)-t*16,air=-2*vy/grav,to=rnd(60,W-60),r=k==1?rnd(22,27):k==2?27:40;
   it.push({k,x,y:H+40,vx:(to-x)/air,vy,r,d:1,i:pick(K.pool),v:ri(0,3),p:rnd(0,TAU),rot:k==1?rnd(0,TAU):0,vr:k==1?rnd(-2,2):rnd(-1.5,1.5),
-   sp:Array.from({length:5},()=>[rnd(-.5,.5)*r,rnd(-.5,.45)*r,rnd(.2,.34)*r])})};
+   sp:Array.from({length:5},()=>[rnd(-.5,.5)*r,rnd(-.5,.45)*r,rnd(.36,.58)*r,ri(0,1),rnd(0,TAU)])})};
  const rub=(o,a,x,y)=>{o.d-=a/need;if(Math.random()<.45)K.burst(x,y,'#fff',1,'bubble',70);if(K.time-bt>.07){bt=K.time;K.sfx.bubble()}
   if(o.d<=0){o.ok=1;clean++;o.vy=-760;o.vx*=.3;K.sfx.good();K.burst(o.x,o.y,'#c8f6ff',14,'star');K.pop(o.x,o.y-46,'Tout propre !')}};
  const seen=o=>o.y-o.r*.3<RIM;
@@ -107,7 +107,7 @@ function bain(K){const{t,g}=K,N=10,M=2+Math.round(t*.8),C=Math.round(M*.4),need=
    for(const o of it){if(o.k==1){const w=1+Math.sin(K.time*7+o.p)*.06;if(!pic(I.boue,o.x,o.y,o.r*2.5,o.rot*.4,1,w,2-w)){g.fillStyle='#5e3a1e';g.beginPath();g.arc(o.x,o.y,o.r,0,TAU);g.fill()}continue}
     if(o.k==2){const open=o.hit||Math.sin(K.time*9+o.p)>0;if(!pic(I.crabe[open?0:1],o.x,o.y,o.r*2.7,o.hit?o.rot:Math.sin(K.time*6+o.p)*.15)){g.fillStyle='#e8553f';g.beginPath();g.arc(o.x,o.y,o.r,0,TAU);g.fill()}continue}
     K.sq(o.i,o.x,o.y,o.r*2.4,{rot:o.rot*.3});
-    if(o.d>0){g.save();g.translate(o.x,o.y);g.rotate(o.rot*.3);g.fillStyle=`rgba(112,72,36,${.88*o.d})`;o.sp.forEach(([a,b,r])=>{g.beginPath();g.arc(a,b,r,0,TAU);g.fill()});g.restore()}}
+    if(o.d>0){g.save();g.translate(o.x,o.y);g.rotate(o.rot*.3);o.sp.forEach(([a,b,r,v,ro])=>{if(!pic(I.tache[v],a,b,r,ro,.95*Math.min(1,o.d*1.25))){g.fillStyle=`rgba(112,72,36,${.88*o.d})`;g.beginPath();g.arc(a,b,r*.45,0,TAU);g.fill()}});g.restore()}}
    /* bord de la baignoire et mousse, devant tout le reste */
    if(okI(I.bord))g.drawImage(I.bord,0,H-I.bord.naturalHeight/2,W,I.bord.naturalHeight/2);
    else{g.fillStyle='#fff';rr(g,-10,H-74,W+20,100,40);g.fill();g.fillStyle='#ffffff';for(let i=0;i<9;i++){g.beginPath();g.arc(i*45+10,H-74+Math.sin(K.time*2+i)*3,22,0,TAU);g.fill()}}}}}
