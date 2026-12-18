@@ -9,8 +9,25 @@ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i
 const rr=(g,x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)};
 
 /* ---------- sons (Web Audio) ---------- */
-let ac=null,NZ=null,muted=()=>false;
-const A=()=>{if(muted())return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();return ac}catch(e){return null}};
+/* Un seul contexte audio pour tout le jeu (iPhone : nombre de contextes limité).
+   iPhone/iPad : le son ne démarre qu'après un geste (touchend, clic, touche), le contexte
+   peut être « interrupted » (appel, retour d'arrière-plan) et le bouton silencieux coupe Web Audio :
+   on passe la session audio en « playback » (iOS 17+) ou on joue un son muet en boucle (iOS plus anciens). */
+let ac=null,NZ=null,muted=()=>false,opened=false,quiet=null;
+const CTX=window.AudioContext||window.webkitAudioContext;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+const ctx=()=>{if(!CTX)return null;if(!ac){try{ac=new CTX()}catch(e){return null}}if(ac.state!='running'){try{const r=ac.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){}}return ac};
+const A=()=>muted()?null:ctx();
+const muet=()=>{if(quiet)return quiet;const n=4000,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
+ quiet=document.createElement('audio');quiet.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));quiet.loop=true;quiet.setAttribute('playsinline','');quiet.setAttribute('x-webkit-airplay','deny');quiet.preload='auto';quiet.disableRemotePlayback=true;return quiet};
+const session=on=>{try{if(navigator.audioSession){navigator.audioSession.type=on?'playback':'auto';return true}}catch(e){}return false};
+const unlock=()=>{if(muted()){session(false);if(quiet)quiet.pause();return}const c=ctx();if(!c)return;
+ if(IOS&&!session(true)){const q=muet();if(q.paused&&!document.hidden){const r=q.play();if(r&&r.catch)r.catch(()=>{})}}
+ if(!opened){try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0);opened=true}catch(e){}}};
+['touchend','pointerup','click','keydown'].forEach(e=>document.addEventListener(e,unlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(quiet)quiet.pause();if(ac&&ac.state=='running')ac.suspend().catch(()=>{})}else if(ac&&!muted())ctx()});
+window.addEventListener('pageshow',()=>{if(ac&&!muted())ctx()});
 const tone=(f0,f1,dur,type='sine',vol=.2,dl=0)=>{const c=A();if(!c)return;const t=c.currentTime+dl,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.03)};
 const noise=(dur,f,vol=.2,dl=0,type='lowpass',q=1,f1)=>{const c=A();if(!c)return;if(!NZ){NZ=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
  const t=c.currentTime+dl,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=NZ;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f,t);if(f1)b.frequency.exponentialRampToValueAtTime(f1,t+dur);
@@ -350,5 +367,5 @@ const run=(cv,gi,t,api)=>{stop();const g=cv.getContext('2d');if(api.mute)muted=a
  st.raf=requestAnimationFrame(frame);cur={K,st,end:f=>K.end(f),off(){cv.removeEventListener('pointerdown',pd);cv.removeEventListener('pointermove',pm);cv.removeEventListener('pointerup',pu);cv.removeEventListener('pointercancel',pu);removeEventListener('keydown',kd);removeEventListener('keyup',ku)}};
  cv.focus({preventScroll:true});return cur};
 
-return{games:GAMES,run,stop,unlock:A,get cur(){return cur}};
+return{games:GAMES,run,stop,unlock,ctx,setMute:f=>{muted=f},get cur(){return cur}};
 })();

@@ -458,7 +458,7 @@ const cup=(c,on)=>`<svg viewBox="0 0 60 64" aria-hidden="true">${on?L('M14 12Q2 
 const GN=MINI.games,WN=GN.map(x=>x.ico+' '+x.nom),BASE=[25,35,55,50,60,70,80,85,130,110],DIF=[['Facile',1,.6],['Moyen',5,.8],['Difficile',8,1]];
 const PL=['Le petit village','La forêt moelleuse','Le verger géant','Les montagnes','La contrée des bonbons','Le lagon','Le jardin des champignons','Les îles de nuages','Le volcan des monstres','Le château ultime'];
 /* ---------- joueurs et sauvegarde ---------- */
-const LS='squishy-calcul-v1';let store={ps:{},cur:null,mute:false};
+const LS='squishy-calcul-v1';let store={ps:{},cur:null,mute:false};MINI.setMute(()=>store.mute);
 try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.ps)store=s}catch(e){}
 let db=null,col=null,ready=false,cloud='wait',q=null,view='hello',filter='all',op=0,dif=0,timers={},chain=Promise.resolve();
 const me=()=>store.ps[store.cur],live=()=>Object.values(store.ps).filter(p=>!p.del);
@@ -710,9 +710,9 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  return{load,sync,go,enter,world,at:at0,mode:()=>ready3?mode:'flat'}})();
 
 /* ---------- sons ---------- */
-let ac;const snd=(...fs)=>{if(store.mute)return;try{ac=ac||new AudioContext();ac.resume();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.25,t+.1);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}};
+let ac;const snd=(...fs)=>{if(store.mute)return;try{ac=MINI.ctx();if(!ac)return;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.25,t+.1);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}};
 let NB;const TS=['moelleux','jelly','pétillant','dur','rebondissant','duveteux','cristallin','craquant','croustillant','spongieux'];
-const squish=i=>{if(store.mute)return;try{ac=ac||new AudioContext();ac.resume();if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NB.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1}
+const squish=i=>{if(store.mute)return;try{ac=MINI.ctx();if(!ac)return;if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NB.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1}
 const q=SQ[i],k=Math.pow(2,((i*7+q.w*5)%13-6)/12)*(1+(q.w%5-2)*.035),t0=ac.currentTime+.01,out=ac.createGain(),E=(g,a,st,dur)=>{g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(a,t0+st+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+st+dur)};out.gain.value=.55;out.connect(ac.destination);
 const tone=(ty,f0,f1,a,st,dur,lfo)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f0*k,t0+st);o.frequency.exponentialRampToValueAtTime(f1*k,t0+st+dur);E(g,a,st,dur);if(lfo){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=lfo[0];lg.gain.value=lfo[1]*k;l.connect(lg).connect(o.frequency);l.start(t0+st);l.stop(t0+st+dur)}o.connect(g).connect(out);o.start(t0+st);o.stop(t0+st+dur+.02)};
 const hiss=(ty,f0,Q,a,st,dur,f1)=>{const n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();n.buffer=NB;b.type=ty;b.frequency.setValueAtTime(f0*k,t0+st);if(f1)b.frequency.exponentialRampToValueAtTime(f1*k,t0+st+dur);b.Q.value=Q;E(g,a,st,dur);n.connect(b).connect(g).connect(out);n.start(t0+st,Math.random()*.5);n.stop(t0+st+dur+.02)};
@@ -784,7 +784,7 @@ $('dB').onclick=()=>{const p=me(),s=SQ[sel];if(p.ow.includes(sel)){p.fav=sel;sav
 $('dX').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(view=='shop'||view=='coll')show(view,true)};
 const sl=()=>$('snd').textContent=store.mute?'Activer les sons':'Couper les sons';
 $('who').onclick=()=>{$('sN').textContent=me().n;sl();$('sync').textContent={ok:'Ta partie est sauvegardée sur cet appareil et dans le compte Claude connecté.',wait:'Ta partie est sauvegardée sur cet appareil. Connexion au compte en cours.',off:'Ta partie est sauvegardée dans ce navigateur, sur cet appareil.',err:'Ta partie est sauvegardée sur cet appareil. Le compte ne répond pas pour l’instant.'}[cloud];$('set').showModal()};
-$('snd').onclick=()=>{store.mute=!store.mute;local();sl()};$('sX').onclick=()=>$('set').close();$('chg').onclick=()=>{$('set').close();store.cur=null;q=null;local();show('hello')};
+$('snd').onclick=()=>{store.mute=!store.mute;local();sl();MINI.unlock()};$('sX').onclick=()=>$('set').close();$('chg').onclick=()=>{$('set').close();store.cur=null;q=null;local();show('hello')};
 let rmId;$('plist').onclick=e=>{const a=e.target.closest('[data-p]'),d=e.target.closest('[data-d]');if(a){store.cur=a.dataset.p;local();map.world();show('play')}if(d){rmId=d.dataset.d;$('rN').textContent=`Effacer ${store.ps[rmId].n} ?`;$('rm').showModal()}};
 $('rX').onclick=()=>$('rm').close();$('rY').onclick=()=>{store.ps[rmId].del=true;save(store.ps[rmId]);$('rm').close();plist()};
 $('newp').onsubmit=e=>{e.preventDefault();const id='p'+Date.now().toString(36)+R(100,999),s0=+document.querySelector('[name=st]:checked').value;store.ps[id]={id,n:$('pname').value.trim()||'Joueur '+(live().length+1),tok:0,st:{},ow:[0],fav:0,s0,t:0};store.cur=id;save(store.ps[id]);$('pname').value='';show('play');snd(520,780)};
