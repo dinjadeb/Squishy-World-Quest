@@ -233,8 +233,10 @@ img.gi{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.42em;objec
 .it .pr{margin-top:auto;font-weight:800;background:var(--tile);border-radius:12px;padding:3px 12px}.it.can .pr{background:var(--pink);color:var(--onpink)}.it.has .pr{background:none;color:var(--ok)}
 .it:hover svg{transform:scale(1.06,.94);transition:transform .2s}
 .dark svg{filter:none}
-#trs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:12px}#trs div{text-align:center;font-size:14px;font-weight:700;line-height:1.2}#trs svg{width:56px;margin:auto}#trs .no{color:var(--soft)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}#trs{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#trs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:12px}#trs div{text-align:center;font-size:clamp(10.5px,2.9vw,14px);font-weight:700;line-height:1.2;min-width:0;letter-spacing:-.01em}#trs svg{width:56px;margin:auto}
+/* coupe 3D ; pas encore gagnée : silhouette de la même image (mêmes poignées) */
+#trs img.tro{display:block;width:60px;height:60px;margin:0 auto 4px;object-fit:contain;-webkit-user-drag:none;filter:drop-shadow(0 3px 4px #0006)}#trs .no img.tro{filter:brightness(0) invert(.85) opacity(.35)}#trs .no{color:var(--soft)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}#trs{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:4px}}@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padding:24px;width:min(420px,calc(100vw - 32px));text-align:center}dialog::backdrop{background:#1d0820b8}
 #box{display:grid;gap:10px;justify-items:center}#big{width:min(250px,70%);padding:0;touch-action:none}#big svg{transition:transform .18s}#big:active svg{transform:scale(1.22,.66)}#big{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#big:focus:not(:focus-visible){outline:none}
 </style>
@@ -250,10 +252,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121833"></script>
-<script src="langue.js?v=2026121833"></script>
-<script src="jeux.js?v=2026121833"></script>
-<script src="musique.js?v=2026121833"></script>
+<script src="langue-en.js?v=2026121834"></script>
+<script src="langue.js?v=2026121834"></script>
+<script src="jeux.js?v=2026121834"></script>
+<script src="musique.js?v=2026121834"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -1052,7 +1054,7 @@ const shop=()=>{const p=me(),r=SQ.filter(s=>!p.ow.includes(s.i)&&famOpen(s.w)),c
  $('dgL').innerHTML=DG.map(([i,acc,n])=>`<div class="it dg" aria-label="${trad`${n}, bientôt`}">${dressed(i,acc)}<b>${n}</b><small>${acc.map(a=>ACC.find(x=>x.id==a).n).join(' + ')}</small><span class="pr">🔒 ${trad('Bientôt')}</span></div>`).join('');
  $('shopL').innerHTML=FAM.map((n,w)=>{const l=SQ.slice(w*10,w*10+10).filter(s=>{const h=p.ow.includes(s.i);return filter=='all'||!h&&(filter=='miss'||famOpen(w)&&s.p<=p.tok)});return l.length?`<section class="fam"><div><h2>${n}</h2><span>${famOpen(w)?'':trad`S’ouvre au niveau ${w*10+1}, ${PL[w][0].toLowerCase()+PL[w].slice(1)}`}</span></div><div class="grid">${l.map(s=>item(s)).join('')}</div></section>`:''}).join('')||`<p class="card">${trad('Rien ici pour l’instant. Joue un niveau pour gagner des jetons !')}</p>`};
 const coll=()=>{const p=me();avatar();$('cH').textContent=p.ow.length==100?trad('Collection complète : 100 sur 100 !'):trad`Ma collection : ${p.ow.length} sur 100`;$('cBar').style.width=p.ow.length+'%';
- $('trs').innerHTML=FAM.map((n,w)=>{const t=trophy(w);return`<div class="${t?'':'no'}">${cup(SQ[w*10+2].b,t)}${n}</div>`}).join('');
+ $('trs').innerHTML=FAM.map((n,w)=>{const t=trophy(w);return`<div class="${t?'':'no'}"><img class="tro" src="img/jeux/trophee.webp" alt="" draggable="false" onerror="this.outerHTML=cup(SQ[${w*10+2}].b,${t})">${n}</div>`}).join('');
  $('collL').innerHTML=FAM.map((n,w)=>`<section class="fam"><div><h2>${n}</h2><span>${trad`${p.ow.filter(i=>(i/10|0)==w).length} sur 10`}</span></div><div class="grid">${SQ.slice(w*10,w*10+10).map(s=>item(s,1)).join('')}</div></section>`).join('')};
 let rkW=0;
 const rkRow=(x,i,pt,sub)=>`<li class="${x.id==store.cur?'me':''}"><span class="n">${i+1}</span>${dressed(x.fav,x.acc)}<span><b>${esc(x.n)}</b><small>${sub}</small></span><span class="pt">${pt}</span></li>`;
