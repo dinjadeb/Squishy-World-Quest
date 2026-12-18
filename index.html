@@ -227,7 +227,7 @@ main{padding-bottom:70px}
 #trs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:12px}#trs div{text-align:center;font-size:14px;font-weight:700;line-height:1.2}#trs svg{width:56px;margin:auto}#trs .no{color:var(--soft)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}#trs{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padding:24px;width:min(420px,calc(100vw - 32px));text-align:center}dialog::backdrop{background:#1d0820b8}
-#box{display:grid;gap:10px;justify-items:center}#big{width:min(250px,70%);padding:0;touch-action:none}#big svg{transition:transform .18s}#big:active svg{transform:scale(1.22,.66)}#big{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#box{display:grid;gap:10px;justify-items:center}#big{width:min(250px,70%);padding:0;touch-action:none}#big svg{transition:transform .18s}#big:active svg{transform:scale(1.22,.66)}#big{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#big:focus:not(:focus-visible){outline:none}
 </style>
 <main id="shop" hidden><div class="wrap"><div class="hd"><h1>La boutique</h1><p id="shopSub"></p><div class="row" id="filt"><button class="alt" data-f="all">Tous</button><button class="alt" data-f="can">Je peux l’acheter</button><button class="alt" data-f="miss">Il me manque</button><button class="alt" data-f="excl">✨ Exclusivités</button></div></div><section class="fam" id="dgS" hidden><div><h2>Squishies déguisés</h2><span>Exclusivités, bientôt dans la boutique</span></div><div class="grid" id="dgL"></div></section><div id="shopL"></div></div></main>
 <main id="rank" hidden><div class="wrap"><div class="hd"><h1>Classement</h1><p class="soft">Les joueurs de cet appareil. Plus le niveau est difficile, plus il rapporte de points : score × difficulté (de 1 à 10). L’entraînement compte aussi.</p></div>
@@ -241,10 +241,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121820"></script>
-<script src="langue.js?v=2026121820"></script>
-<script src="jeux.js?v=2026121820"></script>
-<script src="musique.js?v=2026121820"></script>
+<script src="langue-en.js?v=2026121821"></script>
+<script src="langue.js?v=2026121821"></script>
+<script src="jeux.js?v=2026121821"></script>
+<script src="musique.js?v=2026121821"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -978,10 +978,15 @@ const pate=(()=>{const N=12,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),calm=matchMedi
    if(host!==el||!cv){fin();host=el;im=img;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
     const b=img.getBoundingClientRect(),hb=el.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);
     cv.style.cssText=`position:absolute;left:${b.left-hb.left}px;top:${b.top-hb.top}px;width:${b.width}px;height:${b.height}px;pointer-events:none`;cv.width=Math.round(b.width*dpr);cv.height=Math.round(b.height*dpr);
-    el.style.position='relative';el.appendChild(cv);ctx=cv.getContext('2d');img.style.visibility='hidden'}return true};
+    el.style.position='relative';ctx=cv.getContext('2d',{alpha:true});paint();el.appendChild(cv);
+    /* l'image n'est cachée qu'une fois le calque dessiné : sinon iOS peut montrer un carré noir quelques images */
+    requestAnimationFrame(()=>{if(cv&&im===img)img.style.visibility='hidden'})}return true};
  return{
   /* branche le squishy pressable sur un bouton qui contient une image de squishy ; son(i) joue le son du squishy */
   attache(el,son,tex){
+   /* empêche la surbrillance et le menu d'appui long d'iOS sur l'image (le clavier garde le clic) */
+   el.addEventListener('touchstart',e=>{if(el.querySelector('img.sq:not(.shade)'))e.preventDefault()},{passive:false});
+   el.addEventListener('contextmenu',e=>e.preventDefault());
    el.addEventListener('pointerdown',e=>{if(e.button>0||!prep(el))return;try{el.setPointerCapture(e.pointerId)}catch(x){}
     const f=pos(e),T=TOUCHER[tex()]||TOUCHER[0],c={f:[...f],t:f,d:0,v:0,on:true,...T};pts.set(e.pointerId,c);ct.push(c);used=performance.now();son();try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}st()});
    el.addEventListener('pointermove',e=>{const c=pts.get(e.pointerId);if(c&&cv)c.t=pos(e)});
