@@ -10,6 +10,7 @@ Jouer : https://dinjadeb.github.io/Squishy-World-Quest/
 - `langue.js` et `langue-en.js` : langue de l’interface (détection de la langue de l’appareil, textes anglais).
 - `musique.js` : musique d’ambiance (thèmes enregistrés en boucle, thème de secours composé dans le code).
 - `musique/` : thèmes musicaux en MP3.
+- `sons/` : bruits de pression des squishies, un par texture.
 - `jeux.js` : les 10 mini-jeux (Canvas 2D, Web Audio, souris, tactile et clavier).
 - `img/logo.webp` (accueil) et `img/logo-bandeau.webp` (en-tête) : logos du jeu.
 - `squishy-calcul-spec.md` : spécification du jeu (règles, niveaux, jetons, squishies, sauvegarde, étapes).

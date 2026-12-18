@@ -241,10 +241,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121819"></script>
-<script src="langue.js?v=2026121819"></script>
-<script src="jeux.js?v=2026121819"></script>
-<script src="musique.js?v=2026121819"></script>
+<script src="langue-en.js?v=2026121820"></script>
+<script src="langue.js?v=2026121820"></script>
+<script src="jeux.js?v=2026121820"></script>
+<script src="musique.js?v=2026121820"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -909,7 +909,14 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
 /* ---------- sons ---------- */
 let ac;const snd=(...fs)=>{if(store.mute)return;try{ac=MINI.ctx();if(!ac)return;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.25,t+.1);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}};
 let NB;const TS=['moelleux','jelly','pétillant','dur','rebondissant','duveteux','cristallin','craquant','croustillant','spongieux'].map(x=>trad(x));
-const squish=i=>{if(store.mute)return;try{ac=MINI.ctx();if(!ac)return;if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NB.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1}
+/* sons de pression enregistrés, un par texture (même ordre que TX) ; la hauteur varie selon le squishy, donc les 100 sons restent différents.
+   Tant qu'un fichier n'est pas chargé (ou s'il manque), le son composé ci-dessous prend le relais. */
+const PRESSE=['lisse','gel','paillete','marbre','pois','duveteux','nacre','nervure','granite','alveole'],PBUF=[];let pCharge=false;
+const presseCharge=()=>{if(pCharge)return;const c=MINI.ctx();if(!c)return;pCharge=true;
+ PRESSE.forEach((n,t)=>fetch(`sons/presse-${n}.mp3?v=1`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>c.decodeAudioData(b,ok,ko))).then(b=>{PBUF[t]=b}).catch(()=>{}))};
+const squish=i=>{if(store.mute)return;try{ac=MINI.ctx();if(!ac)return;presseCharge();
+{const q=SQ[i],b=PBUF[q.t];if(b){const k=Math.pow(2,((i*7+q.w*5)%13-6)/24)*(1+(q.w%5-2)*.025),src=ac.createBufferSource(),g=ac.createGain();src.buffer=b;src.playbackRate.value=k;g.gain.value=.8;src.connect(g).connect(ac.destination);src.start();return}}
+if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NB.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1}
 const q=SQ[i],k=Math.pow(2,((i*7+q.w*5)%13-6)/12)*(1+(q.w%5-2)*.035),t0=ac.currentTime+.01,out=ac.createGain(),E=(g,a,st,dur)=>{g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(a,t0+st+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+st+dur)};out.gain.value=.55;out.connect(ac.destination);
 const tone=(ty,f0,f1,a,st,dur,lfo)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f0*k,t0+st);o.frequency.exponentialRampToValueAtTime(f1*k,t0+st+dur);E(g,a,st,dur);if(lfo){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=lfo[0];lg.gain.value=lfo[1]*k;l.connect(lg).connect(o.frequency);l.start(t0+st);l.stop(t0+st+dur)}o.connect(g).connect(out);o.start(t0+st);o.stop(t0+st+dur+.02)};
 const hiss=(ty,f0,Q,a,st,dur,f1)=>{const n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();n.buffer=NB;b.type=ty;b.frequency.setValueAtTime(f0*k,t0+st);if(f1)b.frequency.exponentialRampToValueAtTime(f1*k,t0+st+dur);b.Q.value=Q;E(g,a,st,dur);n.connect(b).connect(g).connect(out);n.start(t0+st,Math.random()*.5);n.stop(t0+st+dur+.02)};
@@ -1070,7 +1077,7 @@ $('pile').innerHTML=[0,50,96,33,20,61,73,15,38,41,81,93,55,98,46,87].map(i=>`<bu
 $('pile').onclick=e=>{const b=e.target.closest('button');if(b){anim(b);squish(+b.dataset.i)}};
 addEventListener('claude:export',e=>{if(me())e.detail.setRows('#collL',SQ.map(s=>({'N°':String(s.i+1),Nom:s.n,Famille:FAM[s.w],Texture:TX[s.t],Adopté:me().ow.includes(s.i)?'oui':'non'})))});
 document.querySelectorAll('.langs [data-l]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l==LANGUE.lang);b.onclick=()=>b.dataset.l!=LANGUE.lang&&LANGUE.choisir(b.dataset.l)});
-$('begin').onclick=()=>{MINI.unlock();snd(520,660,780);enRoute=true;hStep='choix';MUSIQUE.maj();show('hello')};
+$('begin').onclick=()=>{MINI.unlock();snd(520,660,780);enRoute=true;hStep='choix';presseCharge();MUSIQUE.maj();show('hello')};
 LANGUE.dom(document.body);
 const start=d=>{if(store.cur&&(!me()||me().del))store.cur=null;if(d?.name)$('pname').value=d.name;if(d?.st)$(d.st)&&($(d.st).checked=true);if(me()&&d?.q?.qs){q=d.q;q.i<10?show('quiz'):show('play')}else if(['shop','coll','rank','play'].includes(d?.view)&&me())show(d.view);else show('intro');connect();map.load()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,q:null,name:$('pname').value,st:document.querySelector('[name=st]:checked')?.id}));
