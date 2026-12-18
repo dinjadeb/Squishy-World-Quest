@@ -7,6 +7,7 @@ window.SQUISHY_EN={
 'Débuter l’aventure':'Start the adventure',
 'Langue / Language':'Language / Langue',
 'Français':'Français','English':'English','Rapidité':'Speed','Mémoire':'Memory','Précision':'Precision','Logique':'Logic','Observation':'Observation','Habiletés demandées':'Skills needed',
+ 'Nouvelle contrée : {}':'New land: {}','Tu as terminé {} ! Prochaine contrée : {}, avec {}.':'You finished {}! Next land: {}, with {}.',
  'Squishy World Quest':'Squishy World Quest',
 'Sections':'Sections','Jouer':'Play','Boutique':'Shop','Collection':'Collection','Classement':'Leaderboard',
 'jetons':'tokens','Changer de joueur':'Switch player',

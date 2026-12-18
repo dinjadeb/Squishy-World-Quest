@@ -250,10 +250,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121831"></script>
-<script src="langue.js?v=2026121831"></script>
-<script src="jeux.js?v=2026121831"></script>
-<script src="musique.js?v=2026121831"></script>
+<script src="langue-en.js?v=2026121832"></script>
+<script src="langue.js?v=2026121832"></script>
+<script src="jeux.js?v=2026121832"></script>
+<script src="musique.js?v=2026121832"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -1038,7 +1038,10 @@ const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0
  if(q.l){const o=p.st[q.l]||0,had=trophy(q.w),B5=[0,2,3,5];if(s>o){bonus=(B5[s]-B5[o])*REW[q.w];p.st[q.l]=s;p.tok+=bonus}tr=!had&&trophy(q.w)}save(p);
  $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=trad(tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?');if(!q.l&&!tr)$('dh').textContent=trad(s>1?'Bel entraînement !':'Continue, ça vient !');
  $('dp').textContent=trad`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s&&!o0?' '+trad('Il faut 50 % pour passer au niveau suivant.'):'')+(rec&&pts?' '+trad`Nouveau record : ${pts} points !`:'')+(re?' '+trad(o0<3?'Niveau déjà réussi : 20 % des jetons. Gagne plus d’étoiles pour tout remporter.':'Niveau déjà réussi avec 3 étoiles : 20 % des jetons.'):'')+(bonus?' '+trad`Bonus d’étoiles : ${bonus} jetons.`:'');
- $('dt').innerHTML=q.l?`+${gain+bonus} <i class="coin"></i>`:trad('Entraînement : pas de jetons');const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l&&s&&q.l<100?trad`Niveau ${n}`:trad('Retour aux niveaux');$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
+ $('dt').innerHTML=q.l?`+${gain+bonus} <i class="coin"></i>`:trad('Entraînement : pas de jetons');const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l&&s&&q.l<100?trad`Niveau ${n}`:trad('Retour aux niveaux');$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';delete $('dnext').dataset.w;
+ /* dernier niveau d'une contrée réussi : on ne file pas au niveau suivant, on va voir la nouvelle contrée sur la carte */
+ if(q.l&&s&&q.l<100&&q.l%10==0){const w2=q.l/10;$('dnext').textContent=trad`Nouvelle contrée : ${PL[w2]}`;$('dnext').dataset.l='';$('dnext').dataset.w=w2;
+  $('dp').textContent+=' '+trad`Tu as terminé ${PL[w2-1]} ! Prochaine contrée : ${PL[w2]}, avec ${GN[w2].nom}.`}$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
  show('done');anim($('dpal'));s?snd(520,660,780,1040):snd(400,500);q=null};
 const item=(s,c)=>{const p=me(),has=p.ow.includes(s.i),o=famOpen(s.w),can=o&&!has&&p.tok>=s.p;
  if(c&&!has)return`<button class="it" data-i="${s.i}">${draw(s.i,1)}<b class="soft">N° ${s.i+1}</b></button>`;
@@ -1069,7 +1072,7 @@ const detail=(i,msg='')=>{pate.stop();sel=i;const s=SQ[i],p=me(),has=p.ow.includ
 $('gstart').onclick=playGame;
 document.querySelector('nav').onclick=e=>{const v=e.target.dataset.v;if(v){q=null;show(v)}};
 $('quit').onclick=()=>{q=null;show('play')};
-$('next').onclick=e=>{const d=e.currentTarget.dataset;d.w!=null?map.enter(+d.w):begin({l:+d.l})};$('dnext').onclick=e=>e.currentTarget.dataset.l?begin({l:+e.currentTarget.dataset.l}):show('play');$('dshop').onclick=()=>show('shop');
+$('next').onclick=e=>{const d=e.currentTarget.dataset;d.w!=null?map.enter(+d.w):begin({l:+d.l})};$('dnext').onclick=e=>{const d=e.currentTarget.dataset;if(d.w!=null){const w2=+d.w;show('play');map.world(w2);setTimeout(()=>{if(view=='play')map.enter(w2)},1400);return}d.l?begin({l:+d.l}):show('play')};$('dshop').onclick=()=>show('shop');
 $('mWorld').onclick=()=>map.world();$('mPrev').onclick=()=>map.go(-1);$('mNext').onclick=()=>map.go(1);
 $('worlds').onclick=e=>{const b=e.target.closest('[data-l]');if(b)begin({l:+b.dataset.l})};
 $('ops').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){op=+b.dataset.o;play();$('ops').querySelector('[aria-pressed=true]').focus()}};$('difs').onclick=e=>{const b=e.target.closest('button');if(b){dif=+b.dataset.k;play();$('difs').querySelector('[aria-pressed=true]').focus()}};
