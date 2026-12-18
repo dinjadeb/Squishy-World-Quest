@@ -163,7 +163,7 @@ main{padding-bottom:70px}
     <div id="place"><button id="mWorld" hidden aria-label="Carte du monde">Carte</button><button id="mPrev" aria-label="Contrée précédente">‹</button><div><b class="f" id="plN"></b><small id="plS"></small></div><button id="mNext" aria-label="Contrée suivante">›</button></div>
     <div id="hud"><div class="wrap"><div class="in"><div><h1 id="hi"></h1><p id="hiSub" role="status"></p></div><button class="go" id="next"></button></div></div></div></section>
   <div class="wrap">
-  <section id="free" class="card"><div><h2>Entraînement libre</h2><p class="soft">Rejoue aux mini-jeux des contrées déjà ouvertes. Plus c’est difficile, plus ça paie.</p></div>
+  <section id="free" class="card"><div><h2>Entraînement libre</h2><p class="soft">Rejoue aux mini-jeux des contrées déjà ouvertes pour t’entraîner. Ici, pas de jetons : on les gagne en jouant les niveaux de la carte.</p></div>
     <div class="row" id="ops"></div><div class="row" id="difs"></div><div><button class="go" id="freeGo">Jouer</button></div></section>
   <h2 style="margin:34px 0 14px">Toutes les étapes de la quête</h2>
   <div id="worlds"></div>
@@ -768,7 +768,7 @@ const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).leng
  $('hiSub').textContent=all==100?'Les 100 niveaux sont réussis. Rejoue pour gagner des jetons !':`${SQ[p.fav].n} t’attend. ${all} ${all>1?'niveaux réussis':'niveau réussi'} sur 100.`;$('next').textContent='Jouer le niveau '+l;$('next').dataset.l=l;map.sync();
  if(!famOpen(op))op=0;
  $('ops').innerHTML=GN.map((x,w)=>`<button class="alt" data-o="${w}" aria-pressed="${w==op}" ${famOpen(w)?'':'disabled'}>${x.ico} ${x.nom}</button>`).join('');
- $('difs').innerHTML=DIF.map(([n,,m],i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n} : jusqu’à ${Math.round(BASE[op]*m)} <i class="coin"></i></button>`).join('');
+ $('difs').innerHTML=DIF.map(([n,,m],i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n}</button>`).join('');
  $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?', trophée gagné':''}</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''}" aria-label="Niveau ${k}, ${s} étoiles sur 3">${k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
 const begin=o=>{const w=o.l?(o.l-1)/10|0:o.op,t=o.l?(o.l-1)%10:DIF[o.dif][1];if(o.l)map.at(w);MINI.stop();q={...o,w,t};show('quiz')};
 const IMG={},sqImg=i=>SQIMG.has(i)?IMG[i]||(IMG[i]=Object.assign(new Image,{src:`img/sq/${String(i+1).padStart(3,'0')}.webp`})):null;
@@ -778,11 +778,11 @@ const ask=()=>{if(!q||q.w==null)return show('play');MINI.stop();const G=GN[q.w];
 const playGame=()=>{if(!q)return;const p=me();$('gintro').hidden=true;
  MINI.run($('gcv'),q.w,q.t,{pool:SQ.filter(s=>famOpen(s.w)).map(s=>s.i),all:SQ.map(s=>s.i),fav:p.fav,fam:FAM,info:i=>SQ[i],name:i=>SQ[i].n,img:sqImg,mute:()=>store.mute,
   hud:(a,b)=>{$('ghud').textContent=a;$('qn').textContent=b},prog:f=>{$('qbar').style.width=Math.round(Math.min(1,Math.max(0,f))*100)+'%'},done:finish});MINI.unlock()};
-const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0,gain=Math.round(BASE[q.w]*f*(q.l?1:DIF[q.dif][2]));let bonus=0,tr=false;p.tok+=gain;
+const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0,gain=q.l?Math.round(BASE[q.w]*f):0;/* entraînement libre : aucun jeton */let bonus=0,tr=false;p.tok+=gain;
  if(q.l){const o=p.st[q.l]||0,had=trophy(q.w),B5=[0,2,3,5];if(s>o){bonus=(B5[s]-B5[o])*REW[q.w];p.st[q.l]=s;p.tok+=bonus}tr=!had&&trophy(q.w)}save(p);
  $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?';if(!q.l&&!tr)$('dh').textContent=s>1?'Bel entraînement !':'Continue, ça vient !';
  $('dp').textContent=`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s?' Il faut 50 % pour passer au niveau suivant.':'')+(bonus?` Bonus d’étoiles : ${bonus} jetons.`:'');
- $('dt').innerHTML=`+${gain+bonus} <i class="coin"></i>`;const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l?(s&&q.l<100?'Niveau '+n:'Retour aux niveaux'):'Retour aux niveaux';$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
+ $('dt').innerHTML=q.l?`+${gain+bonus} <i class="coin"></i>`:'Entraînement : pas de jetons';const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l?(s&&q.l<100?'Niveau '+n:'Retour aux niveaux'):'Retour aux niveaux';$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
  show('done');anim($('dpal'));s?snd(520,660,780,1040):snd(400,500);q=null};
 const item=(s,c)=>{const p=me(),has=p.ow.includes(s.i),o=famOpen(s.w),can=o&&!has&&p.tok>=s.p;
  if(c&&!has)return`<button class="it" data-i="${s.i}">${draw(s.i,1)}<b class="soft">N° ${s.i+1}</b></button>`;

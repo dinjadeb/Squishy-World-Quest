@@ -96,7 +96,7 @@ Code : `jeux.js` expose `window.MINI = {games, run, stop, unlock, cur}`. Chaque 
 
 - **Étoiles** : score ≥ 90 % → 3, ≥ 70 % → 2, ≥ 50 % → 1. Le niveau suivant s’ouvre avec 1 étoile.
 - **Jetons** : `round(BASE[contrée] × score)`, avec `BASE = [25, 35, 55, 50, 60, 70, 80, 85, 130, 110]`, plus le bonus d’étoiles inchangé.
-- **Entraînement libre** : les mini-jeux des contrées déjà ouvertes, en Facile (×0,6), Moyen (×0,8) ou Difficile (×1). Pas d’étoiles.
+- **Entraînement libre** : les mini-jeux des contrées déjà ouvertes, en Facile, Moyen ou Difficile. Ni jetons ni étoiles : on s’y entraîne seulement.
 
 ## Carte et contrées
 
