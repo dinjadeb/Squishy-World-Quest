@@ -102,7 +102,7 @@ Code : `jeux.js` expose `window.MINI = {games, run, stop, unlock, cur}`. Chaque 
 
 - **Premier squishy** : à l’inscription, le joueur choisit son premier squishy parmi 4 dumplings (Ravi, Baobou, Baluchon, Shumi). Il devient son compagnon ; il peut ensuite en choisir un autre parmi ceux qu’il a adoptés.
 - **Mon avatar** (page Collection) : le compagnon en grand et 8 accessoires (chapeau magique, couronne, lunettes cœur, gros nœud, écharpe, fleur, casque audio, cape). Toucher un accessoire l’essaie sur le compagnon.
-- **Squishies déguisés** (Boutique) : 4 squishies avec des accessoires déjà choisis (Dorado royal, Matcha DJ, Bleu-Riz d’hiver, Betterave fleurie).
+- **Squishies déguisés** (Boutique, onglet « Exclusivités ») : 4 squishies avec des accessoires déjà choisis (Dorado royal, Matcha DJ, Bleu-Riz d’hiver, Betterave fleurie).
 - **Déblocage** : pour l’instant, tout est barré « Bientôt », sans prix. Le mode de déblocage reste à décider. Un achat réel demanderait de changer la règle « Aucun achat réel » et d’ajouter un contrôle parental.
 - **Placement** : chaque accessoire se place sur n’importe quel squishy grâce à la silhouette et à la position des yeux, mesurées sur chaque image (`BOX`).
 
