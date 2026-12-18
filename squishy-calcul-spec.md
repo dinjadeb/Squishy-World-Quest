@@ -1,4 +1,6 @@
-# Squishy Calcul : spécification du jeu
+# Squishy World Quest : spécification du jeu
+
+> **Mise à jour : Multi-Jeux.** Les calculs sont remplacés par un mini-jeu par contrée (voir « Mini-jeux » ci-dessous). Les sections sur les calculs, les niveaux de calcul et les jetons par réponse décrivent l’ancienne version et sont gardées comme historique. Le reste (carte, 100 niveaux, trophées, boutique, collection, sauvegarde) est inchangé.
 
 Document de base pour Claude Code. Le prototype fonctionnel est `index.html` (un seul fichier, Three.js r128). Les valeurs ci-dessous en sont tirées.
 
@@ -74,6 +76,27 @@ Légende : [x] fait dans le prototype, [~] à améliorer, [ ] à faire.
     - [ ] Musique : Un thème par contrée.
   - Squishies
     - [ ] Version 3D : Remplacer les dessins par des modèles 3D selon tes images.
+
+## Mini-jeux
+
+Code : `jeux.js` expose `window.MINI = {games, run, stop, unlock, cur}`. Chaque jeu dessine dans un canvas logique 360 × 480 (Canvas 2D, mis à l’échelle, souris et tactile unifiés, clavier en option), avec des bruitages Web Audio qui respectent le réglage du son. Un jeu reçoit une difficulté de 0 à 9 (le numéro du niveau dans la contrée) et finit avec un score de 0 à 1.
+
+| Contrée | Mini-jeu | But | Ce qui augmente avec la difficulté | Clavier |
+|---|---|---|---|---|
+| 1 | Le Bain moussant | Frotter 10 squishies sales | Taches, boue à éviter | Espace |
+| 2 | Le Distributeur de friandises | Refaire une commande de 2 à 5 ingrédients | Longueur, 8 ingrédients, chrono | 1 à 8 |
+| 3 | L’Attrape-squishy | Pince : jetons et œufs, pas de cailloux | Vitesse, cailloux | Flèches, Espace |
+| 4 | Le Memory express | Paires après 2 s d’aperçu | Paires (3 à 8), temps | Flèches, Entrée |
+| 5 | Le Tri de la nurserie | Glisser chaque bébé du bon côté | Couleur puis familles, côtés inversés | Flèches |
+| 6 | L’Éclosion rythmée | Toucher quand l’anneau touche l’œuf | Vitesse des anneaux | Espace |
+| 7 | La Chorégraphie des squishies | Répéter la suite de notes | Longueur (4 à 10), 1 seule vie | 1 à 4 |
+| 8 | Le Saut de nuage | Maintenir pour charger, lâcher pour sauter | Écarts, nuages qui bougent | Espace |
+| 9 | Le Labyrinthe glissant | Glisser sur la glace jusqu’à la sortie | Taille, coups limités | Flèches |
+| 10 | La Fusion de gelées | Fusionner jusqu’au score visé | Score visé, débordement | Flèches, Espace |
+
+- **Étoiles** : score ≥ 90 % → 3, ≥ 70 % → 2, ≥ 50 % → 1. Le niveau suivant s’ouvre avec 1 étoile.
+- **Jetons** : `round(BASE[contrée] × score)`, avec `BASE = [25, 35, 55, 50, 60, 70, 80, 85, 130, 110]`, plus le bonus d’étoiles inchangé.
+- **Entraînement libre** : les mini-jeux des contrées déjà ouvertes, en Facile (×0,6), Moyen (×0,8) ou Difficile (×1). Pas d’étoiles.
 
 ## Carte et contrées
 

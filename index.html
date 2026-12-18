@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Squishy Calcul</title>
-<meta name="claude:search" content="Jeu éducatif de calcul mental en français pour enfants : additions, soustractions, multiplications et divisions sur 100 niveaux, placés sur une carte 3D qui mène d’un village à un château. Les bonnes réponses rapportent des jetons, à dépenser dans une boutique de 100 squishies à collectionner. Profils de joueurs, entraînement libre, trophées. Look jaune vif, gros boutons, petits personnages mous. Math game, kids arithmetic, collectible shop.">
+<title>Squishy World Quest</title>
+<meta name="claude:search" content="Jeu d’aventure en français pour enfants : 10 mini-jeux (bain moussant, friandises, pince, memory, tri, éclosion rythmée, chorégraphie musicale, saut de nuage, labyrinthe glissant, fusion de gelées) sur 100 niveaux, placés sur une carte qui mène d’un village à un château. Les mini-jeux rapportent des jetons, à dépenser dans une boutique de 100 squishies à collectionner. Profils de joueurs, entraînement libre, trophées.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#141c5c;--ink:#f3f5ff;--panel:#262f7a;--tile:#343e96;--soft:#c9cff8;--pink:#7c5cff;--onpink:#fff;--gold:#ffc23a;--line:#ffffff2e;--ok:#5ef0b8;--glass:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.18);--edge:rgba(255,255,255,.28);--dark:rgba(16,22,78,.58);--accent:linear-gradient(135deg,#4f8bff,#7c5cff 55%,#c05cff)}
@@ -78,10 +78,10 @@ nav{display:flex;gap:4px}nav button{padding:8px 14px;min-height:44px;border-radi
 nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
 #who,#purse{background:var(--panel);border-radius:14px;min-height:44px;padding:8px 14px;font-weight:800;display:flex;align-items:center;gap:7px;white-space:nowrap}
 #who span{max-width:9em;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:760px){nav{order:9;width:100%}nav button{flex:1;padding:8px 4px}#purse .soft{display:none}#brand{font-size:21px}#who span{max-width:6em}}
+@media(max-width:760px){nav{order:9;width:100%}nav button{flex:1;padding:8px 4px}#purse .soft{display:none}#brand{font-size:clamp(14px,4.3vw,21px);letter-spacing:0;white-space:nowrap}#who span{max-width:6em}}
 </style>
 <header id="top" hidden><div class="wrap">
-  <span id="brand" class="f">Squishy Calcul</span>
+  <span id="brand" class="f">Squishy World Quest</span>
   <nav aria-label="Sections"><button data-v="play">Jouer</button><button data-v="shop">Boutique</button><button data-v="coll">Collection</button></nav>
   <span id="purse" aria-live="polite"><i class="coin"></i><b id="tok">0</b><span class="soft">jetons</span></span>
   <button id="who" aria-label="Changer de joueur"><span id="whoName"></span></button>
@@ -103,14 +103,14 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-we
 </style>
 <main id="hello" hidden><div class="wrap">
   <div>
-    <h1>Calcule, gagne des jetons, adopte 100 squishies</h1>
+    <h1>Joue, gagne des jetons, adopte 100 squishies</h1>
     <div id="plist"></div>
     <form id="newp" autocomplete="off">
       <div><label class="l" for="pname">Ton surnom de joueur</label><input type="text" id="pname" maxlength="16" placeholder="Ex. : Dumpling22"></div>
       <fieldset><legend>Par où commencer ?</legend>
-        <label class="opt"><input type="radio" id="s1" name="st" value="1" checked>Les petites additions (niveau 1)</label>
-        <label class="opt"><input type="radio" id="s2" name="st" value="31">Les multiplications (niveau 31)</label>
-        <label class="opt"><input type="radio" id="s3" name="st" value="71">Les grands nombres (niveau 71)</label>
+        <label class="opt"><input type="radio" id="s1" name="st" value="1" checked>Le Bain moussant (niveau 1)</label>
+        <label class="opt"><input type="radio" id="s2" name="st" value="31">Le Memory express (niveau 31)</label>
+        <label class="opt"><input type="radio" id="s3" name="st" value="71">Le Saut de nuage (niveau 71)</label>
       </fieldset>
       <button class="go">C’est parti !</button>
       <p class="soft" style="font-size:15px">Aucun mot de passe. Ta collection est gardée en mémoire ici.</p>
@@ -159,32 +159,29 @@ main{padding-bottom:70px}
     <div id="place"><button id="mWorld" hidden aria-label="Carte du monde">Carte</button><button id="mPrev" aria-label="Contrée précédente">‹</button><div><b class="f" id="plN"></b><small id="plS"></small></div><button id="mNext" aria-label="Contrée suivante">›</button></div>
     <div id="hud"><div class="wrap"><div class="in"><div><h1 id="hi"></h1><p id="hiSub" role="status"></p></div><button class="go" id="next"></button></div></div></div></section>
   <div class="wrap">
-  <section id="free" class="card"><div><h2>Entraînement libre</h2><p class="soft">Choisis ton calcul : plus c’est difficile, plus ça paie.</p></div>
-    <div class="row" id="ops"></div><div class="row" id="difs"></div><div><button class="go" id="freeGo">S’entraîner</button></div></section>
+  <section id="free" class="card"><div><h2>Entraînement libre</h2><p class="soft">Rejoue aux mini-jeux des contrées déjà ouvertes. Plus c’est difficile, plus ça paie.</p></div>
+    <div class="row" id="ops"></div><div class="row" id="difs"></div><div><button class="go" id="freeGo">Jouer</button></div></section>
   <h2 style="margin:34px 0 14px">Toutes les étapes de la quête</h2>
   <div id="worlds"></div>
 </div></main>
 
 <style>
-#quiz{padding:16px 0 40px}#quiz .wrap{max-width:860px}
-#qtop{display:flex;gap:12px;align-items:center;margin-bottom:16px}#qtop .bar{flex:1}
-#qbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
-#qcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;position:relative}
-#qpal{width:min(170px,40%)}#qtxt{font-size:clamp(38px,8vw,62px);font-weight:700;white-space:nowrap}
-#ans{font:700 40px/1 Fredoka,sans-serif;background:var(--tile);border-radius:18px;min-width:150px;min-height:66px;padding:13px 20px}
-#msg{min-height:26px;font-weight:800}
-#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
-#pad button{background:var(--panel);border-radius:18px;min-height:64px;font:600 27px Fredoka,sans-serif;box-shadow:0 4px 0 var(--line)}#pad button:active{transform:translateY(3px);box-shadow:none}
-#pad .go{grid-column:1/-1;background:var(--pink);font-size:22px}#pad .sm{font-size:17px}
-#hint{width:100%}.dots{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:6px}.dots div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
-.dots i{width:15px;height:15px;border-radius:50%;background:var(--pink)}.dots .b{background:var(--gold)}.dots .x{background:transparent;border:2px dashed var(--soft)}
-@media(max-width:640px){#qbox{grid-template-columns:minmax(0,1fr);gap:12px}#qcard{padding:12px}#qpal{width:96px}#pad button{min-height:54px}}
+#quiz{padding:12px 0 30px}#quiz .wrap{max-width:860px}
+#qtop{display:flex;gap:12px;align-items:center;margin-bottom:10px}#qtop .bar{flex:1}#qn{min-width:3.5em;text-align:right;white-space:nowrap}
+#gbox{--gw:min(100%,540px,calc((100vh - 170px)*.75));display:grid;gap:8px;justify-items:center}@supports(height:100dvh){#gbox{--gw:min(100%,540px,calc((100dvh - 170px)*.75))}}
+#ghead{width:var(--gw);display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-weight:800;font-size:15px}#qlab{color:var(--soft)}
+#gwrap{position:relative;width:var(--gw);aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:linear-gradient(#3b4bb8,#7c5cff);box-shadow:0 18px 40px #0006,inset 0 0 0 2px var(--edge)}
+#gcv{display:block;width:100%;height:100%;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#gintro{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:rgba(16,22,78,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#gintro[hidden]{display:none}
+#gico{font-size:64px;line-height:1}#ghow{max-width:30em}#gkeys{font-size:14px}#gintro .go{min-width:12em}
+#ops button:disabled{opacity:.4}.pin .ico{font-size:.95em;line-height:1}
 #done .wrap{max-width:620px;text-align:center;padding-top:26px}#done .card{display:grid;gap:14px;justify-items:center}#dpal{width:190px}#dstars{display:flex;gap:8px}#dstars svg{width:58px}
 </style>
 <main id="quiz" hidden><div class="wrap">
   <div id="qtop"><button class="alt" id="quit">Quitter</button><div class="bar"><i id="qbar"></i></div><b id="qn"></b></div>
-  <div id="qbox"><section id="qcard" class="card"><b id="qlab" class="soft"></b><div id="qpal"></div><div id="qtxt" class="f"></div><div id="ans" aria-live="polite"></div><p id="msg" role="status"></p><div id="hint"></div></section>
-  <section id="pad" aria-label="Clavier"></section></div>
+  <div id="gbox"><div id="ghead"><span id="qlab"></span><span id="ghud" role="status"></span></div>
+   <div id="gwrap"><canvas id="gcv" tabindex="0" aria-label="Zone de jeu"></canvas>
+    <div id="gintro"><div id="gico" aria-hidden="true"></div><h2 id="gname"></h2><p id="ghow"></p><p id="gkeys" class="soft"></p><button class="go" id="gstart">Jouer !</button></div></div></div>
 </div></main>
 <main id="done" hidden><div class="wrap"><div class="card"><div id="dpal"></div><div id="dstars"></div><h1 id="dh"></h1><p id="dp"></p><p class="f" id="dt" style="font-size:30px"></p><div class="row" style="justify-content:center"><button class="go" id="dnext"></button><button class="alt" id="dagain">Recommencer</button><button class="alt" id="dshop">Boutique</button></div></div></div></main>
 
@@ -210,6 +207,7 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
+<script src="jeux.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -454,34 +452,15 @@ window.sqFail=(el,i,sh)=>{SQIMG.delete(i);el.outerHTML=drawSvg(i,sh)};
 const star=(on)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="${B.star}" fill="${on?'#ffb400':'var(--tile)'}" stroke="${on?'#ffb400':'var(--tile)'}" stroke-width="12" stroke-linejoin="round"/></svg>`;
 const cup=(c,on)=>`<svg viewBox="0 0 60 64" aria-hidden="true">${on?L('M14 12Q2 12 6 24Q10 32 18 32M46 12Q58 12 54 24Q50 32 42 32','#d98a00',5)+P('M12 6H48Q48 40 30 42Q12 40 12 6Z','#ffbe1a')+P('M18 10h7q-1 18 5 27q-11-4-12-27Z','#ffe58a')+P('M26 40h8v10h-8Z','#d98a00')+P('M14 50H46V60H14Z',c):P('M12 6H48Q48 40 30 42Q12 40 12 6ZM26 40h8v10H46V60H14V50H26Z','var(--tile)',`stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 4"`)}</svg>`;
 
-/* ---------- calculs ---------- */
-const T1=[[2],[2,10],[5,10],[2,5,10],[3],[3,5],[4],[3,4],[2,3,4,5],[2,3,4,5,10]],T2=[[6],[5,6],[7],[6,7],[8],[7,8],[9],[8,9],[6,7,8,9],[6,7,8,9,11,12]];
-const WN=['Additions jusqu’à 20','Soustractions jusqu’à 20','Plus et moins jusqu’à 100','Tables de 2, 3, 4, 5 et 10','Divisions faciles','Tables de 6 à 12','Divisions corsées','Plus et moins jusqu’à 1000','Grandes × et ÷','Le grand mélange'];
+/* ---------- mini-jeux (jeux.js) ----------
+   Un mini-jeu par contrée. Niveau l : contrée (l-1)/10, difficulté (l-1)%10.
+   Score de 0 à 1 : 90 % = 3 étoiles, 70 % = 2, 50 % = 1. Jetons = BASE de la contrée × score. */
+const GN=MINI.games,WN=GN.map(x=>x.ico+' '+x.nom),BASE=[25,35,55,50,60,70,80,85,130,110],DIF=[['Facile',1,.6],['Moyen',5,.8],['Difficile',8,1]];
 const PL=['Le petit village','La forêt moelleuse','Le verger géant','Les montagnes','La contrée des bonbons','Le lagon','Le jardin des champignons','Les îles de nuages','Le volcan des monstres','Le château ultime'];
-const add=(lo,M)=>{const s=R(lo,M),lim=s>30?Math.ceil(s*.12):1,a=R(lim,s-lim);return['+',a,s-a,s]},sub=(lo,M)=>{const[,a,b,s]=add(lo,M);return['−',s,a,b]};
-const mul=T=>{const a=pick(T),b=R(a>9?2:1,10);return Math.random()<.5?['×',a,b,a*b]:['×',b,a,a*b]},div=T=>{const a=pick(T),b=R(1,10);return['÷',a*b,a,b]};
-const big=(t,o)=>{if(t>6&&Math.random()<.5&&o!='÷'){const a=R(11,25),b=R(11,19);return['×',a,b,a*b]}const a=R(13,28+t*8),b=R(2,Math.min(9,4+t));return(o||pick(['×','÷']))=='×'?['×',a,b,a*b]:['÷',a*b,b,a]};
-const gen=(w,t)=>w==0?add(Math.max(2,t-2),6+Math.round(t*14/9)):w==1?sub(Math.max(2,t-1),6+Math.round(t*14/9)):w==2?pick([add,sub])(15,30+Math.round(t*70/9)):w==3?mul(T1[t]):w==4?div(T1[t]):w==5?mul(T2[t]):w==6?div(T2[t]):w==7?pick([add,sub])(100,200+Math.round(t*800/9)):w==8?big(t):gen(pick([5,6,7,8,8]),R(t>>1,9));
-const FREE={'+':[t=>add(2,20),t=>add(20,100),t=>add(150,1000)],'−':[t=>sub(3,20),t=>sub(20,100),t=>sub(150,1000)],'×':[t=>mul(T1[9]),t=>mul(T2[9]),t=>big(9,'×')],'÷':[t=>div(T1[9]),t=>div(T2[9]),t=>big(6,'÷')]};
-const val=([o,a,b,r])=>{const m=Math.max(a,r),lo=Math.min(b,o=='÷'?r:a),hi=Math.max(b,o=='÷'?r:a);
- if(o=='+'||o=='−')return(m<=10?2:m<=20?3:m<=100?5:8)+(o=='−'?1:0);
- return(hi>12?(lo>10?15:11):lo>=6&&hi!=10?7:5)+(o=='÷'?1:0)};
-const set10=f=>{const s=new Set,o=[];for(let k=0;o.length<10;k++){const q=f(),id=q.slice(0,3).join();if(k<300&&s.has(id))continue;s.add(id);o.push(q)}return o};
-const dots=(rows)=>`<div class="dots">${rows.map(r=>`<div>${r}</div>`).join('')}</div>`,rep=(n,c='')=>`<i class="${c}"></i>`.repeat(n);
-const hint=([o,a,b,r])=>{
- if(o=='+'&&r<=20)return'Compte tous les ronds.'+dots([rep(a),rep(b,'b')]);
- if(o=='−'&&a<=20)return`On enlève ${b}. Combien de ronds pleins restent ?`+dots([rep(r)+rep(b,'x')]);
- if(o=='+'){const u=b%10,t=b-u;return u&&t?`${a} + ${t} = ${a+t}. Ajoute encore ${u}.`:`Ajoute d’abord les dizaines, puis les unités.`}
- if(o=='−'){const u=b%10,t=b-u;return u&&t?`${a} − ${t} = ${a-t}. Enlève encore ${u}.`:`Enlève d’abord les dizaines, puis les unités.`}
- if(o=='×'){if(a<=12&&b<=12)return`${a} rangées de ${b}.`+dots(Array(a).fill(rep(b)));
-  if(b>10)return`${a} × 10 = ${a*10} et ${a} × ${b-10} = ${a*(b-10)}. Additionne les deux.`;const u=a%10,t=a-u;return u?`${t} × ${b} = ${t*b} et ${u} × ${b} = ${u*b}. Additionne les deux.`:`Calcule ${t/10} × ${b}, puis ajoute un zéro.`}
- if(r>10){const t=r-r%10;return r%10?`${b} × ${t} = ${b*t}. Il reste ${a-b*t} à diviser par ${b}.`:`${b} fois combien de dizaines donne ${a} ?`}
- return`Cherche le nombre manquant : ${b} × ? = ${a}`+(a<=50?'. Combien de rangées ?'+dots(Array(r).fill(rep(b,'b'))):'.')};
-
 /* ---------- joueurs et sauvegarde ---------- */
 const LS='squishy-calcul-v1';let store={ps:{},cur:null,mute:false};
 try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.ps)store=s}catch(e){}
-let db=null,col=null,ready=false,cloud='wait',q=null,view='hello',filter='all',op='+',dif=0,timers={},chain=Promise.resolve();
+let db=null,col=null,ready=false,cloud='wait',q=null,view='hello',filter='all',op=0,dif=0,timers={},chain=Promise.resolve();
 const me=()=>store.ps[store.cur],live=()=>Object.values(store.ps).filter(p=>!p.del);
 const local=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
 const push=id=>{if(!ready)return;clearTimeout(timers[id]);timers[id]=setTimeout(()=>{chain=chain.then(()=>col.doc(id).set(JSON.parse(JSON.stringify(store.ps[id])))).then(()=>{cloud='ok'},()=>{cloud='err'})},900)};
@@ -674,12 +653,12 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  /* textes autour de la carte : bandeau du haut et bouton du bas */
  const goalIn=w=>{const p=me(),c=cur();if(c>w*10&&c<=w*10+10)return c;for(let l=w*10+1;l<=w*10+10;l++)if(!p.st[l]&&(open(l)||l<p.s0))return l;return w*10+1};
  const label=()=>{const p=me();if(!p)return;const W=mode=='world',w=W?sel:cw,ok=famOpen(w);$('mWorld').hidden=W||!ready3;$('mPrev').disabled=w==0;$('mNext').disabled=w==9;
-  $('plN').textContent=PL[w];$('plS').textContent=W?(ok?`Carte du monde · niveaux ${w*10+1} à ${w*10+10}`:'Carte du monde · encore dans les nuages'):`Niveaux ${w*10+1} à ${w*10+10}`;
+  $('plN').textContent=PL[w];$('plS').textContent=W&&!ok?'Encore dans les nuages':`${GN[w].ico} ${GN[w].nom}`;
   const b=$('next'),n=Array.from({length:10},(_,j)=>p.st[w*10+j+1]>0).filter(Boolean).length;
   if(!ready3){b.textContent='Jouer le niveau '+cur();b.dataset.l=cur();delete b.dataset.w;b.disabled=false;return}
-  if(W){delete b.dataset.l;b.dataset.w=w;b.disabled=!ok;b.textContent=ok?'Entrer : '+PL[w]:'Contrée encore fermée';$('hiSub').textContent=ok?`${PL[w]} : ${n} ${n>1?'niveaux réussis':'niveau réussi'} sur 10. Touche une contrée pour y aller.`:'Réussis les niveaux d’avant pour chasser les nuages de cette contrée.';
+  if(W){delete b.dataset.l;b.dataset.w=w;b.disabled=!ok;b.textContent=ok?'Entrer : '+PL[w]:'Contrée encore fermée';$('hiSub').textContent=ok?`Niveaux ${w*10+1} à ${w*10+10} : ${n} ${n>1?'réussis':'réussi'} sur 10. Touche une contrée pour y aller.`:'Réussis les niveaux d’avant pour chasser les nuages de cette contrée.';
    el.setAttribute('aria-label','Carte du monde en 3D : les 10 contrées sur une île. Les flèches choisissent une contrée.')}
-  else{const l=goalIn(w);b.dataset.l=l;delete b.dataset.w;b.disabled=!(open(l)||l<p.s0);b.textContent=b.disabled?'Contrée encore fermée':'Jouer le niveau '+l;$('hiSub').textContent=`${PL[w]} : ${n} ${n>1?'niveaux réussis':'niveau réussi'} sur 10.`;
+  else{const l=goalIn(w);b.dataset.l=l;delete b.dataset.w;b.disabled=!(open(l)||l<p.s0);b.textContent=b.disabled?'Contrée encore fermée':'Jouer le niveau '+l;$('hiSub').textContent=`${GN[w].nom}, niveaux ${w*10+1} à ${w*10+10} : ${n} ${n>1?'réussis':'réussi'} sur 10.`;
    el.setAttribute('aria-label',`${PL[w]} en 3D, niveaux ${w*10+1} à ${w*10+10}. Les mêmes niveaux sont dans la liste plus bas.`)}};
  const enter=w=>{if(!ready3)return;fadeTo(()=>{mode='sector';cw=w;if(!SE[w]&&!PIC.s[w]){SE[w]=buildSector(w);sc.add(SE[w].g)}const c=cur(),g=goalIn(w)-w*10;foc=want=g;at=c>w*10&&c<=w*10+10?g:c>w*10+10?10:1;show3();tint();label();size();wake()})};
  const world=w=>{sel=w??(mode=='sector'?cw:cl((cur()-1)/10|0,0,9));mode='world';if(!ready3){label();return}fadeTo(()=>{const r=REG[sel],{a}=asp();panW={x:a<1?r[0]:r[0]*.35,z:a<1?r[1]*.8:r[1]*.3};pan={...panW};show3();tint();label();size();wake()})};
@@ -698,7 +677,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  const paint=snap=>{const P=pic();$('pic').hidden=!P;el.style.visibility=P?'hidden':'';if(!P)return;const img=$('picImg');if(!img.src.endsWith(P.src))img.src=P.src;const p=me(),c=cur();let h='';
   if(mode=='world'){P.pts.forEach(([x,y],w)=>{if(!famOpen(w))h+=`<i class="fog" style="left:${x}%;top:${y}%"></i>`});
    P.pts.forEach(([x,y],w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open',t={lock:'fermée',done:'trophée gagné',now:'tu es ici',open:'ouverte'}[st];
-    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${t}">${st=='lock'?LOCK:w+1}<span class="nm">${PL[w]}</span></button>`})}
+    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GN[w].ico}</span>`}<span class="nm">${PL[w]}</span></button>`})}
   else P.pts.forEach(([x,y],i)=>{const l=cw*10+i+1,s=p.st[l]||0,st=l==c?'now':s>0?'done':open(l)||l<p.s0?'open':'lock';
    h+=`<button class="pin ${st}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="Niveau ${l}, ${st=='lock'?'verrouillé':s+' étoiles sur 3'}">${st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
   const b=mode=='world'?P.pts[cl((c-1)/10|0,0,9)]:focusPt();h+=`<div id="buddy" style="left:${b[0]}%;top:${b[1]-4}%">${draw(p.fav)}</div>`;
@@ -754,27 +733,27 @@ const anim=(el,c='boing')=>{const s=el.querySelector('svg,img.sq')||el;s.classLi
 const open=l=>{const p=me();return l<=p.s0||p.st[l-1]>0},cur=()=>{const p=me();for(let l=p.s0;l<=100;l++)if(!p.st[l])return l;for(let l=1;l<=100;l++)if(!p.st[l])return l;return 100};
 const famOpen=w=>open(w*10+1)||w*10+1<me().s0,trophy=w=>Array.from({length:10},(_,j)=>me().st[w*10+j+1]>0).every(Boolean);
 const head=()=>{const p=me();$('top').hidden=!p||view=='hello';if(!p)return;$('tok').textContent=p.tok;$('whoName').textContent=p.n;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
-const show=(v,keep)=>{view=v;for(const m of['hello','play','quiz','done','shop','coll'])$(m).hidden=m!=v;head();({hello:plist,play,quiz:ask,done:()=>{},shop,coll})[v]();if(!keep)scrollTo(0,0)};
+const show=(v,keep)=>{view=v;if(v!='quiz')MINI.stop();for(const m of['hello','play','quiz','done','shop','coll'])$(m).hidden=m!=v;head();({hello:plist,play,quiz:ask,done:()=>{},shop,coll})[v]();if(!keep)scrollTo(0,0)};
 const plist=()=>{const ps=live().sort((a,b)=>b.t-a.t);$('plist').innerHTML=ps.map(p=>`<div class="pl"><button class="pick" data-p="${esc(p.id)}">${draw(p.fav)}<span><b class="f">${esc(p.n)}</b><span class="soft">${p.ow.length} squishies, ${p.tok} jetons</span></span></button><button class="del" data-d="${esc(p.id)}" aria-label="Effacer ${esc(p.n)}">Effacer</button></div>`).join('')};
 const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).length;$('pal').innerHTML=draw(p.fav);$('hi').textContent='Salut '+p.n+' !';
  $('hiSub').textContent=all==100?'Les 100 niveaux sont réussis. Rejoue pour gagner des jetons !':`${SQ[p.fav].n} t’attend. ${all} ${all>1?'niveaux réussis':'niveau réussi'} sur 100.`;$('next').textContent='Jouer le niveau '+l;$('next').dataset.l=l;map.sync();
- $('ops').innerHTML=[['+','Addition'],['−','Soustraction'],['×','Multiplication'],['÷','Division']].map(([o,n])=>`<button class="alt" data-o="${o}" aria-pressed="${o==op}">${o} ${n}</button>`).join('');
- const pay={'+':['2 à 3','5','8'],'−':['3 à 4','6','9'],'×':['5','5 à 7','7 à 15'],'÷':['6','6 à 8','12']}[op];
- $('difs').innerHTML=['Facile','Moyen','Difficile'].map((n,i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n} : ${pay[i]} <i class="coin"></i></button>`).join('');
+ if(!famOpen(op))op=0;
+ $('ops').innerHTML=GN.map((x,w)=>`<button class="alt" data-o="${w}" aria-pressed="${w==op}" ${famOpen(w)?'':'disabled'}>${x.ico} ${x.nom}</button>`).join('');
+ $('difs').innerHTML=DIF.map(([n,,m],i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n} : jusqu’à ${Math.round(BASE[op]*m)} <i class="coin"></i></button>`).join('');
  $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?', trophée gagné':''}</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''}" aria-label="Niveau ${k}, ${s} étoiles sur 3">${k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
-const begin=o=>{if(o.l)map.at((o.l-1)/10|0);q={...o,qs:set10(o.l?()=>gen((o.l-1)/10|0,(o.l-1)%10):FREE[o.op][o.dif]),i:0,ok:0,g:0,tr:0,inp:'',h:0,wait:0};show('quiz')};
-const worth=()=>{const v=val(q.qs[q.i]);return q.tr||q.h?Math.ceil(v/2):v};
-const ask=()=>{const c=q.qs[q.i];$('qn').textContent=q.i+1+' / 10';$('qbar').style.width=q.i*10+'%';$('qlab').innerHTML=(q.l?'Niveau '+q.l:'Entraînement')+`, ${worth()} <i class="coin"></i>`;$('qpal').innerHTML=draw(me().fav);$('qtxt').textContent=`${c[0]=='÷'||1?c[1]:''} ${c[0]} ${c[2]}`;$('ans').textContent=q.inp||'?';$('hint').innerHTML=q.h||q.tr?hint(c):'';$('msg').textContent='';$('okb').textContent=q.wait?'Continuer':'Valider';if(q.wait)$('msg').textContent=`La réponse était ${c[3]}.`};
-const nextQ=()=>{q.i++;q.tr=0;q.h=0;q.inp='';q.wait=0;q.i>9?finish():ask()};
-let lock=false;
-const check=()=>{if(lock)return;if(q.wait)return nextQ();if(q.inp==='')return;const c=q.qs[q.i],p=me();
- if(+q.inp===c[3]){const v=worth();if(!q.tr&&!q.h)q.ok++;q.g+=v;p.tok+=v;save(p);head();$('msg').style.color='var(--ok)';$('msg').textContent=pick(['Bravo !','Super !','Génial !','Exact !','Bien joué !'])+` +${v} jetons`;anim($('qpal'));snd(520,780);lock=true;const z=q;setTimeout(()=>{lock=false;if(q===z&&view=='quiz')nextQ()},750)}
- else{q.tr++;snd(180);anim($('ans'),'nope');if(q.tr>1){q.wait=1;q.inp='';ask();$('hint').innerHTML='';$('ans').textContent=c[3]}else{q.inp='';ask();$('msg').textContent='Presque ! Essaie encore avec l’indice.'}$('msg').style.color='var(--pink)'}};
-const finish=()=>{const p=me(),s=q.ok>=9?3:q.ok>=7?2:q.ok>=5?1:0;let bonus=0,tr=false;
- if(q.l){const o=p.st[q.l]||0,w=(q.l-1)/10|0,had=trophy(w),B5=[0,2,3,5];if(s>o){bonus=(B5[s]-B5[o])*REW[w];p.st[q.l]=s;p.tok+=bonus}tr=!had&&trophy(w);save(p)}
+const begin=o=>{const w=o.l?(o.l-1)/10|0:o.op,t=o.l?(o.l-1)%10:DIF[o.dif][1];if(o.l)map.at(w);MINI.stop();q={...o,w,t};show('quiz')};
+const IMG={},sqImg=i=>SQIMG.has(i)?IMG[i]||(IMG[i]=Object.assign(new Image,{src:`img/sq/${String(i+1).padStart(3,'0')}.webp`})):null;
+const ask=()=>{if(!q||q.w==null)return show('play');MINI.stop();const G=GN[q.w];$('qlab').textContent=(q.l?'Niveau '+q.l:'Entraînement, '+DIF[q.dif][0].toLowerCase())+' · '+G.nom;$('qn').textContent='';$('ghud').textContent='';$('qbar').style.width='0%';
+ $('gico').textContent=G.ico;$('gname').textContent=G.nom;$('ghow').textContent=G.how;$('gkeys').textContent=G.keys;$('gintro').hidden=false;$('gstart').focus({preventScroll:true});
+ const cv=$('gcv'),c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height)};
+const playGame=()=>{if(!q)return;const p=me();$('gintro').hidden=true;
+ MINI.run($('gcv'),q.w,q.t,{pool:SQ.filter(s=>famOpen(s.w)).map(s=>s.i),all:SQ.map(s=>s.i),fav:p.fav,fam:FAM,info:i=>SQ[i],name:i=>SQ[i].n,img:sqImg,mute:()=>store.mute,
+  hud:(a,b)=>{$('ghud').textContent=a;$('qn').textContent=b},prog:f=>{$('qbar').style.width=Math.round(Math.min(1,Math.max(0,f))*100)+'%'},done:finish});MINI.unlock()};
+const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0,gain=Math.round(BASE[q.w]*f*(q.l?1:DIF[q.dif][2]));let bonus=0,tr=false;p.tok+=gain;
+ if(q.l){const o=p.st[q.l]||0,had=trophy(q.w),B5=[0,2,3,5];if(s>o){bonus=(B5[s]-B5[o])*REW[q.w];p.st[q.l]=s;p.tok+=bonus}tr=!had&&trophy(q.w)}save(p);
  $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?';if(!q.l&&!tr)$('dh').textContent=s>1?'Bel entraînement !':'Continue, ça vient !';
- $('dp').textContent=`${q.ok} bonnes réponses du premier coup sur 10.`+(q.l&&!s?' Il en faut 5 pour passer au niveau suivant.':'')+(bonus?` Bonus d’étoiles : ${bonus} jetons.`:'');
- $('dt').innerHTML=`+${q.g+bonus} <i class="coin"></i>`;const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l?(s&&q.l<100?'Niveau '+n:'Retour aux niveaux'):'Retour aux niveaux';$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
+ $('dp').textContent=`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s?' Il faut 50 % pour passer au niveau suivant.':'')+(bonus?` Bonus d’étoiles : ${bonus} jetons.`:'');
+ $('dt').innerHTML=`+${gain+bonus} <i class="coin"></i>`;const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l?(s&&q.l<100?'Niveau '+n:'Retour aux niveaux'):'Retour aux niveaux';$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
  show('done');anim($('dpal'));s?snd(520,660,780,1040):snd(400,500);q=null};
 const item=(s,c)=>{const p=me(),has=p.ow.includes(s.i),o=famOpen(s.w),can=o&&!has&&p.tok>=s.p;
  if(c&&!has)return`<button class="it" data-i="${s.i}">${draw(s.i,1)}<b class="soft">N° ${s.i+1}</b></button>`;
@@ -790,16 +769,13 @@ const detail=(i,msg='')=>{sel=i;const s=SQ[i],p=me(),has=p.ow.includes(i),o=famO
  $('dM').textContent=msg||(has?'Presse-le !':!o?`Arrive au niveau ${s.w*10+1} pour ouvrir cette famille.`:p.tok<s.p?`Il te manque ${s.p-p.tok} jetons.`:`Il te restera ${p.tok-s.p} jetons.`);const b=$('dB');b.hidden=!has&&!o;b.disabled=has?p.fav==i:p.tok<s.p;b.innerHTML=has?(p.fav==i?'C’est ton compagnon':'Choisir comme compagnon'):`Adopter pour ${s.p} <i class="coin"></i>`;if(!$('dlg').open)$('dlg').showModal()};
 
 /* ---------- actions ---------- */
-$('pad').innerHTML=[7,8,9,4,5,6,1,2,3].map(n=>`<button data-n="${n}">${n}</button>`).join('')+'<button class="sm" data-n="x">Effacer</button><button data-n="0">0</button><button class="sm" data-n="h">Indice</button><button class="go" id="okb" data-n="ok">Valider</button>';
-const key=k=>{if(lock||!q)return;if(k=='ok')return check();if(q.wait)return;if(k=='h'){q.h=1;const t=$('msg').textContent;ask();$('msg').style.color='';$('msg').textContent=t||'Avec un indice, la réponse vaut la moitié.';return}if(k=='x')q.inp=q.inp.slice(0,-1);else if(q.inp.length<5)q.inp=(q.inp=='0'?'':q.inp)+k;$('ans').textContent=q.inp||'?'};
-$('pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.n)};
-addEventListener('keydown',e=>{if(view!='quiz'||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;if(/^\d$/.test(e.key))key(e.key);else if(e.key=='Backspace')key('x');else if(e.key=='Enter'){if(e.target.id=='quit'||e.target.id=='who'||e.target.dataset?.v)return;e.preventDefault();key('ok')}});
+$('gstart').onclick=playGame;
 document.querySelector('nav').onclick=e=>{const v=e.target.dataset.v;if(v){q=null;show(v)}};
 $('quit').onclick=()=>{q=null;show('play')};
 $('next').onclick=e=>{const d=e.currentTarget.dataset;d.w!=null?map.enter(+d.w):begin({l:+d.l})};$('dnext').onclick=e=>e.currentTarget.dataset.l?begin({l:+e.currentTarget.dataset.l}):show('play');$('dshop').onclick=()=>show('shop');
 $('mWorld').onclick=()=>map.world();$('mPrev').onclick=()=>map.go(-1);$('mNext').onclick=()=>map.go(1);
 $('worlds').onclick=e=>{const b=e.target.closest('[data-l]');if(b)begin({l:+b.dataset.l})};
-$('ops').onclick=e=>{const b=e.target.closest('button');if(b){op=b.dataset.o;play();$('ops').querySelector('[aria-pressed=true]').focus()}};$('difs').onclick=e=>{const b=e.target.closest('button');if(b){dif=+b.dataset.k;play();$('difs').querySelector('[aria-pressed=true]').focus()}};
+$('ops').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){op=+b.dataset.o;play();$('ops').querySelector('[aria-pressed=true]').focus()}};$('difs').onclick=e=>{const b=e.target.closest('button');if(b){dif=+b.dataset.k;play();$('difs').querySelector('[aria-pressed=true]').focus()}};
 $('freeGo').onclick=()=>begin({op,dif});
 $('pal').onclick=e=>{anim(e.currentTarget);squish(me().fav)};$('big').onclick=e=>{anim(e.currentTarget);squish(sel)};
 $('filt').onclick=e=>{if(e.target.dataset.f){filter=e.target.dataset.f;shop()}};
@@ -816,7 +792,7 @@ $('pile').innerHTML=[0,50,96,33,20,61,73,15,38,41,81,93,55,98,46,87].map(i=>`<bu
 $('pile').onclick=e=>{const b=e.target.closest('button');if(b){anim(b);squish(+b.dataset.i)}};
 addEventListener('claude:export',e=>{if(me())e.detail.setRows('#collL',SQ.map(s=>({'N°':String(s.i+1),Nom:s.n,Famille:FAM[s.w],Texture:TX[s.t],Adopté:me().ow.includes(s.i)?'oui':'non'})))});
 const start=d=>{if(store.cur&&(!me()||me().del))store.cur=null;if(d?.name)$('pname').value=d.name;if(d?.st)$(d.st)&&($(d.st).checked=true);if(me()&&d?.q?.qs){q=d.q;q.i<10?show('quiz'):show('play')}else show(me()?(['shop','coll'].includes(d?.view)?d.view:'play'):'hello');connect();map.load()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,q,name:$('pname').value,st:document.querySelector('[name=st]:checked')?.id}));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,q:null,name:$('pname').value,st:document.querySelector('[name=st]:checked')?.id}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
