@@ -140,10 +140,10 @@ main{padding-bottom:70px}
 #buddy{position:absolute;width:74px;transform:translate(-50%,-100%);pointer-events:none;transition:left .6s ease-in-out,top .6s ease-in-out;filter:drop-shadow(0 6px 6px #0005)}#buddy svg,#buddy img{animation:bob 1.1s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-8px)}}
 @media(max-width:760px){.pin{width:44px;height:44px;font-size:19px}.pin.reg{width:50px;height:50px;font-size:22px}#buddy{width:60px}}
-#hero.port{min-height:0}#hero.port::before{display:none}#hero.port #pic{cursor:default;touch-action:pan-y}
-#hero.port .pin{width:32px;height:32px;font-size:15px;border-width:3px;box-shadow:0 3px 0 #3a123880,0 5px 10px #0006}#hero.port .pin small{bottom:-14px;font-size:10px}
+#hero.port{min-height:0}#hero.port::before{display:none}#hero.port #pic{touch-action:pan-y}
+#hero.port .pin{width:36px;height:36px;font-size:16px;border-width:3px;box-shadow:0 3px 0 #3a123880,0 5px 10px #0006}#hero.port .pin small{bottom:-14px;font-size:10px}
 #hero.port .pin::after{content:"";position:absolute;inset:-7px;border-radius:50%}
-#hero.port .pin.reg{width:38px;height:38px;font-size:18px}#hero.port .pin .nm{top:44px;font-size:12px;padding:4px 8px}#hero.port #buddy{width:40px}
+#hero.port .pin.reg{width:42px;height:42px;font-size:20px}#hero.port .pin .nm{top:48px;font-size:12px;padding:4px 8px}#hero.port #buddy{width:46px}
 #hero::before,#hero::after{content:"";position:absolute;left:0;right:0;height:22%;z-index:1;pointer-events:none;backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
 #hero::before{top:0;mask-image:linear-gradient(#000,transparent);-webkit-mask-image:linear-gradient(#000,transparent)}#hero::after{bottom:0;mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000)}#place div{padding:5px 18px;text-align:center;line-height:1.2;width:min(280px,60vw);display:grid;align-content:center}#place small{font-size:14px;color:#6b4468}
 #hud{position:absolute;left:0;right:0;bottom:16px;pointer-events:none}#hud .in{pointer-events:auto;background:#fffdf6;border-radius:24px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}#hud .in>div{flex:1 1 260px}#hud h1{font-size:clamp(24px,4vw,34px)}
@@ -676,9 +676,9 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  /* ---------- décor en image ---------- */
  const pic=()=>mode=='world'?PIC.w:PIC.s[cw],LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#3a1238" stroke-width="3"/><rect x="4" y="11" width="16" height="11" rx="3" fill="#3a1238"/></svg>';let stg={w:0,h:0,x:0,y:0},pdrag=null,moved=false;
  const place=(fx,fy,snap)=>{const P=$('pic'),W=P.clientWidth,H=P.clientHeight,hero=$('hero'),hud=$('hud').offsetHeight||0;if(!W)return;
-  /* téléphone en portrait : toute la largeur de l'image, le cadre s'ajuste à sa hauteur (pas de défilement) */
-  if(innerWidth<innerHeight){const sh=W*9/16,top=70,hh=Math.round(top+sh+14+hud+16);hero.classList.add('port');if(hero.style.height!=hh+'px')hero.style.height=hh+'px';
-   stg={w:W,h:sh,x:0,y:top,lock:true}}
+  /* téléphone en portrait : image un peu plus large que l'écran (glisser de gauche à droite), le cadre s'ajuste à sa hauteur */
+  if(innerWidth<innerHeight){const sw=W*1.3,sh=sw*9/16,top=70,hh=Math.round(top+sh+14+hud+16);hero.classList.add('port');if(hero.style.height!=hh+'px')hero.style.height=hh+'px';
+   stg={w:sw,h:sh,x:cl(W/2-fx/100*sw,W-sw,0),y:top,lock:true}}
   else{if(hero.classList.contains('port')){hero.classList.remove('port');hero.style.height=''}
   const z=mode=='world'?1.02:1.14,sw=Math.max(W,H*16/9)*z,sh=sw*9/16,cy=(64+H-hud)/2;
   stg={w:sw,h:sh,x:cl(W/2-fx/100*sw,W-sw,0),y:cl(cy-fy/100*sh,H-sh-hud*.8,0)}}
@@ -693,8 +693,8 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
   const b=mode=='world'?P.pts[cl((c-1)/10|0,0,9)]:focusPt();h+=`<div id="buddy" style="left:${b[0]}%;top:${b[1]-4}%">${draw(p.fav)}</div>`;
   $('pins').innerHTML=h;const f=focusPt();place(f[0],f[1],snap)};
  {const P=$('pic');P.onpointerdown=e=>{pdrag={x:e.clientX,y:e.clientY,sx:stg.x,sy:stg.y};moved=false};
-  P.onpointermove=e=>{if(!pdrag||stg.lock)return;const dx=e.clientX-pdrag.x,dy=e.clientY-pdrag.y;if(!moved&&Math.hypot(dx,dy)<8)return;moved=true;try{P.setPointerCapture(e.pointerId)}catch(x){}
-   const W=P.clientWidth,H=P.clientHeight;stg.x=cl(pdrag.sx+dx,W-stg.w,0);stg.y=cl(pdrag.sy+dy,H-stg.h-($('hud').offsetHeight||0)*.8,0);const S=$('stage');S.style.transition='none';S.style.transform=`translate(${stg.x}px,${stg.y}px)`};
+  P.onpointermove=e=>{if(!pdrag)return;const dx=e.clientX-pdrag.x,dy=e.clientY-pdrag.y;if(!moved&&Math.hypot(dx,dy)<8)return;moved=true;try{P.setPointerCapture(e.pointerId)}catch(x){}
+   const W=P.clientWidth,H=P.clientHeight;stg.x=cl(pdrag.sx+dx,W-stg.w,0);if(!stg.lock)stg.y=cl(pdrag.sy+dy,H-stg.h-($('hud').offsetHeight||0)*.8,0);const S=$('stage');S.style.transition='none';S.style.transform=`translate(${stg.x}px,${stg.y}px)`};
   P.onpointerup=P.onpointercancel=()=>{pdrag=null};
   P.onclick=e=>{if(moved){moved=false;return}const b=e.target.closest('.pin');if(!b)return;
    if(b.dataset.w!=null){const w=+b.dataset.w;sel=w;label();if(famOpen(w))enter(w);else paint()}
