@@ -95,7 +95,7 @@ Code : `jeux.js` expose `window.MINI = {games, run, stop, unlock, cur}`. Chaque 
 | 10 | La Fusion de gelées | Fusionner jusqu’au score visé | Score visé, débordement | Flèches, Espace |
 
 - **Étoiles** : score ≥ 90 % → 3, ≥ 70 % → 2, ≥ 50 % → 1. Le niveau suivant s’ouvre avec 1 étoile.
-- **Jetons** : `round(BASE[contrée] × score)`, avec `BASE = [25, 35, 55, 50, 60, 70, 80, 85, 130, 110]`, plus le bonus d’étoiles inchangé.
+- **Jetons** : `round(BASE[contrée] × score)` ; un niveau déjà réussi rejoué sans gagner plus d’étoiles ne rapporte que 20 % de ces jetons, avec `BASE = [25, 35, 55, 50, 60, 70, 80, 85, 130, 110]`, plus le bonus d’étoiles inchangé.
 - **Entraînement libre** : les mini-jeux des contrées déjà ouvertes, en Facile, Moyen ou Difficile. Ni jetons ni étoiles : on s’y entraîne seulement.
 
 ## Carte et contrées

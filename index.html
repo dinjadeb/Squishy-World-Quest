@@ -778,10 +778,11 @@ const ask=()=>{if(!q||q.w==null)return show('play');MINI.stop();const G=GN[q.w];
 const playGame=()=>{if(!q)return;const p=me();$('gintro').hidden=true;
  MINI.run($('gcv'),q.w,q.t,{pool:SQ.filter(s=>famOpen(s.w)).map(s=>s.i),all:SQ.map(s=>s.i),fav:p.fav,fam:FAM,info:i=>SQ[i],name:i=>SQ[i].n,img:sqImg,mute:()=>store.mute,
   hud:(a,b)=>{$('ghud').textContent=a;$('qn').textContent=b},prog:f=>{$('qbar').style.width=Math.round(Math.min(1,Math.max(0,f))*100)+'%'},done:finish});MINI.unlock()};
-const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0,gain=q.l?Math.round(BASE[q.w]*f):0;/* entraînement libre : aucun jeton */let bonus=0,tr=false;p.tok+=gain;
+const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0,o0=q.l?p.st[q.l]||0:0,re=q.l&&o0>0&&s<=o0;/* niveau déjà réussi sans faire mieux : 20 % des jetons ; entraînement libre : aucun jeton */
+ let gain=q.l?Math.round(BASE[q.w]*f*(re?.2:1)):0,bonus=0,tr=false;p.tok+=gain;
  if(q.l){const o=p.st[q.l]||0,had=trophy(q.w),B5=[0,2,3,5];if(s>o){bonus=(B5[s]-B5[o])*REW[q.w];p.st[q.l]=s;p.tok+=bonus}tr=!had&&trophy(q.w)}save(p);
  $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?';if(!q.l&&!tr)$('dh').textContent=s>1?'Bel entraînement !':'Continue, ça vient !';
- $('dp').textContent=`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s?' Il faut 50 % pour passer au niveau suivant.':'')+(bonus?` Bonus d’étoiles : ${bonus} jetons.`:'');
+ $('dp').textContent=`${GN[q.w].nom} : score de ${Math.round(f*100)} %.`+(q.l&&!s&&!o0?' Il faut 50 % pour passer au niveau suivant.':'')+(re?(o0<3?' Niveau déjà réussi : 20 % des jetons. Gagne plus d’étoiles pour tout remporter.':' Niveau déjà réussi avec 3 étoiles : 20 % des jetons.'):'')+(bonus?` Bonus d’étoiles : ${bonus} jetons.`:'');
  $('dt').innerHTML=q.l?`+${gain+bonus} <i class="coin"></i>`:'Entraînement : pas de jetons';const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l?(s&&q.l<100?'Niveau '+n:'Retour aux niveaux'):'Retour aux niveaux';$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
  show('done');anim($('dpal'));s?snd(520,660,780,1040):snd(400,500);q=null};
 const item=(s,c)=>{const p=me(),has=p.ow.includes(s.i),o=famOpen(s.w),can=o&&!has&&p.tok>=s.p;
