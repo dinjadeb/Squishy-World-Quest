@@ -19,9 +19,7 @@ const VILLAGE={
  acc:[[55,59,62],[54,57,62],[55,59,64],[55,60,64],[55,59,62],[55,60,64],[54,57,62],[55,59,62]],
  bas:[43,50,52,48,43,48,50,43]
 };
-/* ?musique=b dans l'adresse : écouter la 2e version du thème d'accueil */
-const VER=/[?&]musique=b\b/.test(location.search)?'b':'a';
-const THEMES={village:VILLAGE,accueil:{src:`musique/accueil-${VER}.mp3?v=1`,vol:.42,secours:VILLAGE}};let th=THEMES.accueil;
+const THEMES={village:VILLAGE,accueil:{src:'musique/accueil.mp3?v=1',vol:.42,secours:VILLAGE}};let th=THEMES.accueil;
 /* ---------- thèmes enregistrés ---------- */
 const BUF={};let src=null,charge=0,repli=null;
 const lire=url=>BUF[url]||(BUF[url]=fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>ac.decodeAudioData(b,ok,ko))));
