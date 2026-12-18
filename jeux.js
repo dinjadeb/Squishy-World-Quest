@@ -158,7 +158,7 @@ function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,cache=t>=2,pR=.16+t*.035,GY=372
  const vis=()=>Math.max(1.3,3.4-t*.18)+Math.random()*1.4,cach=()=>.5+Math.random()*.9;
  const sl=Array.from({length:6},(_,k)=>({x:k*58+35,k:mk(),re:0,v:k%2,h:1,up:true,tm:cache?.6+Math.random()*3:0}));
  /* décor du verger géant et objets en images (dessins de secours tant qu'elles chargent) */
- const RIM0=416,RIMC=-34;/* haut du bord avant du panier dans l'image de fond */
+ const RIM0=393,RIMC=-5;/* haut du bord avant du panier dans l'image de fond */
  const I={fond:img('pince-fond'),po:img('pince-ouverte'),pf:img('pince-fermee'),coin:img('jeton'),egg:img('oeuf'),rock:[img('rocher-1'),img('rocher-2')],};
  const pic=(im,x,y,s,rot=0)=>{if(!okI(im))return false;const k=s/Math.max(im.naturalWidth,im.naturalHeight);g.save();g.translate(x,y);if(rot)g.rotate(rot);g.drawImage(im,-im.naturalWidth*k/2,-im.naturalHeight*k/2,im.naturalWidth*k,im.naturalHeight*k);g.restore();return true};
  const drop=()=>{if(st=='move'&&!K.over){st='down';K.sfx.whoosh()}};
@@ -181,9 +181,9 @@ function pince(K){const{t,g}=K,TR=8,sp=1.4+t*.22,cache=t>=2,pR=.16+t*.035,GY=372
    const item=(k,ix,iy,v=0)=>{if(pic(k=='rock'?I.rock[v]:I[k],ix,iy,k=='coin'?36:k=='egg'?42:46))return;if(k=='coin')coin(g,ix,iy,16);else if(k=='egg'){g.fillStyle='#fff6e8';g.beginPath();g.ellipse(ix,iy-2,15,20,0,0,TAU);g.fill();g.fillStyle='#ffb3d1';[[-5,-6],[6,2],[-2,8]].forEach(([a,b])=>{g.beginPath();g.arc(ix+a,iy+b,3.2,0,TAU);g.fill()})}
     else{g.fillStyle='#7c7f8f';g.beginPath();g.moveTo(ix-18,iy+10);g.lineTo(ix-14,iy-8);g.lineTo(ix,iy-16);g.lineTo(ix+16,iy-6);g.lineTo(ix+18,iy+10);g.closePath();g.fill();g.fillStyle='#9ea2b4';g.beginPath();g.arc(ix-3,iy-6,5,0,TAU);g.fill()}};
    /* objets dans la paille ; le bord avant du panier est redessiné par-dessus : ils ont l'air dedans, et s'y enfoncent */
-   for(const s of sl)if(s.k&&s.h>.02)item(s.k,s.x,GY+20+(s.k=='egg'?-4:0)+(1-s.h)*52,s.v);
+   for(const s of sl)if(s.k&&s.h>.02)item(s.k,s.x,GY+8+(s.k=='egg'?-3:0)+(1-s.h)*56,s.v);
    if(deco){g.save();g.beginPath();g.moveTo(0,H);for(let i=0;i<=24;i++){const px=i/24*W,u=px/W*2-1;g.lineTo(px,RIM0+RIMC*u*u)}g.lineTo(W,H);g.closePath();g.clip();g.drawImage(I.fond,0,0,W,H);g.restore()}
-   g.strokeStyle=deco?'#6a5a7a':'#d8d8e8';g.lineWidth=3;g.beginPath();g.moveTo(x,deco?70:60);g.lineTo(x,cy-12);g.stroke();
+   g.strokeStyle=deco?'#6a5a7a':'#d8d8e8';g.lineWidth=3;g.beginPath();g.moveTo(x,deco?72:60);g.lineTo(x,cy-12);g.stroke();
    const open=st=='down'?1:st=='up'?.15:.7;
    /* pince en image : ouverte en descendant et au repos, fermée en remontant ; l'objet attrapé est entre ses bras */
    if(okI(I.po)&&okI(I.pf)){if(held)item(held,x,cy+44);const im=st=='up'?I.pf:I.po,h=64,w=im.naturalWidth*h/im.naturalHeight;g.drawImage(im,x-w/2,cy-14,w,h)}else{g.fillStyle='#c4c8dc';rr(g,x-16,cy-10,32,16,6);g.fill();g.strokeStyle='#9aa0bc';g.lineWidth=5;g.lineCap='round';
