@@ -318,9 +318,8 @@ function simon(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',L=4+Math.round
    {const ty=K.mode=='boss'?66:34;if(D){g.font='800 18px Fredoka,Nunito,sans-serif';const w=g.measureText(LX(msg)).width+30;g.fillStyle='rgba(40,20,70,.55)';rr(g,W/2-w/2,ty-17,w,34,17);g.fill()}K.txt(msg,W/2,ty,18,'#fff')}
    P.forEach((p,k)=>{const on=lit==k,cap=I.c[k];if(on){const gl=g.createRadialGradient(p.x,p.y,20,p.x,p.y,92);gl.addColorStop(0,CO[k]+'c0');gl.addColorStop(1,CO[k]+'00');g.fillStyle=gl;g.beginPath();g.arc(p.x,p.y,92,0,TAU);g.fill()}
     /* chapeau seul (sans squishy, plus lisible) : il s'écrase et brille quand sa note joue */
-    if(okI(cap)){const w=150*(on?1.1:1),h=w*cap.naturalHeight/cap.naturalWidth*(on?.86:1);g.save();g.globalAlpha=on?1:.9;g.drawImage(cap,p.x-w/2,p.y-h/2,w,h);g.restore()}
-    else{g.fillStyle=on?CO[k]:CO[k]+'80';g.beginPath();g.arc(p.x,p.y,68,0,TAU);g.fill();g.strokeStyle='#ffffff90';g.lineWidth=on?6:3;g.stroke()}
-    K.txt(String(k+1),p.x,p.y,on?30:26,'#fff','center','800')})}}}
+    if(okI(cap)){const w=150*(on?1.1:1),h=w*cap.naturalHeight/cap.naturalWidth*(on?.86:1);g.drawImage(cap,p.x-w/2,p.y-h/2,w,h)}
+    else{g.fillStyle=CO[k];g.beginPath();g.arc(p.x,p.y,on?74:68,0,TAU);g.fill();g.strokeStyle='#ffffff90';g.lineWidth=on?6:3;g.stroke()}})}}}
 
 /* ===================== 8. Le Saut de nuage en nuage ===================== */
 function saut(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',TR=BO?12:10,G=900,ang=1;
