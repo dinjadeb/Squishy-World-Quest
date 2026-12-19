@@ -188,5 +188,8 @@ window.SQUISHY_EN={
 'Nuages timides : certains nuages pâlissent puis reviennent. Saute quand ils sont bien visibles !':'Shy clouds: some clouds fade and come back. Jump when you can see them clearly!',
 'Souffli souffle à chaque saut : regarde la flèche de vent et charge plus ou moins fort. Chaque saut réussi lui enlève de la vie !':'Souffli blows at every jump: watch the wind arrow and charge more or less. Every good jump takes away some of its health!'
 ,'Pierres chaudes : sur les cases orange qui luisent, ton squishy s’arrête net. Utilise-les pour trouver le chemin !':'Hot stones: on the glowing orange squares, your squishy stops dead. Use them to find the way!',
-'Gloupi cache 4 coffres sur un plateau plus grand, avec un coup de marge en moins. Chaque coffre trouvé lui enlève de la vie !':'Gloupi hides 4 chests on a bigger board, with one move less to spare. Every chest you find takes away some of its health!'
+'Gloupi cache 4 coffres sur un plateau plus grand, avec un coup de marge en moins. Chaque coffre trouvé lui enlève de la vie !':'Gloupi hides 4 chests on a bigger board, with one move less to spare. Every chest you find takes away some of its health!',
+'Gelées surprises : tu ne vois pas quelle gelée viendra ensuite. Adapte-toi !':'Surprise jellies: you can’t see which jelly comes next. Adapt!',
+'La Reine Gelée vise un score plus haut et lance parfois ses propres gelées dans le bocal. Chaque fusion lui enlève de la vie !':'The Jelly Queen wants a higher score and sometimes throws her own jellies into the jar. Every merge takes away some of her health!',
+'La Reine lance une gelée !':'The Queen throws a jelly!',
 };

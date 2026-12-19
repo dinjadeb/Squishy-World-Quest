@@ -387,30 +387,32 @@ function glisse(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',n=6+Math.floo
    {const m=trad`Meilleur chemin : ${P.opt} coups`;g.font='700 13px Fredoka,Nunito,sans-serif';const w=g.measureText(m).width+22;g.fillStyle='rgba(40,20,50,.6)';rr(g,8,H-40,w,32,14);g.fill();K.txt(m,8+w/2,H-24,13,'#fff','center')}}}}
 
 /* ===================== 10. La Fusion de gelées ===================== */
-function fusion(K){const{t,g}=K,L=30,RW=W-30,B=H-20,TOP=132,RS=[13,18,24,31,39,48,58,69],CO=['#ff8fb8','#ffb05c','#ffe45c','#8ee86a','#5fd0ff','#9d8bff','#ff6fd8','#ffd23a'],PT=[0,2,5,10,20,35,55,80],target=Math.round(70+t*16),TL=90;
+function fusion(K){const{t,g}=K,L=30,RW=W-30,B=H-20,TOP=132,RS=[13,18,24,31,39,48,58,69],CO=['#ff8fb8','#ffb05c','#ffe45c','#8ee86a','#5fd0ff','#9d8bff','#ff6fd8','#ffd23a'],PT=[0,2,5,10,20,35,55,80],BO=K.mode=='boss',MY=K.mode=='mys',target=Math.round((70+t*16)*(BO?1.3:1)),TL=BO?100:90,QD=Math.max(7,11-t*.4),I={fond:K.fond('fusion-fond'),cour:img('fusion-couronne'),eto:img('fusion-etoile')};
  const rl=()=>{const m=t<4?2:3,r=Math.random();return Math.min(m,Math.floor(r*r*(m+1)))};
- let bs=[],aim=W/2,nx=rl(),cool=0,score=0,time=TL,danger=0,id=0;
+ let bs=[],aim=W/2,nx=rl(),cool=0,score=0,time=TL,danger=0,id=0,qt=QD,sp=[];
  const drop=()=>{if(cool>0||K.over)return;const r=RS[nx];bs.push({x:cl(aim,L+r,RW-r),y:TOP-46,vx:rnd(-5,5),vy:0,lv:nx,r,age:0,id:++id});nx=rl();cool=.45;K.sfx.pop()};
  const step=h=>{for(const b of bs){b.vy+=1100*h;b.x+=b.vx*h;b.y+=b.vy*h;b.age+=h;b.vx*=.996;if(b.x<L+b.r){b.x=L+b.r;b.vx=Math.abs(b.vx)*.3}if(b.x>RW-b.r){b.x=RW-b.r;b.vx=-Math.abs(b.vx)*.3}if(b.y>B-b.r){b.y=B-b.r;b.vy*=-.15;b.vx*=.94}}
   const add=[];for(let i=0;i<bs.length;i++)for(let j=i+1;j<bs.length;j++){const a=bs[i],b=bs[j];if(a.m||b.m)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,mn=a.r+b.r;if(d>=mn)continue;
-   if(a.lv==b.lv&&a.lv<7){a.m=b.m=1;const lv=a.lv+1;add.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,vx:0,vy:-60,lv,r:RS[lv],age:1,id:++id});score+=PT[lv];K.sfx.merge(lv);K.burst((a.x+b.x)/2,(a.y+b.y)/2,CO[lv],10,'dot',140);K.pop((a.x+b.x)/2,(a.y+b.y)/2-20,'+'+PT[lv]);continue}
+   if(a.lv==b.lv&&a.lv<7){a.m=b.m=1;const lv=a.lv+1;add.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,vx:0,vy:-60,lv,r:RS[lv],age:1,id:++id});score+=PT[lv];K.sfx.merge(lv);if(lv>=4)sp.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,a:0});K.burst((a.x+b.x)/2,(a.y+b.y)/2,CO[lv],10,'dot',140);K.pop((a.x+b.x)/2,(a.y+b.y)/2-20,'+'+PT[lv]);continue}
    const nx2=dx/d,ny=dy/d,s=(mn-d)/2,wa=b.r*b.r/(a.r*a.r+b.r*b.r),wb=1-wa;a.x-=nx2*s*2*wa;a.y-=ny*s*2*wa;b.x+=nx2*s*2*wb;b.y+=ny*s*2*wb;
    const rv=(b.vx-a.vx)*nx2+(b.vy-a.vy)*ny;if(rv<0){const j2=-1.15*rv;a.vx-=j2*nx2*wa;a.vy-=j2*ny*wa;b.vx+=j2*nx2*wb;b.vy+=j2*ny*wb}}
   if(add.length||bs.some(b=>b.m))bs=bs.filter(b=>!b.m).concat(add)};
  return{
-  update(dt){cool-=dt;if(!K.over){time-=dt;for(let k=0;k<5;k++)step(dt/5)}
+  update(dt){cool-=dt;if(!K.over){time-=dt;for(let k=0;k<5;k++)step(dt/5);/* boss : la Reine Gelée lance ses propres gelées */if(BO&&(qt-=dt)<=0){qt=QD;const lv=ri(0,2),r=RS[lv];bs.push({x:rnd(L+r,RW-r),y:TOP-46,vx:rnd(-30,30),vy:0,lv,r,age:0,id:++id});K.sfx.pop();K.pop(W/2,TOP+40,'La Reine lance une gelée !','#ffd6f0')}}
+   for(const o of sp)o.a+=dt;sp=sp.filter(o=>o.a<.9);
    const hi=bs.some(b=>b.age>1.2&&b.y-b.r<TOP&&Math.abs(b.vy)<120);danger=hi?danger+dt:Math.max(0,danger-dt*2);
    if(!K.over){if(score>=target){K.sfx.win();K.pop(W/2,90,'Objectif atteint !');K.end(1)}else if(danger>1.6){K.sfx.bad();K.pop(W/2,90,'Ça déborde !','#ffb3c7');K.end(score/target)}else if(time<=0){K.pop(W/2,90,'Temps écoulé !');K.end(score/target)}}
    K.hud(trad`Score : ${score} / ${target}`,trad`${Math.max(0,Math.ceil(time))} s`);K.prog(score/target);K.boss(score/target)},
   move(x,y,down,mouse){if(down||mouse)aim=x},down(x){aim=x},up(x){aim=x;drop()},
   key(k,d){if(!d)return;if(k=='ArrowLeft'){aim=Math.max(L,aim-14);return true}if(k=='ArrowRight'){aim=Math.min(RW,aim+14);return true}if(k==' '||k=='Enter'){drop();return true}},
-  draw(){K.bg('#3b2a7a','#ff9fc8');g.fillStyle='#ffffff26';rr(g,L-8,TOP-60,RW-L+16,B-TOP+70,28);g.fill();g.strokeStyle='#ffffffb0';g.lineWidth=4;g.stroke();
-   g.setLineDash([8,8]);g.strokeStyle=danger>0&&Math.sin(K.time*20)>0?'#ff3060':'#ff9fb8';g.lineWidth=3;g.beginPath();g.moveTo(L,TOP);g.lineTo(RW,TOP);g.stroke();
+  draw(){if(okI(I.fond))g.drawImage(I.fond,0,0,W,H);else K.bg('#3b2a7a','#ff9fc8');g.fillStyle='rgba(255,240,250,.36)';rr(g,L-8,TOP-60,RW-L+16,B-TOP+70,28);g.fill();{const gd=g.createLinearGradient(0,TOP-60,0,B+10);gd.addColorStop(0,'#fff4c0');gd.addColorStop(.5,'#e8b04a');gd.addColorStop(1,'#b87a20');g.strokeStyle=gd}g.lineWidth=5;g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.beginPath();g.moveTo(L+4,TOP-40);g.lineTo(L+4,B-20);g.stroke();
+   g.setLineDash([8,8]);g.strokeStyle=danger>0&&Math.sin(K.time*20)>0?'#ff3060':'#ff5c8a';g.lineWidth=3;g.beginPath();g.moveTo(L,TOP);g.lineTo(RW,TOP);g.stroke();
    g.strokeStyle='#ffffff50';g.lineWidth=2;g.beginPath();g.moveTo(aim,TOP-30);g.lineTo(aim,B);g.stroke();g.setLineDash([]);
-   const jelly=(x,y,r,lv,a=1)=>{g.globalAlpha=a;const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.25,CO[lv]);gr.addColorStop(1,CO[lv]+'c0');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();face(g,x,y+r*.1,r);g.globalAlpha=1};
+   const jelly=(x,y,r,lv,a=1)=>{g.globalAlpha=a;const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.25,CO[lv]);gr.addColorStop(1,CO[lv]+'c0');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();face(g,x,y+r*.1,r);if(lv==7&&okI(I.cour))g.drawImage(I.cour,x-r*.5,y-r*1.25,r,r*.67);g.globalAlpha=1};
    for(const b of bs)jelly(b.x,b.y,b.r,b.lv);
    if(cool<=0)jelly(cl(aim,L+RS[nx],RW-RS[nx]),TOP-46,RS[nx],nx,.9);
-   K.txt('Suivante',W-54,22,12,'#fff');jelly(W-54,48,12,nx)}}}
+   for(const o of sp){const k=o.a/.9,z=14+k*26;if(okI(I.eto)){g.globalAlpha=1-k;g.drawImage(I.eto,o.x-z/2,o.y-z/2-k*40,z,z);g.globalAlpha=1}}
+   {const px=BO?W-30:W-40,py=BO?54:22;g.fillStyle='rgba(60,30,90,.5)';rr(g,px-28,py-12,56,52,14);g.fill();K.txt('Suivante',px,py,12,'#fff');if(MY)K.txt('?',px,py+25,22,'#fff','center','900');else jelly(px,py+25,12,nx)}}}}
 
 const GAMES=[
  {nom:'Le Bain moussant',ico:'🛁',genre:'Adresse',how:'Des squishies tout sales sautent hors du bain. Frotte-les vite (doigt ou souris) pour les laver avant qu’ils retombent. Ne touche pas la boue ni le petit crabe pinceur !',keys:'Clavier : maintiens Espace pour frotter.',fa:[85,5,50,10,60],bn:'Le Roi Gadoue',mys:'Bain de minuit : certains squishies sortent à peine de la mousse. Sois rapide !',boss:'Le Roi Gadoue envahit le bain : plus de squishies à laver et plus de boue. Chaque squishy propre lui enlève de la vie !',make:bain},
@@ -422,7 +424,7 @@ const GAMES=[
  {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre têtes de champignons colorées chantent chacune une note. Écoute leur chorégraphie musicale, puis répète-la en touchant les champignons dans le même ordre. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',fa:[20,95,45,15,40],bn:'Maestro Champi',mys:'Danse des lucioles : à mi-parcours, les champignons changent de place. Suis les couleurs, pas les places !',boss:'Maestro Champi joue une suite plus longue, un peu plus vite. Chaque note réussie lui enlève de la vie !',make:simon},
  {nom:'Le Saut de nuage',ico:'☁️',genre:'Arcade',how:'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.',keys:'Clavier : maintiens puis relâche Espace.',fa:[30,5,90,15,60],bn:'Souffli',mys:'Nuages timides : certains nuages pâlissent puis reviennent. Saute quand ils sont bien visibles !',boss:'Souffli souffle à chaque saut : regarde la flèche de vent et charge plus ou moins fort. Chaque saut réussi lui enlève de la vie !',make:saut},
  {nom:'Le Labyrinthe glissant',ico:'🌋',genre:'Puzzle',how:'Sur la pierre lisse du volcan, ton squishy glisse jusqu’au prochain obstacle. Fais-le arriver au coffre avant d’avoir épuisé tes coups.',keys:'Clavier : flèches.',fa:[10,35,10,95,70],bn:'Gloupi',mys:'Pierres chaudes : sur les cases orange qui luisent, ton squishy s’arrête net. Utilise-les pour trouver le chemin !',boss:'Gloupi cache 4 coffres sur un plateau plus grand, avec un coup de marge en moins. Chaque coffre trouvé lui enlève de la vie !',make:glisse},
- {nom:'La Fusion de gelées',ico:'🍮',genre:'Puzzle',how:'Lâche des gelées dans le bocal. Deux gelées pareilles qui se touchent fusionnent. Atteins le score sans faire déborder le bocal !',keys:'Clavier : flèches pour viser, Espace pour lâcher.',fa:[30,20,65,80,60],make:fusion}];
+ {nom:'La Fusion de gelées',ico:'🍮',genre:'Puzzle',how:'Lâche des gelées dans le bocal. Deux gelées pareilles qui se touchent fusionnent. Atteins le score sans faire déborder le bocal !',keys:'Clavier : flèches pour viser, Espace pour lâcher.',fa:[30,20,65,80,60],bn:'Reine Gelée',mys:'Gelées surprises : tu ne vois pas quelle gelée viendra ensuite. Adapte-toi !',boss:'La Reine Gelée vise un score plus haut et lance parfois ses propres gelées dans le bocal. Chaque fusion lui enlève de la vie !',make:fusion}];
 GAMES.forEach(x=>{x.mys=trad(x.mys||'Défi mystère : tout va un peu plus vite. Tiens bon !');x.boss=trad(x.boss||'Le boss de la contrée arrive ! Chaque réussite lui enlève de la vie.');x.nom=trad(x.nom);x.how=trad(x.how);x.keys=trad(x.keys);x.genre=trad(x.genre)});
 
 /* ---------- moteur commun ---------- */
