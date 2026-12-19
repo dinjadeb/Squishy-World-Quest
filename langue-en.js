@@ -175,4 +175,6 @@ window.SQUISHY_EN={
 'Fripon a semé des rochers partout. Attrape jetons et œufs pour lui enlever de la vie !':'Fripon has scattered rocks everywhere. Grab tokens and eggs to take away its health!',
 'Grotte de glace : à mi-temps, les cartes encore cachées se mélangent. Suis-les des yeux !':'Ice cave: halfway through, the hidden cards shuffle. Follow them with your eyes!',
 'Frimas cache plus de paires et les montre moins longtemps. Chaque paire trouvée lui enlève de la vie !':'Frimas hides more pairs and shows them for less time. Every pair you find takes away some of its health!'
+,'{} étoiles : nouvelle contrée ouverte !':'{} stars: new land unlocked!','Grâce à tes étoiles, {} est ouverte ! Tu pourras revenir finir les niveaux d’ici pour le trophée.':'Thanks to your stars, {} is open! You can come back to finish the levels here for the trophy.',
+'Gagne {} étoiles dans {} (tu en as {}) ou bats son boss pour ouvrir cette contrée.':'Earn {} stars in {} (you have {}) or beat its boss to open this land.'
 };

@@ -207,7 +207,7 @@ img.gi{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.42em;objec
 #gmode{max-width:30em;margin:0;padding:8px 14px;border-radius:14px;font-weight:700;font-size:.92em;line-height:1.35;background:linear-gradient(135deg,#7c3cff,#d84cff);color:#fff;box-shadow:0 0 18px #b06cff88}#gmode.boss{background:linear-gradient(135deg,#d8285f,#ff9a2e);box-shadow:0 0 18px #ff6a5a88}
 .pin.mys{background:linear-gradient(135deg,#9b5cff,#ff6fd8);color:#fff;border-color:#fff;animation:mysG 2.2s ease-in-out infinite}.pin.mys.lock{background:linear-gradient(135deg,#7a5ab8,#b06ac8);color:#ffffffcc}.pin .kr{font-size:.95em;line-height:1;opacity:.85}
 @keyframes mysG{50%{box-shadow:0 0 0 4px #ffffff33,0 0 22px #e07bff,0 8px 18px #0008}}
-.pin.boss{border-color:#ffd23a;box-shadow:0 0 0 4px #ffd23a55,0 8px 18px #0008}.pin .crown{position:absolute;top:-.95em;font-style:normal;font-size:.85em;line-height:1;filter:drop-shadow(0 2px 2px #0008)}
+.pin.boss{border-color:#ffd23a;box-shadow:0 0 0 4px #ffd23a55,0 8px 18px #0008}.pin small.eto{bottom:-19px;letter-spacing:0;color:#fff;background:rgba(14,20,72,.78);padding:2px 6px;border-radius:9px;text-shadow:none;white-space:nowrap}.pin .crown{position:absolute;top:-.95em;font-style:normal;font-size:.85em;line-height:1;filter:drop-shadow(0 2px 2px #0008)}
 .lv button.mys{background:linear-gradient(135deg,#9b5cff,#ff6fd8);color:#fff}.lv button.boss{outline:2px solid #ffd23a}
 @media(prefers-reduced-motion:reduce){.pin.mys{animation:none}}
 #ops button:disabled{opacity:.4}.pin .ico{font-size:.95em;line-height:1}
@@ -258,10 +258,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121835"></script>
-<script src="langue.js?v=2026121835"></script>
-<script src="jeux.js?v=2026121835"></script>
-<script src="musique.js?v=2026121835"></script>
+<script src="langue-en.js?v=2026121936"></script>
+<script src="langue.js?v=2026121936"></script>
+<script src="jeux.js?v=2026121936"></script>
+<script src="musique.js?v=2026121936"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -721,9 +721,9 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
   $('plN').textContent=PL[w];$('plS').innerHTML=W&&!ok?trad('Encore dans les nuages'):`${GI(w)} ${GN[w].nom}`;
   const b=$('next'),n=Array.from({length:10},(_,j)=>p.st[w*10+j+1]>0).filter(Boolean).length;
   if(!ready3){b.textContent=trad`Jouer le niveau ${cur()}`;b.dataset.l=cur();delete b.dataset.w;b.disabled=false;return}
-  if(W){delete b.dataset.l;b.dataset.w=w;b.disabled=!ok;b.textContent=ok?trad`Entrer : ${PL[w]}`:trad('Contrée encore fermée');$('hiSub').textContent=ok?(n>1?trad`Niveaux ${w*10+1} à ${w*10+10} : ${n} réussis sur 10. Touche une contrée pour y aller.`:trad`Niveaux ${w*10+1} à ${w*10+10} : ${n} réussi sur 10. Touche une contrée pour y aller.`):trad('Réussis les niveaux d’avant pour chasser les nuages de cette contrée.');
+  if(W){delete b.dataset.l;b.dataset.w=w;b.disabled=!ok;b.textContent=ok?trad`Entrer : ${PL[w]}`:trad('Contrée encore fermée');$('hiSub').textContent=ok?(n>1?trad`Niveaux ${w*10+1} à ${w*10+10} : ${n} réussis sur 10. Touche une contrée pour y aller.`:trad`Niveaux ${w*10+1} à ${w*10+10} : ${n} réussi sur 10. Touche une contrée pour y aller.`):(w>0&&famOpen(w-1)?trad`Gagne ${ETO} étoiles dans ${PL[w-1]} (tu en as ${etoiles(w-1)}) ou bats son boss pour ouvrir cette contrée.`:trad('Réussis les niveaux d’avant pour chasser les nuages de cette contrée.'));
    el.setAttribute('aria-label',trad('Carte du monde en 3D : les 10 contrées sur une île. Les flèches choisissent une contrée.'))}
-  else{const l=goalIn(w);b.dataset.l=l;delete b.dataset.w;b.disabled=!(open(l)||l<p.s0);b.textContent=b.disabled?trad('Contrée encore fermée'):trad`Jouer le niveau ${l}`;$('hiSub').textContent=n>1?trad`${GN[w].nom}, niveaux ${w*10+1} à ${w*10+10} : ${n} réussis sur 10.`:trad`${GN[w].nom}, niveaux ${w*10+1} à ${w*10+10} : ${n} réussi sur 10.`;
+  else{const l=goalIn(w);b.dataset.l=l;delete b.dataset.w;b.disabled=!(open(l)||l<p.s0);b.textContent=b.disabled?trad('Contrée encore fermée'):trad`Jouer le niveau ${l}`;$('hiSub').textContent=b.disabled&&w>0?trad`Gagne ${ETO} étoiles dans ${PL[w-1]} (tu en as ${etoiles(w-1)}) ou bats son boss pour ouvrir cette contrée.`:n>1?trad`${GN[w].nom}, niveaux ${w*10+1} à ${w*10+10} : ${n} réussis sur 10.`:trad`${GN[w].nom}, niveaux ${w*10+1} à ${w*10+10} : ${n} réussi sur 10.`;
    el.setAttribute('aria-label',trad`${PL[w]} en 3D, niveaux ${w*10+1} à ${w*10+10}. Les mêmes niveaux sont dans la liste plus bas.`)}};
  const enter=w=>{if(!ready3)return;fadeTo(()=>{mode='sector';cw=w;if(!SE[w]&&!PIC.s[w]){SE[w]=buildSector(w);sc.add(SE[w].g)}const c=cur(),g=goalIn(w)-w*10;foc=want=g;at=c>w*10&&c<=w*10+10?g:c>w*10+10?10:1;show3();tint();label();size();wake()})};
  const world=w=>{sel=w??(mode=='sector'?cw:cl((cur()-1)/10|0,0,9));mode='world';if(!ready3){label();return}fadeTo(()=>{const r=REG[sel],{a}=asp();panW={x:a<1?r[0]:r[0]*.35,z:a<1?r[1]*.8:r[1]*.3};pan={...panW};show3();tint();label();size();wake()})};
@@ -878,7 +878,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  const paint=snap=>{const P=pic();$('pic').hidden=!P;el.style.visibility=P?'hidden':'';if(!P){$('hero').classList.remove('port');$('hero').style.height='';return}const img=$('picImg');if(!img.src.endsWith(P.src))img.src=P.src;const p=me(),c=cur();let h='';
   if(mode=='world'){P.pts.forEach(([x,y],w)=>{if(!famOpen(w))h+=`<i class="fog" style="left:${x}%;top:${y}%"></i>`});
    P.pts.forEach(([x,y],w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open',t_={lock:trad('fermée'),done:trad('trophée gagné'),now:trad('tu es ici'),open:trad('ouverte')}[st];
-    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t_}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GI(w)}</span>`}<span class="nm">${PL[w]}</span></button>`})}
+    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t_}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GI(w)}</span>`}<span class="nm">${PL[w]}</span>${st=='lock'&&w>0&&famOpen(w-1)?`<small class="eto">⭐${Math.min(ETO,etoiles(w-1))}/${ETO}</small>`:''}</button>`})}
   else P.pts.forEach(([x,y],i)=>{const l=cw*10+i+1,s=p.st[l]||0,st=l==c?'now':s>0?'done':open(l)||l<p.s0?'open':'lock';
    const md=MODE(l),mx=md=='mys'?', '+trad('défi mystère'):md=='boss'?', '+trad('boss'):'';
    h+=`<button class="pin ${st} ${md}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="${st=='lock'?trad`Niveau ${l}, verrouillé`+mx:trad`Niveau ${l}, ${s} étoiles sur 3`+mx}">${md=='boss'&&st!='lock'?'<i class="crown" aria-hidden="true">👑</i>':''}${md=='mys'?'?':md=='boss'&&st=='lock'?'<span class="kr" aria-hidden="true">👑</span>':st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
@@ -904,7 +904,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
   P.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const m=rel(e);zoomAt(uz*Math.exp(-e.deltaY*.01),m.x,m.y)},{passive:false});
   P.onclick=e=>{if(moved){moved=false;return}const b=e.target.closest('.pin');if(!b)return;
    if(b.dataset.w!=null){const w=+b.dataset.w;sel=w;label();if(famOpen(w))enter(w);else paint()}
-   else{const l=+b.dataset.l;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=trad`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${cur()}.`}};
+   else{const l=+b.dataset.l;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=trad`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${l-1}.`}};
   const ro=new ResizeObserver(()=>{if(!P.hidden){const f=focusPt();place(f[0],f[1],true)}});ro.observe(P);ro.observe($('hud'))}
  const load=()=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=async()=>{try{T=window.THREE;
    G={box:new T.BoxGeometry(1,1,1),cyl:new T.CylinderGeometry(1,1,1,9),cone:new T.ConeGeometry(1,1,7),roof:new T.ConeGeometry(1,1,4),ball:new T.SphereGeometry(1,8,6),ico:new T.IcosahedronGeometry(1,0),dome:new T.SphereGeometry(1,10,5,0,6.2832,0,1.5708),rock:new T.DodecahedronGeometry(1,0),tor:new T.TorusGeometry(1,.34,6,14),arc:new T.TorusGeometry(1,.035,5,24,Math.PI),hook:new T.TorusGeometry(1,.3,6,10,Math.PI),frus:new T.CylinderGeometry(.38,1,1,9),prism:new T.CylinderGeometry(.62,.62,1,3)};
@@ -921,7 +921,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
    el.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.hypot(dx,dy));if(drag.m>8){try{el.setPointerCapture(e.pointerId)}catch(x){}
     if(mode=='world'){const s=fit(asp().a<1?40:74)/el.clientHeight*.9;panW={x:cl(drag.p.x-dx*s,-26,26),z:cl(drag.p.z-dy*s,-18,18)}}else want=cl(drag.w+(dy-dx)*.02,1,10);wake()}};
    el.onpointerup=e=>{const d=drag;drag=null;if(!d||d.m>8)return;if(mode=='world'){const w=nearReg(e);if(w<0)return;sel=w;tint();label();if(famOpen(w))enter(w);else wake();return}
-    const l=nearPad(e);if(!l)return;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=trad`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${cur()}.`};el.onpointercancel=()=>drag=null;
+    const l=nearPad(e);if(!l)return;if(open(l)||l<me().s0)begin({l});else $('hiSub').textContent=trad`Le niveau ${l} est encore verrouillé. Réussis d’abord le niveau ${l-1}.`};el.onpointercancel=()=>drag=null;
    if(me()&&view=='play')sync()}catch(e){console.warn('Carte 3D indisponible',e);ready3=false;el.hidden=true;$('pal').hidden=false;if(me())label()}};s.onerror=()=>{el.hidden=true;if(me())label()};document.body.append(s)};
  document.addEventListener('visibilitychange',fxWake);
  return{load,sync,go,enter,world,at:at0,fx:fxWake,mode:()=>ready3?mode:'flat'}})();
@@ -1017,7 +1017,9 @@ const pate=(()=>{const N=12,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),calm=matchMedi
   stop(){pts.clear();ct=[];if(raf)cancelAnimationFrame(raf);raf=0;fin();host=null}}})();
 
 /* ---------- écrans ---------- */
-const open=l=>{const p=me();return l<=p.s0||p.st[l-1]>0},cur=()=>{const p=me();for(let l=p.s0;l<=100;l++)if(!p.st[l])return l;for(let l=1;l<=100;l++)if(!p.st[l])return l;return 100};
+/* raccourci d'étoiles : 20 étoiles dans une contrée ouvrent la suivante, même s'il reste des niveaux (battre le boss l'ouvre aussi) */
+const ETO=20,etoiles=w=>{const p=me();let n=0;for(let j=1;j<=10;j++)n+=p.st[w*10+j]||0;return n};
+const open=l=>{const p=me();return l<=p.s0||p.st[l-1]>0||l>1&&l%10==1&&etoiles((l-2)/10|0)>=ETO},cur=()=>{const p=me();for(let l=100;l>=p.s0;l--)if(!p.st[l]&&open(l))return l;for(let l=p.s0;l<=100;l++)if(!p.st[l])return l;for(let l=1;l<=100;l++)if(!p.st[l])return l;return 100};
 const famOpen=w=>open(w*10+1)||w*10+1<me().s0,trophy=w=>Array.from({length:10},(_,j)=>me().st[w*10+j+1]>0).every(Boolean);
 const head=()=>{const p=me();$('top').hidden=!p||view=='hello'||view=='intro';if(!p)return;$('tok').textContent=p.tok;$('whoName').textContent=p.n;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
 const show=(v,keep)=>{if(v=='play'&&typeof devLance=='function'&&devLance())return;view=v;if(v!='quiz')MINI.stop();MUSIQUE.doux(v=='quiz'||v=='done');for(const m of['intro','hello','play','quiz','done','shop','coll','rank'])$(m).hidden=m!=v;head();({intro:()=>{},hello:plist,play,quiz:ask,done:()=>{},shop,coll,rank})[v]();if(!keep)scrollTo(0,0)};
@@ -1031,7 +1033,7 @@ const play=()=>{const p=me(),l=cur(),all=Object.values(p.st).filter(x=>x>0).leng
  if(!famOpen(op))op=0;
  $('ops').innerHTML=GN.map((x,w)=>`<button class="alt" data-o="${w}" aria-pressed="${w==op}" ${famOpen(w)?'':'disabled'}>${GI(w)} ${x.nom}</button>`).join('');
  $('difs').innerHTML=DIF.map(([n,,m],i)=>`<button class="alt" data-k="${i}" aria-pressed="${i==dif}">${n}</button>`).join('');
- $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?trad(', trophée gagné'):''}</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;const md=MODE(k);return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''} ${md}" aria-label="${trad`Niveau ${k}, ${s} étoiles sur 3`+(md=='mys'?', '+trad('défi mystère'):md=='boss'?', '+trad('boss'):'')}">${md=='mys'?'?':md=='boss'?'👑':k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
+ $('worlds').innerHTML=WN.map((n,w)=>`<section class="w"><header>${draw(w*10,!famOpen(w))}<div><h3>${PL[w]}</h3><span class="soft">${n}${trophy(w)?trad(', trophée gagné'):''} · ⭐ ${etoiles(w)}/30</span></div></header><div class="lv">${Array.from({length:10},(_,j)=>{const k=w*10+j+1,s=p.st[k]||0;const md=MODE(k);return`<button data-l="${k}" ${open(k)||k<p.s0?'':'disabled'} class="${k==l?'now':''} ${md}" aria-label="${trad`Niveau ${k}, ${s} étoiles sur 3`+(md=='mys'?', '+trad('défi mystère'):md=='boss'?', '+trad('boss'):'')}">${md=='mys'?'?':md=='boss'?'👑':k}<small>${'★'.repeat(s)}</small></button>`}).join('')}</div></section>`).join('')};
 const FAC=[['⚡',trad('Rapidité')],['🧠',trad('Mémoire')],['🎯',trad('Précision')],['🧩',trad('Logique')],['👀',trad('Observation')]];
 /* dans chaque contrée : niveau 5 = défi mystère (décor et règle qui changent), niveau 10 = boss */
 const MODE=l=>!l?'':(l-1)%10==4?'mys':(l-1)%10==9?'boss':'';
@@ -1044,7 +1046,7 @@ const playGame=()=>{if(!q)return;const p=me();$('gintro').hidden=true;
  MINI.run($('gcv'),q.w,q.t,{pool:SQ.filter(s=>famOpen(s.w)).map(s=>s.i),all:SQ.map(s=>s.i),fav:p.fav,fam:FAM,info:i=>SQ[i],name:i=>SQ[i].n,img:sqImg,mode:q.mode,mute:()=>store.mute,
   hud:(a,b)=>{$('ghud').textContent=a;$('qn').textContent=b},prog:f=>{$('qbar').style.width=Math.round(Math.min(1,Math.max(0,f))*100)+'%'},done:finish});MINI.unlock()};
 const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0,o0=q.l?p.st[q.l]||0:0,re=q.l&&o0>0&&s<=o0;/* niveau déjà réussi sans faire mieux : 20 % des jetons ; entraînement libre : aucun jeton */
- let gain=q.l?Math.round(BASE[q.w]*f*(re?.2:1)):0,bonus=0,tr=false;p.tok+=gain;
+ let gain=q.l?Math.round(BASE[q.w]*f*(re?.2:1)):0,bonus=0,tr=false;const nx0=q.l&&q.w<9&&famOpen(q.w+1);p.tok+=gain;
  /* record du mini-jeu (niveaux et entraînement) : points = score × numéro du niveau dans la contrée */const pts=Math.round(f*100*(q.t+1)),old=(p.best||={})[q.w],rec=!old||pts>old.p;if(rec)p.best[q.w]={p:pts,f:Math.round(f*100),t:q.t};
  if(q.l){const o=p.st[q.l]||0,had=trophy(q.w),B5=[0,2,3,5];if(s>o){bonus=(B5[s]-B5[o])*REW[q.w];p.st[q.l]=s;p.tok+=bonus}tr=!had&&trophy(q.w)}save(p);
  $('dpal').innerHTML=draw(p.fav);$('dstars').innerHTML=[1,2,3].map(i=>star(i<=s)).join('');$('dh').textContent=trad(tr?'Trophée gagné !':s==3?'Incroyable !':s?'Niveau réussi !':'Encore un essai ?');if(q.mode=='boss'&&s&&!tr)$('dh').textContent=trad('Boss battu !');if(q.mode=='mys'&&s&&!tr)$('dh').textContent=trad('Mystère résolu !');if(!q.l&&!tr)$('dh').textContent=trad(s>1?'Bel entraînement !':'Continue, ça vient !');
@@ -1052,7 +1054,9 @@ const finish=f=>{const p=me();if(!p||!q)return;const s=f>=.9?3:f>=.7?2:f>=.5?1:0
  $('dt').innerHTML=q.l?`+${gain+bonus} <i class="coin"></i>`:trad('Entraînement : pas de jetons');const n=q.l&&(s?Math.min(100,q.l+1):q.l);$('dnext').textContent=q.l&&s&&q.l<100?trad`Niveau ${n}`:trad('Retour aux niveaux');$('dnext').dataset.l=q.l&&s&&q.l<100?n:'';delete $('dnext').dataset.w;
  /* dernier niveau d'une contrée réussi : on ne file pas au niveau suivant, on va voir la nouvelle contrée sur la carte */
  if(q.l&&s&&q.l<100&&q.l%10==0){const w2=q.l/10;$('dnext').textContent=trad`Nouvelle contrée : ${PL[w2]}`;$('dnext').dataset.l='';$('dnext').dataset.w=w2;
-  $('dp').textContent+=' '+trad`Tu as terminé ${PL[w2-1]} ! Prochaine contrée : ${PL[w2]}, avec ${GN[w2].nom}.`}$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
+  $('dp').textContent+=' '+trad`Tu as terminé ${PL[w2-1]} ! Prochaine contrée : ${PL[w2]}, avec ${GN[w2].nom}.`}
+ else if(q.l&&q.w<9&&!nx0&&famOpen(q.w+1)){const w2=q.w+1;$('dh').textContent=trad`${ETO} étoiles : nouvelle contrée ouverte !`;$('dnext').textContent=trad`Nouvelle contrée : ${PL[w2]}`;$('dnext').dataset.l='';$('dnext').dataset.w=w2;
+  $('dp').textContent+=' '+trad`Grâce à tes étoiles, ${PL[w2]} est ouverte ! Tu pourras revenir finir les niveaux d’ici pour le trophée.`}$('dagain').onclick=((o)=>()=>begin(o))({l:q.l,op:q.op,dif:q.dif});
  show('done');anim($('dpal'));s?snd(520,660,780,1040):snd(400,500);q=null};
 const item=(s,c)=>{const p=me(),has=p.ow.includes(s.i),o=famOpen(s.w),can=o&&!has&&p.tok>=s.p;
  if(c&&!has)return`<button class="it" data-i="${s.i}">${draw(s.i,1)}<b class="soft">N° ${s.i+1}</b></button>`;
