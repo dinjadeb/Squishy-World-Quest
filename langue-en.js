@@ -135,7 +135,7 @@ window.SQUISHY_EN={
 'Clavier : touches 1 à 4 ou flèches.':'Keyboard: keys 1 to 4 or arrows.',
 'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.':'Hold your finger (or the click) to charge the jump, then let go to land on the next cloud.',
 'Clavier : maintiens puis relâche Espace.':'Keyboard: hold then release Space.',
-'Sur la glace, ton squishy glisse jusqu’au prochain obstacle. Fais-le arriver au coffre avant d’avoir épuisé tes coups.':'On the ice, your squishy slides until the next obstacle. Get it to the treasure chest before you run out of moves.',
+'Sur la pierre lisse du volcan, ton squishy glisse jusqu’au prochain obstacle. Fais-le arriver au coffre avant d’avoir épuisé tes coups.':'On the smooth volcano stone, your squishy slides until the next obstacle. Get it to the treasure chest before you run out of moves.',
 'Clavier : flèches.':'Keyboard: arrows.',
 'Lâche des gelées dans le bocal. Deux gelées pareilles qui se touchent fusionnent. Atteins le score sans faire déborder le bocal !':'Drop jellies into the jar. Two matching jellies that touch merge together. Reach the score without overflowing the jar!',
 'Clavier : flèches pour viser, Espace pour lâcher.':'Keyboard: arrows to aim, Space to drop.',
@@ -187,4 +187,6 @@ window.SQUISHY_EN={
 ,'← Vent':'← Wind','Vent →':'Wind →',
 'Nuages timides : certains nuages pâlissent puis reviennent. Saute quand ils sont bien visibles !':'Shy clouds: some clouds fade and come back. Jump when you can see them clearly!',
 'Souffli souffle à chaque saut : regarde la flèche de vent et charge plus ou moins fort. Chaque saut réussi lui enlève de la vie !':'Souffli blows at every jump: watch the wind arrow and charge more or less. Every good jump takes away some of its health!'
+,'Pierres chaudes : sur les cases orange qui luisent, ton squishy s’arrête net. Utilise-les pour trouver le chemin !':'Hot stones: on the glowing orange squares, your squishy stops dead. Use them to find the way!',
+'Gloupi cache 4 coffres sur un plateau plus grand, avec un coup de marge en moins. Chaque coffre trouvé lui enlève de la vie !':'Gloupi hides 4 chests on a bigger board, with one move less to spare. Every chest you find takes away some of its health!'
 };
