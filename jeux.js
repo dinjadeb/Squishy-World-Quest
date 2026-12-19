@@ -297,7 +297,7 @@ function simon(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',L=4+Math.round
  while(ids.length<4)ids.push(pick(K.pool));
  const POS=[0,1,2,3].map(k=>({x:W/2+(k%2?1:-1)*84,y:236+(k>1?1:-1)*86})),P=POS.map((q,k)=>({x:q.x,y:q.y,s:k}));
  /* mystère : à mi-parcours, les danseurs échangent leurs places ; chacun garde sa note et sa couleur */
- let mixed=!MY;const mix=()=>{const o=shuf([0,1,2,3]);if(o.every((v,i)=>v==i))o.reverse();P.forEach((p,k)=>p.s=o[k]);mixed=true;tm=Math.max(tm,1.5);K.sfx.whoosh();K.pop(W/2,H-40,'Les danseurs changent de place !','#f4dcff')};
+ let mixed=!MY;const mix=()=>{const o=shuf([0,1,2,3]);if(o.every((v,i)=>v==i))o.reverse();P.forEach((p,k)=>p.s=o[k]);mixed=true;tm=Math.max(tm,1.5);K.sfx.whoosh();K.pop(W/2,H-40,'Les champignons changent de place !','#f4dcff')};
  /* décor du jardin des champignons ; chapeaux de champignon en images (dessins de secours tant qu'elles chargent) */
  const I={fond:K.fond('simon-fond'),c:[1,2,3,4].map(i=>img('simon-c'+i))};
  let seq=[ri(0,3),ri(0,3)],pos=0,ph='wait',tm=1,lit=-1,lt=0,si=0,best=0,lives=t<5?2:1,msg='Écoute bien…';
@@ -317,13 +317,19 @@ function simon(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',L=4+Math.round
   draw(){const D=okI(I.fond);if(D)g.drawImage(I.fond,0,0,W,H);else{K.bg('#2a1d6a','#5a2a8a');for(let i=0;i<4;i++){g.fillStyle=`rgba(255,255,255,${.04+.02*Math.sin(K.time*2+i)})`;g.beginPath();g.moveTo(40+i*95,0);g.lineTo(i*95-10,H);g.lineTo(i*95+90,H);g.fill()}}
    {const ty=K.mode=='boss'?66:34;if(D){g.font='800 18px Fredoka,Nunito,sans-serif';const w=g.measureText(LX(msg)).width+30;g.fillStyle='rgba(40,20,70,.55)';rr(g,W/2-w/2,ty-17,w,34,17);g.fill()}K.txt(msg,W/2,ty,18,'#fff')}
    P.forEach((p,k)=>{const on=lit==k,cap=I.c[k];if(on){const gl=g.createRadialGradient(p.x,p.y,20,p.x,p.y,92);gl.addColorStop(0,CO[k]+'c0');gl.addColorStop(1,CO[k]+'00');g.fillStyle=gl;g.beginPath();g.arc(p.x,p.y,92,0,TAU);g.fill()}
-    if(okI(cap)){const w=on?150:140,h=w*cap.naturalHeight/cap.naturalWidth;g.save();g.globalAlpha=on?1:.88;g.drawImage(cap,p.x-w/2,p.y+18-h/2,w,h);g.restore()}
+    /* chapeau seul (sans squishy, plus lisible) : il s'écrase et brille quand sa note joue */
+    if(okI(cap)){const w=150*(on?1.1:1),h=w*cap.naturalHeight/cap.naturalWidth*(on?.86:1);g.save();g.globalAlpha=on?1:.9;g.drawImage(cap,p.x-w/2,p.y-h/2,w,h);g.restore()}
     else{g.fillStyle=on?CO[k]:CO[k]+'80';g.beginPath();g.arc(p.x,p.y,68,0,TAU);g.fill();g.strokeStyle='#ffffff90';g.lineWidth=on?6:3;g.stroke()}
-    K.sq(ids[k],p.x,p.y-8+(on?-6:0),96,{sx:on?1.12:1,sy:on?.88:1});K.txt(String(k+1),p.x+52,p.y-48,14,'#fff')})}}}
+    K.txt(String(k+1),p.x,p.y,on?30:26,'#fff','center','800')})}}}
 
 /* ===================== 8. Le Saut de nuage en nuage ===================== */
-function saut(K){const{t,g}=K,TR=10,G=900,ang=1;
- const C=[{x:80,y:340,w:130}],add=()=>{const l=C[C.length-1],w=Math.max(56,118-t*6),gap=rnd(70,120+t*12);C.push({x:l.x+l.w/2+gap+w/2,y:cl(l.y+rnd(-1,1)*(t>=3?50:15),220,380),w,mv:t>=5?{a:rnd(14,20+t*2),s:rnd(1.2,1.8),p:rnd(0,6),ax:t>=7&&Math.random()<.5?'x':'y'}:null})};
+function saut(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',TR=BO?12:10,G=900,ang=1;
+ /* décor des îles de nuages ; nuages en images (dessins de secours tant qu'elles chargent) */
+ const I={fond:K.fond('saut-fond'),nu:img('saut-nuage'),pt:img('saut-petit'),vent:img('saut-vent')};
+ /* boss : un vent annoncé avant chaque saut pousse le squishy en l'air ; mystère : nuages timides qui pâlissent */
+ let wind=0;const newWind=()=>{if(BO)wind=(Math.random()<.5?-1:1)*rnd(50,90+t*6)};newWind();
+ const alpha=c=>c.bl?cl(.5+.62*Math.sin(K.time*c.bl.s+c.bl.p),.08,1):1;
+ const C=[{x:80,y:340,w:130}],add=()=>{const l=C[C.length-1],w=Math.max(56,118-t*6),gap=rnd(70,120+t*12);C.push({x:l.x+l.w/2+gap+w/2,y:cl(l.y+rnd(-1,1)*(t>=3?50:15),220,380),w,mv:t>=5?{a:rnd(14,20+t*2),s:rnd(1.2,1.8),p:rnd(0,6),ax:t>=7&&Math.random()<.5?'x':'y'}:null,bl:MY&&C.length>1&&Math.random()<.45?{p:rnd(0,6),s:rnd(.9,1.3)}:null})};
  add();add();
  const pos=c=>{const m=c.mv;if(!m)return[c.x,c.y];const o=Math.sin(K.time*m.s+m.p)*m.a;return m.ax=='x'?[c.x+o,c.y]:[c.x,c.y+o]};
  let on=0,off=-C[0].w*.22,st='idle',p=0,pd=1,px=0,py=0,vx=0,vy=0,cam=0,tries=0,ok=0,rs=0;
@@ -331,18 +337,21 @@ function saut(K){const{t,g}=K,TR=10,G=900,ang=1;
  return{
   update(dt){const[cx,cy]=pos(C[on]);
    if(st=='idle'||st=='charge'){px=cx+off;py=cy-18;if(st=='charge'){p+=pd*dt/(1-t*.04);if(p>=1){p=1;pd=-1}if(p<=0){p=0;pd=1}K.sfx.charge(p)}if(st=='idle'&&tries>=TR)K.end(ok/TR)}
-   else if(st=='air'){const oy=py;vy+=G*dt;px+=vx*dt;py+=vy*dt;
-    if(vy>0)for(let i=on;i<C.length;i++){const[x,y]=pos(C[i]),top=y-18;if(oy<=top+2&&py>=top&&Math.abs(px-x)<=C[i].w/2+6){py=top;st='idle';off=cl(px-x,-C[i].w/2+10,C[i].w/2-10);if(i>on){on=i;ok++;K.sfx.land();K.burst(px-cam,py+10,'#fff',10,'dot',120);K.pop(px-cam,py-50,pick(['Hop !','Bravo !','Super saut !']))}else{K.sfx.bump();K.pop(px-cam,py-50,'Trop court','#ffe')}if(on>=C.length-2)add();break}}
+   else if(st=='air'){const oy=py;vy+=G*dt;vx+=wind*dt;px+=vx*dt;py+=vy*dt;
+    if(vy>0)for(let i=on;i<C.length;i++){const[x,y]=pos(C[i]),top=y-18;if(oy<=top+2&&py>=top&&Math.abs(px-x)<=C[i].w/2+6&&alpha(C[i])>=.42){py=top;st='idle';newWind();off=cl(px-x,-C[i].w/2+10,C[i].w/2-10);if(i>on){on=i;ok++;K.sfx.land();K.burst(px-cam,py+10,'#fff',10,'dot',120);K.pop(px-cam,py-50,pick(['Hop !','Bravo !','Super saut !']))}else{K.sfx.bump();K.pop(px-cam,py-50,'Trop court','#ffe')}if(on>=C.length-2)add();break}}
     if(py>H+40){st='fall';rs=.7;K.sfx.bad();K.pop(W/2,H-80,'Plouf !','#ffb3c7')}}
-   else if(st=='fall'&&(rs-=dt)<=0)st='idle';
+   else if(st=='fall'&&(rs-=dt)<=0){st='idle';newWind()}
    cam+=(px-100-cam)*Math.min(1,dt*3);K.hud(trad`Sauts : ${tries} / ${TR}`,trad`Réussis : ${ok}`);K.prog(tries/TR);K.boss(ok/TR)},
   down:go,up:rel,key(k,d){if(k==' '||k=='Enter'){d?go():rel();return true}},
-  draw(){K.bg('#7ab8ff','#ffd6ec');g.fillStyle='#ffffff60';for(let i=0;i<8;i++){const x=((i*140-cam*.3)%1120+1120)%1120-100;cloud(g,x,60+(i*53)%160,60+i%3*20,'#ffffff70','#ffffff30')}
-   C.forEach((c,i)=>{const[x,y]=pos(c);cloud(g,x-cam,y+4,c.w,i<=on?'#ffffff':'#fffdf2')});
+  draw(){const D=okI(I.fond);if(D)g.drawImage(I.fond,0,0,W,H);else K.bg('#7ab8ff','#ffd6ec');
+   for(let i=0;i<8;i++){const x=((i*140-cam*.3)%1120+1120)%1120-100,y=60+(i*53)%160,w=60+i%3*20;if(okI(I.pt)){g.globalAlpha=.55;g.drawImage(I.pt,x-w/2,y-w*.3,w,w*.6);g.globalAlpha=1}else cloud(g,x,y,w,'#ffffff70','#ffffff30')}
+   C.forEach((c,i)=>{const[x,y]=pos(c),a=alpha(c);g.globalAlpha=a;if(okI(I.nu)){const w=c.w*1.18,h=w*I.nu.naturalHeight/I.nu.naturalWidth;g.drawImage(I.nu,x-cam-w/2,y-18-h*.42,w,h)}else cloud(g,x-cam,y+4,c.w,i<=on?'#ffffff':'#fffdf2');g.globalAlpha=1});
+   /* flèche de vent du boss, sous la barre de vie */
+   if(BO&&!K.over){const f=Math.abs(wind)/(90+t*6),w=60+40*f;g.save();g.translate(W/2,86);if(wind<0)g.scale(-1,1);if(okI(I.vent))g.drawImage(I.vent,-w/2,-w*.32,w,w*.64);else{g.strokeStyle='#bfe3ff';g.lineWidth=5;g.beginPath();g.moveTo(-w/2,0);g.lineTo(w/2,0);g.lineTo(w/2-12,-10);g.moveTo(w/2,0);g.lineTo(w/2-12,10);g.stroke()}g.restore();K.txt(wind<0?'← Vent':'Vent →',W/2,114,13,'#fff')}
    if(st=='charge'&&t<3){g.fillStyle='#ffffffb0';const v=250+p*330;let x=px,y=py,a=v*Math.cos(ang),b=-v*Math.sin(ang);for(let i=0;i<14;i++){for(let j=0;j<5;j++){b+=G*.012;x+=a*.012;y+=b*.012}g.beginPath();g.arc(x-cam,y,3,0,TAU);g.fill()}}
    if(st!='fall'){const sq=st=='charge'?p:0;K.sq(K.fav,px-cam,py-22+sq*8,58,{sx:1+sq*.22,sy:1-sq*.28,rot:st=='air'?vx*.0006*Math.sign(vy):0})}
    if(st=='charge'){g.fillStyle='#ffffffa0';rr(g,px-cam-46,py-70,12,60,6);g.fill();g.fillStyle=p>.8?'#ff5f7a':'#ffb020';rr(g,px-cam-46,py-10-60*p,12,60*p,6);g.fill()}
-   K.txt('Maintiens, puis relâche pour sauter',W/2,H-24,15,'#fff')}}}
+   {const m='Maintiens, puis relâche pour sauter';if(D){g.font='700 15px Fredoka,Nunito,sans-serif';const w=g.measureText(LX(m)).width+28;g.fillStyle='rgba(60,50,120,.5)';rr(g,W/2-w/2,H-39,w,30,15);g.fill()}K.txt(m,W/2,H-24,15,'#fff')}}}}
 
 /* ===================== 9. Le Labyrinthe glissant ===================== */
 function glisse(K){const{t,g}=K,n=6+Math.floor(t/4),NP=3,lo=2+Math.floor(t/3),slack=t<4?3:t<7?2:1,D=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -408,8 +417,8 @@ const GAMES=[
  {nom:'Le Memory express',ico:'🃏',genre:'Observation',how:'Les cartes se montrent 2 secondes, puis se cachent. Retrouve toutes les paires de squishies avant la fin du temps.',keys:'Clavier : flèches pour choisir, Espace pour retourner.',fa:[40,95,10,20,85],bn:'Frimas',mys:'Grotte de glace : à mi-temps, les cartes encore cachées se mélangent. Suis-les des yeux !',boss:'Frimas cache plus de paires et les montre moins longtemps. Chaque paire trouvée lui enlève de la vie !',make:memo},
  {nom:'Le Tri de la nurserie',ico:'🧺',genre:'Logique',how:'Des bébés squishies arrivent. Glisse chacun vers le bon panier (à gauche ou à droite) selon ce qui est écrit sur les paniers.',keys:'Clavier : flèches gauche et droite.',fa:[75,15,20,85,55],bn:'Nounou Guimauve',mys:'Nurserie de nuit : les paniers changent de côté tous les 4 bébés. Relis bien les étiquettes !',boss:'Nounou Guimauve amène 16 bébés et échange les paniers deux fois. Chaque bébé bien trié lui enlève de la vie !',make:tri},
  {nom:'L’Éclosion rythmée',ico:'🥚',genre:'Précision',how:'Des cercles se referment sur l’œuf. Touche l’écran pile quand un cercle touche l’œuf : trois bons coups et il éclot !',keys:'Clavier : Espace.',fa:[40,5,95,5,50],bn:'Capitaine Pieuvrette',mys:'Marée de nuit : certains cercles s’effacent en chemin. Garde le rythme dans ta tête !',boss:'Capitaine Pieuvrette envoie 16 cercles, plus rapides, parfois deux de suite. Chaque bon coup lui enlève de la vie !',make:eclo},
- {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre squishies chantent chacun une note. Écoute la suite, puis répète-la. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',fa:[20,95,45,15,40],bn:'Maestro Champi',mys:'Danse des lucioles : à mi-parcours, les danseurs changent de place. Suis les squishies, pas les places !',boss:'Maestro Champi joue une suite plus longue, un peu plus vite. Chaque note réussie lui enlève de la vie !',make:simon},
- {nom:'Le Saut de nuage',ico:'☁️',genre:'Arcade',how:'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.',keys:'Clavier : maintiens puis relâche Espace.',fa:[30,5,90,15,60],make:saut},
+ {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre têtes de champignons colorées chantent chacune une note. Écoute leur chorégraphie musicale, puis répète-la en touchant les champignons dans le même ordre. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',fa:[20,95,45,15,40],bn:'Maestro Champi',mys:'Danse des lucioles : à mi-parcours, les champignons changent de place. Suis les couleurs, pas les places !',boss:'Maestro Champi joue une suite plus longue, un peu plus vite. Chaque note réussie lui enlève de la vie !',make:simon},
+ {nom:'Le Saut de nuage',ico:'☁️',genre:'Arcade',how:'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.',keys:'Clavier : maintiens puis relâche Espace.',fa:[30,5,90,15,60],bn:'Souffli',mys:'Nuages timides : certains nuages pâlissent puis reviennent. Saute quand ils sont bien visibles !',boss:'Souffli souffle à chaque saut : regarde la flèche de vent et charge plus ou moins fort. Chaque saut réussi lui enlève de la vie !',make:saut},
  {nom:'Le Labyrinthe glissant',ico:'🧊',genre:'Puzzle',how:'Sur la glace, ton squishy glisse jusqu’au prochain obstacle. Fais-le arriver au coffre avant d’avoir épuisé tes coups.',keys:'Clavier : flèches.',fa:[10,35,10,95,70],make:glisse},
  {nom:'La Fusion de gelées',ico:'🍮',genre:'Puzzle',how:'Lâche des gelées dans le bocal. Deux gelées pareilles qui se touchent fusionnent. Atteins le score sans faire déborder le bocal !',keys:'Clavier : flèches pour viser, Espace pour lâcher.',fa:[30,20,65,80,60],make:fusion}];
 GAMES.forEach(x=>{x.mys=trad(x.mys||'Défi mystère : tout va un peu plus vite. Tiens bon !');x.boss=trad(x.boss||'Le boss de la contrée arrive ! Chaque réussite lui enlève de la vie.');x.nom=trad(x.nom);x.how=trad(x.how);x.keys=trad(x.keys);x.genre=trad(x.genre)});

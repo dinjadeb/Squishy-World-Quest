@@ -131,7 +131,7 @@ window.SQUISHY_EN={
 'Clavier : flèches gauche et droite.':'Keyboard: left and right arrows.',
 'Des cercles se referment sur l’œuf. Touche l’écran pile quand un cercle touche l’œuf : trois bons coups et il éclot !':'Circles close in on the egg. Tap the screen right when a circle touches the egg: three good taps and it hatches!',
 'Clavier : Espace.':'Keyboard: Space.',
-'Quatre squishies chantent chacun une note. Écoute la suite, puis répète-la. Elle s’allonge à chaque manche.':'Four squishies each sing a note. Listen to the tune, then repeat it. It gets longer every round.',
+'Quatre têtes de champignons colorées chantent chacune une note. Écoute leur chorégraphie musicale, puis répète-la en touchant les champignons dans le même ordre. Elle s’allonge à chaque manche.':'Four colorful mushroom caps each sing a note. Listen to their musical dance, then repeat it by tapping the mushrooms in the same order. It gets longer every round.',
 'Clavier : touches 1 à 4 ou flèches.':'Keyboard: keys 1 to 4 or arrows.',
 'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.':'Hold your finger (or the click) to charge the jump, then let go to land on the next cloud.',
 'Clavier : maintiens puis relâche Espace.':'Keyboard: hold then release Space.',
@@ -181,7 +181,10 @@ window.SQUISHY_EN={
 'Nounou Guimauve amène 16 bébés et échange les paniers deux fois. Chaque bébé bien trié lui enlève de la vie !':'Nounou Guimauve brings 16 babies and swaps the baskets twice. Every baby sorted right takes away some of its health!'
 ,'Marée de nuit : certains cercles s’effacent en chemin. Garde le rythme dans ta tête !':'Night tide: some circles fade away on the way. Keep the rhythm in your head!',
 'Capitaine Pieuvrette envoie 16 cercles, plus rapides, parfois deux de suite. Chaque bon coup lui enlève de la vie !':'Capitaine Pieuvrette sends 16 faster circles, sometimes two in a row. Every good tap takes away some of its health!'
-,'Les danseurs changent de place !':'The dancers are switching places!',
-'Danse des lucioles : à mi-parcours, les danseurs changent de place. Suis les squishies, pas les places !':'Firefly dance: halfway through, the dancers switch places. Follow the squishies, not the spots!',
+,'Les champignons changent de place !':'The mushrooms are switching places!',
+'Danse des lucioles : à mi-parcours, les champignons changent de place. Suis les couleurs, pas les places !':'Firefly dance: halfway through, the mushrooms switch places. Follow the colours, not the spots!',
 'Maestro Champi joue une suite plus longue, un peu plus vite. Chaque note réussie lui enlève de la vie !':'Maestro Champi plays a longer tune, a bit faster. Every note you get right takes away some of its health!'
+,'← Vent':'← Wind','Vent →':'Wind →',
+'Nuages timides : certains nuages pâlissent puis reviennent. Saute quand ils sont bien visibles !':'Shy clouds: some clouds fade and come back. Jump when you can see them clearly!',
+'Souffli souffle à chaque saut : regarde la flèche de vent et charge plus ou moins fort. Chaque saut réussi lui enlève de la vie !':'Souffli blows at every jump: watch the wind arrow and charge more or less. Every good jump takes away some of its health!'
 };
