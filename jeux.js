@@ -378,7 +378,7 @@ function glisse(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',n=6+Math.floo
    g.fillStyle='rgba(40,20,50,.45)';rr(g,ox-6,oy-6,cs*n+12,cs*n+12,14);g.fill();
    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=ox+i*cs,Y=oy+j*cs,v=P.G[j][i];
     if(okI(I.dalle))g.drawImage(I.dalle,X,Y,cs+.5,cs+.5);else{g.fillStyle='#4a4058';g.fillRect(X,Y,cs+.5,cs+.5)}
-    if((i+j)%2){g.fillStyle='rgba(20,10,30,.18)';g.fillRect(X,Y,cs+.5,cs+.5)}
+    if((i+j)%2){g.fillStyle='rgba(120,80,110,.12)';g.fillRect(X,Y,cs+.5,cs+.5)}
     if(v==2){const pu=CALM?.75:.65+.25*Math.sin(T*3+i+j),gr=g.createRadialGradient(X+cs/2,Y+cs/2,cs*.05,X+cs/2,Y+cs/2,cs*.6);gr.addColorStop(0,`rgba(255,200,90,${pu})`);gr.addColorStop(.6,`rgba(255,110,40,${pu*.7})`);gr.addColorStop(1,'rgba(255,80,30,0)');g.fillStyle=gr;g.fillRect(X,Y,cs,cs);g.strokeStyle=`rgba(255,170,70,${pu})`;g.lineWidth=2;rr(g,X+3,Y+3,cs-6,cs-6,6);g.stroke()}}
    for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(P.G[j][i]==1){const X=ox+i*cs,Y=oy+j*cs;if(okI(I.roc))g.drawImage(I.roc,X+cs*.04,Y-cs*.06,cs*.92,cs*.88);else{g.fillStyle='#3a3440';rr(g,X+3,Y+3,cs-6,cs-6,10);g.fill()}}
    const[cx,cy]=P.C,X=ox+cx*cs,Y=oy+cy*cs;if(okI(I.cof))g.drawImage(I.cof,X+cs*.06,Y+cs*.02,cs*.88,cs*.8);else{g.fillStyle='#d89236';rr(g,X+cs*.14,Y+cs*.22,cs*.72,cs*.6,6);g.fill()}
@@ -387,7 +387,7 @@ function glisse(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',n=6+Math.floo
    {const m=trad`Meilleur chemin : ${P.opt} coups`;g.font='700 13px Fredoka,Nunito,sans-serif';const w=g.measureText(m).width+22;g.fillStyle='rgba(40,20,50,.6)';rr(g,8,H-40,w,32,14);g.fill();K.txt(m,8+w/2,H-24,13,'#fff','center')}}}}
 
 /* ===================== 10. La Fusion de gelées ===================== */
-function fusion(K){const{t,g}=K,L=30,RW=W-30,B=H-20,TOP=132,RS=[13,18,24,31,39,48,58,69],CO=['#ff8fb8','#ffb05c','#ffe45c','#8ee86a','#5fd0ff','#9d8bff','#ff6fd8','#ffd23a'],PT=[0,2,5,10,20,35,55,80],BO=K.mode=='boss',MY=K.mode=='mys',target=Math.round((70+t*16)*(BO?1.3:1)),TL=BO?100:90,QD=Math.max(7,11-t*.4),I={fond:K.fond('fusion-fond'),cour:img('fusion-couronne'),eto:img('fusion-etoile')};
+function fusion(K){const{t,g}=K,L=30,RW=W-30,B=H-20,TOP=132,RS=[13,18,24,31,39,48,58,69],CO=['#ff8fb8','#ffb05c','#ffe45c','#8ee86a','#5fd0ff','#9d8bff','#ff6fd8','#ffd23a'],PT=[0,2,5,10,20,35,55,80],BO=K.mode=='boss',MY=K.mode=='mys',target=Math.round((70+t*16)*(BO?1.3:1)),TL=BO?100:90,QD=Math.max(7,11-t*.4),I={fond:K.fond('fusion-fond'),cour:img('fusion-couronne'),eto:img('fusion-etoile'),gel:[0,1,2,3,4,5,6,7].map(k=>img('fusion-g'+k))};
  const rl=()=>{const m=t<4?2:3,r=Math.random();return Math.min(m,Math.floor(r*r*(m+1)))};
  let bs=[],aim=W/2,nx=rl(),cool=0,score=0,time=TL,danger=0,id=0,qt=QD,sp=[];
  const drop=()=>{if(cool>0||K.over)return;const r=RS[nx];bs.push({x:cl(aim,L+r,RW-r),y:TOP-46,vx:rnd(-5,5),vy:0,lv:nx,r,age:0,id:++id});nx=rl();cool=.45;K.sfx.pop()};
@@ -408,7 +408,7 @@ function fusion(K){const{t,g}=K,L=30,RW=W-30,B=H-20,TOP=132,RS=[13,18,24,31,39,4
   draw(){if(okI(I.fond))g.drawImage(I.fond,0,0,W,H);else K.bg('#3b2a7a','#ff9fc8');g.fillStyle='rgba(255,240,250,.36)';rr(g,L-8,TOP-60,RW-L+16,B-TOP+70,28);g.fill();{const gd=g.createLinearGradient(0,TOP-60,0,B+10);gd.addColorStop(0,'#fff4c0');gd.addColorStop(.5,'#e8b04a');gd.addColorStop(1,'#b87a20');g.strokeStyle=gd}g.lineWidth=5;g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.beginPath();g.moveTo(L+4,TOP-40);g.lineTo(L+4,B-20);g.stroke();
    g.setLineDash([8,8]);g.strokeStyle=danger>0&&Math.sin(K.time*20)>0?'#ff3060':'#ff5c8a';g.lineWidth=3;g.beginPath();g.moveTo(L,TOP);g.lineTo(RW,TOP);g.stroke();
    g.strokeStyle='#ffffff50';g.lineWidth=2;g.beginPath();g.moveTo(aim,TOP-30);g.lineTo(aim,B);g.stroke();g.setLineDash([]);
-   const jelly=(x,y,r,lv,a=1)=>{g.globalAlpha=a;const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.25,CO[lv]);gr.addColorStop(1,CO[lv]+'c0');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();face(g,x,y+r*.1,r);if(lv==7&&okI(I.cour))g.drawImage(I.cour,x-r*.5,y-r*1.25,r,r*.67);g.globalAlpha=1};
+   const jelly=(x,y,r,lv,a=1)=>{g.globalAlpha=a;const im=I.gel[lv];if(okI(im)){const w=r*2.2,h=w*im.height/im.width;g.drawImage(im,x-w/2,y+r*1.02-h,w,h);if(lv==7&&okI(I.cour))g.drawImage(I.cour,x-r*.5,y-r*1.45,r,r*.67);g.globalAlpha=1;return}const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.25,CO[lv]);gr.addColorStop(1,CO[lv]+'c0');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();face(g,x,y+r*.1,r);if(lv==7&&okI(I.cour))g.drawImage(I.cour,x-r*.5,y-r*1.25,r,r*.67);g.globalAlpha=1};
    for(const b of bs)jelly(b.x,b.y,b.r,b.lv);
    if(cool<=0)jelly(cl(aim,L+RS[nx],RW-RS[nx]),TOP-46,RS[nx],nx,.9);
    for(const o of sp){const k=o.a/.9,z=14+k*26;if(okI(I.eto)){g.globalAlpha=1-k;g.drawImage(I.eto,o.x-z/2,o.y-z/2-k*40,z,z);g.globalAlpha=1}}
