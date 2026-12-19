@@ -177,4 +177,6 @@ window.SQUISHY_EN={
 'Frimas cache plus de paires et les montre moins longtemps. Chaque paire trouvée lui enlève de la vie !':'Frimas hides more pairs and shows them for less time. Every pair you find takes away some of its health!'
 ,'{} étoiles : nouvelle contrée ouverte !':'{} stars: new land unlocked!','Grâce à tes étoiles, {} est ouverte ! Tu pourras revenir finir les niveaux d’ici pour le trophée.':'Thanks to your stars, {} is open! You can come back to finish the levels here for the trophy.',
 'Gagne {} étoiles dans {} (tu en as {}) ou bats son boss pour ouvrir cette contrée.':'Earn {} stars in {} (you have {}) or beat its boss to open this land.'
+,'Nurserie de nuit : les paniers changent de côté tous les 4 bébés. Relis bien les étiquettes !':'Night nursery: the baskets switch sides every 4 babies. Read the labels carefully!',
+'Nounou Guimauve amène 16 bébés et échange les paniers deux fois. Chaque bébé bien trié lui enlève de la vie !':'Nounou Guimauve brings 16 babies and swaps the baskets twice. Every baby sorted right takes away some of its health!'
 };

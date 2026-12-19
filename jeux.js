@@ -229,15 +229,18 @@ function memo(K){const{t,g}=K,B=K.mode=='boss',MY=K.mode=='mys',P=Math.min(8,3+M
    if(ph=='peek')K.txt('Mémorise les paires…',W/2,B?Math.max(60,gy-14):22,18,'#fff')}}}
 
 /* ===================== 5. Le Tri de la nurserie ===================== */
-function tri(K){const{t,g}=K,N=12,lim=3.4-t*.17,hue=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,gg=(n>>8&255)/255,b=(n&255)/255,M=Math.max(r,gg,b),m=Math.min(r,gg,b),d=M-m;if(!d)return -1;let x=M==r?((gg-b)/d)%6:M==gg?(b-r)/d+2:(r-gg)/d+4;return(x*60+360)%360};
+function tri(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',N=BO?16:12,lim=(3.4-t*.17)*(BO?.85:1),hue=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,gg=(n>>8&255)/255,b=(n&255)/255,M=Math.max(r,gg,b),m=Math.min(r,gg,b),d=M-m;if(!d)return -1;let x=M==r?((gg-b)/d)%6:M==gg?(b-r)/d+2:(r-gg)/d+4;return(x*60+360)%360};
  let A=[],B=[],la,lb,sa,sb;const fams=[...new Set(K.pool.map(i=>K.info(i).w))];
  if(t>=4&&fams.length>=2){const[f1,f2]=shuf(fams);A=K.pool.filter(i=>K.info(i).w==f1);B=K.pool.filter(i=>K.info(i).w==f2);la=K.fam[f1];lb=K.fam[f2];sa=A[0];sb=B[0]}
  else{const warm=i=>{const h=hue(K.info(i).a);return h>=0&&(h<50||h>=320)},cool=i=>{const h=hue(K.info(i).a);return h>=140&&h<=280};
   A=K.pool.filter(warm);B=K.pool.filter(cool);if(A.length<3||B.length<3){A=K.all.filter(warm);B=K.all.filter(cool)}la='Rouge, rose, orange';lb='Bleu, vert';sa=null}
- let n=0,ok=0,cur=null,sw=false,ban=0,sx=0,sy=0,swapAt=t>=7?6:99;
- const nb=()=>{if(n>=N){K.end(ok/N);return}if(n==swapAt&&!sw){sw=true;ban=1.6;K.sfx.whoosh();return}const s=Math.random()<.5?0:1;cur={i:pick(s?B:A),g:s,x:W/2,y:220,sc:0,tm:lim,fly:0,tx:0,ty:0};n++};
+ /* changements de côté des paniers : une fois en difficile ; mystère : tous les 4 bébés ; boss : deux fois */
+ let n=0,ok=0,cur=null,sw=false,ban=0,sx=0,sy=0;const SWP=new Set(MY?[4,8]:BO?[5,11]:t>=7?[6]:[]);
+ const nb=()=>{if(n>=N){K.end(ok/N);return}if(SWP.has(n)){SWP.delete(n);sw=!sw;ban=1.6;K.sfx.whoosh();return}const s=Math.random()<.5?0:1;cur={i:pick(s?B:A),g:s,x:W/2,y:deco()?198:220,sc:0,tm:lim,fly:0,tx:0,ty:0};n++};
  const side=gr=>sw?1-gr:gr;
- const sort=d=>{if(!cur||cur.fly)return;const good=d==side(cur.g);cur.fly=1;cur.tx=d?W-75:75;cur.ty=H-70;if(good){ok++;K.sfx.good();K.pop(cur.tx,H-150,'Bravo !')}else{K.sfx.bad();K.pop(cur.tx,H-150,'Pas ce panier !','#ffb3c7')}};
+ /* décor de la nurserie des bonbons : les deux paniers en gaufrette font partie de l'image de fond (centres BX, ouverture vers BY) */
+ const I={fond:K.fond('tri-fond'),pl:img('tri-plaque'),cou:img('tri-coussin')},deco=()=>okI(I.fond),BX=()=>deco()?[60,302]:[75,W-75],BY=()=>deco()?392:H-70;
+ const sort=d=>{if(!cur||cur.fly)return;const good=d==side(cur.g);cur.fly=1;cur.tx=BX()[d];cur.ty=BY();const py=deco()?280:H-150,px=cl(cur.tx,80,W-80);if(good){ok++;K.sfx.good();K.pop(px,py,'Bravo !')}else{K.sfx.bad();K.pop(px,py,'Pas ce panier !','#ffb3c7')}};
  nb();
  return{
   update(dt){if(ban>0){if((ban-=dt)<=0)nb()}
@@ -247,13 +250,19 @@ function tri(K){const{t,g}=K,N=12,lim=3.4-t*.17,hue=h=>{const n=parseInt(h.slice
   down(x,y){sx=x;sy=y},
   up(x,y){const dx=x-sx;if(Math.abs(dx)>30)sort(dx>0?1:0);else if(Math.hypot(x-sx,y-sy)<20)sort(x<W/2?0:1)},
   key(k,d){if(!d)return;if(k=='ArrowLeft'){sort(0);return true}if(k=='ArrowRight'){sort(1);return true}},
-  draw(){K.bg('#b8f0d2','#fff3c8');K.txt(ban>0?'Attention, on change de côté !':'Glisse chaque bébé vers son panier',W/2,26,16,'#2f6a4a');
-   const L=[la,lb],S=[sa,sb];
-   [0,1].forEach(d=>{const gr=sw?1-d:d,x=d?W-75:75,y=H-62;g.fillStyle='#c98a4a';rr(g,x-64,y-24,128,62,18);g.fill();g.strokeStyle='#a86a30';g.lineWidth=3;for(let i=1;i<4;i++){g.beginPath();g.moveTo(x-64,y-24+i*15);g.lineTo(x+64,y-24+i*15);g.stroke()}
-    g.fillStyle='#fffdf6';rr(g,x-66,y-78,132,48,14);g.fill();const lab=L[gr];
-    if(S[gr]!=null){K.sq(S[gr],x-44,y-54,38);K.txt(lab,x+14,y-54,lab.length>9?12:15,'#3a2a4a','center','800')}
-    else{const cs=gr?['#4a8cff','#3fc86a']:['#ff4060','#ff8fc0','#ff9a2e'];cs.forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.arc(x-46+i*13,y-66,6,0,TAU);g.fill()});K.txt(lab,x,y-46,12,'#3a2a4a','center','800')}
-    K.txt(d?'→':'←',x,y+8,26,'#fff')});
+  draw(){const D=deco();if(D)g.drawImage(I.fond,0,0,W,H);else K.bg('#b8f0d2','#fff3c8');
+   {const m=ban>0?'Attention, on change de côté !':'Glisse chaque bébé vers son panier',ty=K.mode=='boss'?64:26;if(D){g.font='800 16px Fredoka,Nunito,sans-serif';const w=g.measureText(LX(m)).width+28;g.fillStyle=ban>0?'rgba(255,90,140,.88)':'rgba(255,255,255,.82)';rr(g,W/2-w/2,ty-15,w,30,15);g.fill()}K.txt(m,W/2,ty,16,ban>0&&D?'#fff':'#2f6a4a')}
+   const L=[la,lb],S=[sa,sb],bx=BX();
+   [0,1].forEach(d=>{const gr=sw?1-d:d,x=bx[d],y=H-62,lab=L[gr];
+    if(!D){g.fillStyle='#c98a4a';rr(g,x-64,y-24,128,62,18);g.fill();g.strokeStyle='#a86a30';g.lineWidth=3;for(let i=1;i<4;i++){g.beginPath();g.moveTo(x-64,y-24+i*15);g.lineTo(x+64,y-24+i*15);g.stroke()}}
+    /* étiquette sur une plaque de verre au-dessus du panier */
+    const cx=cl(x,68,W-68),cy=D?318:y-54,bw=128,bh=50,sh=ban>0&&!CALM?Math.sin(K.time*30)*3:0;
+    if(okI(I.pl))g.drawImage(I.pl,cx-bw/2+sh,cy-bh/2,bw,bh);else{g.fillStyle='#fffdf6';rr(g,cx-bw/2,cy-bh/2,bw,bh,14);g.fill()}
+    if(S[gr]!=null){K.sq(S[gr],cx-44+sh,cy,36);K.txt(lab,cx+14+sh,cy,lab.length>9?12:15,'#3a2a4a','center','800')}
+    else{const cs=gr?['#4a8cff','#3fc86a']:['#ff4060','#ff8fc0','#ff9a2e'];cs.forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.arc(cx-(cs.length-1)*7+i*14+sh,cy-10,6,0,TAU);g.fill()});K.txt(lab,cx+sh,cy+9,12,'#3a2a4a','center','800')}
+    K.txt(d?'→':'←',D?x:x,D?446:y+8,26,'#fff')});
+   /* coussin nuage sous le bébé qui attend */
+   if(cur&&!cur.fly&&okI(I.cou)){const w=108*cur.sc;g.drawImage(I.cou,W/2-w/2,cur.y+28,w,w*.66)}
    if(cur){const a=cur.fly?1:cur.tm/lim;if(!cur.fly){g.strokeStyle='#ffffffa0';g.lineWidth=8;g.beginPath();g.arc(cur.x,cur.y,64,0,TAU);g.stroke();g.strokeStyle=a>.35?'#3fc86a':'#ff5f7a';g.beginPath();g.arc(cur.x,cur.y,64,-Math.PI/2,-Math.PI/2+TAU*a);g.stroke()}
     K.sq(cur.i,cur.x,cur.y,108*Math.max(0,cur.sc),{rot:Math.sin(K.time*6)*.06})}}}}
 
@@ -383,7 +392,7 @@ const GAMES=[
  {nom:'Le Distributeur de friandises',ico:'🍓',genre:'Mémoire',how:'Un squishy passe sa commande. Retiens les ingrédients, puis touche-les dans le même ordre avant la fin du chrono.',keys:'Clavier : touches 1 à 8.',fa:[50,95,20,15,50],bn:'Gourmandin',mys:'Machine dorée : chaque commande contient une friandise en double, l’une après l’autre.',boss:'Gourmandin a très faim : des commandes plus longues, et plus nombreuses. Chaque commande réussie lui enlève de la vie !',make:friand},
  {nom:'L’Attrape-squishy',ico:'🧸',genre:'Timing',how:'La pince se balance au-dessus du panier. Touche l’écran au bon moment pour attraper les jetons et les œufs. Évite les rochers ! En moyen et difficile, ils se cachent dans la paille.',keys:'Clavier : Espace pour lâcher la pince.',fa:[30,5,90,20,60],bn:'Fripon',mys:'Verger de nuit : la pince se balance plus vite, à la lumière des lucioles.',boss:'Fripon a semé des rochers partout. Attrape jetons et œufs pour lui enlever de la vie !',make:pince},
  {nom:'Le Memory express',ico:'🃏',genre:'Observation',how:'Les cartes se montrent 2 secondes, puis se cachent. Retrouve toutes les paires de squishies avant la fin du temps.',keys:'Clavier : flèches pour choisir, Espace pour retourner.',fa:[40,95,10,20,85],bn:'Frimas',mys:'Grotte de glace : à mi-temps, les cartes encore cachées se mélangent. Suis-les des yeux !',boss:'Frimas cache plus de paires et les montre moins longtemps. Chaque paire trouvée lui enlève de la vie !',make:memo},
- {nom:'Le Tri de la nurserie',ico:'🧺',genre:'Logique',how:'Des bébés squishies arrivent. Glisse chacun vers le bon panier (à gauche ou à droite) selon ce qui est écrit sur les paniers.',keys:'Clavier : flèches gauche et droite.',fa:[75,15,20,85,55],make:tri},
+ {nom:'Le Tri de la nurserie',ico:'🧺',genre:'Logique',how:'Des bébés squishies arrivent. Glisse chacun vers le bon panier (à gauche ou à droite) selon ce qui est écrit sur les paniers.',keys:'Clavier : flèches gauche et droite.',fa:[75,15,20,85,55],bn:'Nounou Guimauve',mys:'Nurserie de nuit : les paniers changent de côté tous les 4 bébés. Relis bien les étiquettes !',boss:'Nounou Guimauve amène 16 bébés et échange les paniers deux fois. Chaque bébé bien trié lui enlève de la vie !',make:tri},
  {nom:'L’Éclosion rythmée',ico:'🥚',genre:'Précision',how:'Des cercles se referment sur l’œuf. Touche l’écran pile quand un cercle touche l’œuf : trois bons coups et il éclot !',keys:'Clavier : Espace.',fa:[40,5,95,5,50],make:eclo},
  {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre squishies chantent chacun une note. Écoute la suite, puis répète-la. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',fa:[20,95,45,15,40],make:simon},
  {nom:'Le Saut de nuage',ico:'☁️',genre:'Arcade',how:'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.',keys:'Clavier : maintiens puis relâche Espace.',fa:[30,5,90,15,60],make:saut},
