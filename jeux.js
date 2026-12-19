@@ -293,9 +293,13 @@ function eclo(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',N=BO?16:12,cx=W
    {const m='Touche quand le cercle touche l’œuf';if(D){g.font='700 15px Fredoka,Nunito,sans-serif';const w=g.measureText(LX(m)).width+28;g.fillStyle='rgba(20,60,90,.55)';rr(g,W/2-w/2,H-45,w,30,15);g.fill()}K.txt(m,W/2,H-30,15,'#fff')}}}}
 
 /* ===================== 7. La Chorégraphie des squishies ===================== */
-function simon(K){const{t,g}=K,L=4+Math.round(t*6/9),gap=.62-t*.03,ids=shuf([...new Set(K.pool)]).slice(0,4),CO=['#ff6fa8','#4fb8ff','#ffcf3a','#5fd86a'];
+function simon(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',L=4+Math.round(t*6/9)+(BO?2:0),gap=(.62-t*.03)*(BO?.85:1),ids=shuf([...new Set(K.pool)]).slice(0,4),CO=['#ff6fa8','#4fb8ff','#ffcf3a','#5fd86a'];
  while(ids.length<4)ids.push(pick(K.pool));
- const P=[0,1,2,3].map(k=>({x:W/2+(k%2?1:-1)*84,y:236+(k>1?1:-1)*86}));
+ const POS=[0,1,2,3].map(k=>({x:W/2+(k%2?1:-1)*84,y:236+(k>1?1:-1)*86})),P=POS.map((q,k)=>({x:q.x,y:q.y,s:k}));
+ /* mystère : à mi-parcours, les danseurs échangent leurs places ; chacun garde sa note et sa couleur */
+ let mixed=!MY;const mix=()=>{const o=shuf([0,1,2,3]);if(o.every((v,i)=>v==i))o.reverse();P.forEach((p,k)=>p.s=o[k]);mixed=true;tm=Math.max(tm,1.5);K.sfx.whoosh();K.pop(W/2,H-40,'Les danseurs changent de place !','#f4dcff')};
+ /* décor du jardin des champignons ; chapeaux de champignon en images (dessins de secours tant qu'elles chargent) */
+ const I={fond:K.fond('simon-fond'),c:[1,2,3,4].map(i=>img('simon-c'+i))};
  let seq=[ri(0,3),ri(0,3)],pos=0,ph='wait',tm=1,lit=-1,lt=0,si=0,best=0,lives=t<5?2:1,msg='Écoute bien…';
  const light=k=>{lit=k;lt=Math.min(.3,gap*.7);K.sfx.note(k,lt+.1)};
  const press=k=>{if(ph!='in'||K.over)return;light(k);
@@ -303,15 +307,19 @@ function simon(K){const{t,g}=K,L=4+Math.round(t*6/9),gap=.62-t*.03,ids=shuf([...
   else{K.sfx.bad();lives--;pos=0;ph='wait';tm=1.1;msg=lives>0?'Oups ! Écoute encore.':'C’est fini !';if(lives<=0)K.end(best/L)}};
  return{
   update(dt){if(lt>0&&(lt-=dt)<=0)lit=-1;tm-=dt;
+   if(!mixed&&ph=='wait'&&best>=Math.floor(L/2))mix();
+   for(const p of P){const q=POS[p.s];p.x+=(q.x-p.x)*Math.min(1,dt*5);p.y+=(q.y-p.y)*Math.min(1,dt*5)}
    if(ph=='wait'&&tm<=0&&!K.over){ph='show';si=0;tm=.2;msg='Écoute bien…'}
    else if(ph=='show'&&tm<=0){if(si<seq.length){light(seq[si]);si++;tm=gap}else{ph='in';pos=0;msg='À toi de danser !'}}
    K.hud(trad`Suite : ${seq.length} / ${L}`,trad`Vies : ${'♥'.repeat(Math.max(0,lives))}`);K.prog(best/L);K.boss(best/L)},
   down(x,y){P.forEach((p,k)=>{if(Math.hypot(x-p.x,y-p.y)<74)press(k)})},
-  key(k,d){if(!d)return;const m={1:0,2:1,3:2,4:3,ArrowUp:0,ArrowRight:1,ArrowLeft:2,ArrowDown:3}[k];if(m!=null){press(m);return true}},
-  draw(){K.bg('#2a1d6a','#5a2a8a');for(let i=0;i<4;i++){g.fillStyle=`rgba(255,255,255,${.04+.02*Math.sin(K.time*2+i)})`;g.beginPath();g.moveTo(40+i*95,0);g.lineTo(i*95-10,H);g.lineTo(i*95+90,H);g.fill()}
-   K.txt(msg,W/2,34,18,'#fff');
-   P.forEach((p,k)=>{const on=lit==k;if(on){g.fillStyle=CO[k]+'70';g.beginPath();g.arc(p.x,p.y,84,0,TAU);g.fill()}g.fillStyle=on?CO[k]:CO[k]+'80';g.beginPath();g.arc(p.x,p.y,68,0,TAU);g.fill();
-    g.strokeStyle='#ffffff90';g.lineWidth=on?6:3;g.stroke();K.sq(ids[k],p.x,p.y+(on?-6:0),104,{sx:on?1.12:1,sy:on?.88:1});K.txt(String(k+1),p.x+50,p.y-50,14,'#fff')})}}}
+  key(k,d){if(!d)return;const n={1:0,2:1,3:2,4:3}[k],a={ArrowUp:0,ArrowRight:1,ArrowLeft:2,ArrowDown:3}[k];if(n!=null){press(n);return true}if(a!=null){press(P.findIndex(p=>p.s==a));return true}},
+  draw(){const D=okI(I.fond);if(D)g.drawImage(I.fond,0,0,W,H);else{K.bg('#2a1d6a','#5a2a8a');for(let i=0;i<4;i++){g.fillStyle=`rgba(255,255,255,${.04+.02*Math.sin(K.time*2+i)})`;g.beginPath();g.moveTo(40+i*95,0);g.lineTo(i*95-10,H);g.lineTo(i*95+90,H);g.fill()}}
+   {const ty=K.mode=='boss'?66:34;if(D){g.font='800 18px Fredoka,Nunito,sans-serif';const w=g.measureText(LX(msg)).width+30;g.fillStyle='rgba(40,20,70,.55)';rr(g,W/2-w/2,ty-17,w,34,17);g.fill()}K.txt(msg,W/2,ty,18,'#fff')}
+   P.forEach((p,k)=>{const on=lit==k,cap=I.c[k];if(on){const gl=g.createRadialGradient(p.x,p.y,20,p.x,p.y,92);gl.addColorStop(0,CO[k]+'c0');gl.addColorStop(1,CO[k]+'00');g.fillStyle=gl;g.beginPath();g.arc(p.x,p.y,92,0,TAU);g.fill()}
+    if(okI(cap)){const w=on?150:140,h=w*cap.naturalHeight/cap.naturalWidth;g.save();g.globalAlpha=on?1:.88;g.drawImage(cap,p.x-w/2,p.y+18-h/2,w,h);g.restore()}
+    else{g.fillStyle=on?CO[k]:CO[k]+'80';g.beginPath();g.arc(p.x,p.y,68,0,TAU);g.fill();g.strokeStyle='#ffffff90';g.lineWidth=on?6:3;g.stroke()}
+    K.sq(ids[k],p.x,p.y-8+(on?-6:0),96,{sx:on?1.12:1,sy:on?.88:1});K.txt(String(k+1),p.x+52,p.y-48,14,'#fff')})}}}
 
 /* ===================== 8. Le Saut de nuage en nuage ===================== */
 function saut(K){const{t,g}=K,TR=10,G=900,ang=1;
@@ -400,7 +408,7 @@ const GAMES=[
  {nom:'Le Memory express',ico:'🃏',genre:'Observation',how:'Les cartes se montrent 2 secondes, puis se cachent. Retrouve toutes les paires de squishies avant la fin du temps.',keys:'Clavier : flèches pour choisir, Espace pour retourner.',fa:[40,95,10,20,85],bn:'Frimas',mys:'Grotte de glace : à mi-temps, les cartes encore cachées se mélangent. Suis-les des yeux !',boss:'Frimas cache plus de paires et les montre moins longtemps. Chaque paire trouvée lui enlève de la vie !',make:memo},
  {nom:'Le Tri de la nurserie',ico:'🧺',genre:'Logique',how:'Des bébés squishies arrivent. Glisse chacun vers le bon panier (à gauche ou à droite) selon ce qui est écrit sur les paniers.',keys:'Clavier : flèches gauche et droite.',fa:[75,15,20,85,55],bn:'Nounou Guimauve',mys:'Nurserie de nuit : les paniers changent de côté tous les 4 bébés. Relis bien les étiquettes !',boss:'Nounou Guimauve amène 16 bébés et échange les paniers deux fois. Chaque bébé bien trié lui enlève de la vie !',make:tri},
  {nom:'L’Éclosion rythmée',ico:'🥚',genre:'Précision',how:'Des cercles se referment sur l’œuf. Touche l’écran pile quand un cercle touche l’œuf : trois bons coups et il éclot !',keys:'Clavier : Espace.',fa:[40,5,95,5,50],bn:'Capitaine Pieuvrette',mys:'Marée de nuit : certains cercles s’effacent en chemin. Garde le rythme dans ta tête !',boss:'Capitaine Pieuvrette envoie 16 cercles, plus rapides, parfois deux de suite. Chaque bon coup lui enlève de la vie !',make:eclo},
- {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre squishies chantent chacun une note. Écoute la suite, puis répète-la. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',fa:[20,95,45,15,40],make:simon},
+ {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre squishies chantent chacun une note. Écoute la suite, puis répète-la. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',fa:[20,95,45,15,40],bn:'Maestro Champi',mys:'Danse des lucioles : à mi-parcours, les danseurs changent de place. Suis les squishies, pas les places !',boss:'Maestro Champi joue une suite plus longue, un peu plus vite. Chaque note réussie lui enlève de la vie !',make:simon},
  {nom:'Le Saut de nuage',ico:'☁️',genre:'Arcade',how:'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.',keys:'Clavier : maintiens puis relâche Espace.',fa:[30,5,90,15,60],make:saut},
  {nom:'Le Labyrinthe glissant',ico:'🧊',genre:'Puzzle',how:'Sur la glace, ton squishy glisse jusqu’au prochain obstacle. Fais-le arriver au coffre avant d’avoir épuisé tes coups.',keys:'Clavier : flèches.',fa:[10,35,10,95,70],make:glisse},
  {nom:'La Fusion de gelées',ico:'🍮',genre:'Puzzle',how:'Lâche des gelées dans le bocal. Deux gelées pareilles qui se touchent fusionnent. Atteins le score sans faire déborder le bocal !',keys:'Clavier : flèches pour viser, Espace pour lâcher.',fa:[30,20,65,80,60],make:fusion}];

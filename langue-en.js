@@ -181,4 +181,7 @@ window.SQUISHY_EN={
 'Nounou Guimauve amène 16 bébés et échange les paniers deux fois. Chaque bébé bien trié lui enlève de la vie !':'Nounou Guimauve brings 16 babies and swaps the baskets twice. Every baby sorted right takes away some of its health!'
 ,'Marée de nuit : certains cercles s’effacent en chemin. Garde le rythme dans ta tête !':'Night tide: some circles fade away on the way. Keep the rhythm in your head!',
 'Capitaine Pieuvrette envoie 16 cercles, plus rapides, parfois deux de suite. Chaque bon coup lui enlève de la vie !':'Capitaine Pieuvrette sends 16 faster circles, sometimes two in a row. Every good tap takes away some of its health!'
+,'Les danseurs changent de place !':'The dancers are switching places!',
+'Danse des lucioles : à mi-parcours, les danseurs changent de place. Suis les squishies, pas les places !':'Firefly dance: halfway through, the dancers switch places. Follow the squishies, not the spots!',
+'Maestro Champi joue une suite plus longue, un peu plus vite. Chaque note réussie lui enlève de la vie !':'Maestro Champi plays a longer tune, a bit faster. Every note you get right takes away some of its health!'
 };
