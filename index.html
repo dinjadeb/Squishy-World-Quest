@@ -40,7 +40,7 @@ body{background:#0f1650;min-height:100vh}
 body::before{content:"";position:fixed;inset:-60px;z-index:-1;background:linear-gradient(165deg,#0f1a5ee6,#2b2f9ed9 50%,#5a35b8d9),url(img/monde.jpg) center/cover;filter:blur(26px) saturate(1.15)}
 h1,h2,h3,#brand,.go,#plN,#dh,#dN,#sN,#rN,.hd h1{font-family:'Exo 2',system-ui,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
 .go,#plN,#dN,#sN,#rN{font-weight:800}
-h1,#brand,#dh{background:linear-gradient(180deg,#ff8ae6 0%,#ff4fd8 30%,#b45cff 58%,#4fc8ff 82%,#7ff0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #ffffff70;filter:drop-shadow(0 3px 0 #2a0a5e) drop-shadow(0 0 14px #b45cff88)}
+h1,#brand,#dh{background:linear-gradient(180deg,#ff8ae6 0%,#ff4fd8 30%,#b45cff 58%,#4fc8ff 82%,#7ff0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 -1px 0 #ffffff55) drop-shadow(0 3px 0 #2a0a5e) drop-shadow(0 0 14px #b45cff88)}
 h2,h3,#plN{color:#fff;text-shadow:0 0 12px #6fd0ff99,0 2px 6px #0008}
 h2{font-size:clamp(23px,3.6vw,31px)}h3{font-size:19px}
 .f{font-family:Fredoka,Nunito,sans-serif}
@@ -119,7 +119,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-we
 </style>
 <main id="intro" hidden><div class="in">
   <img src="img/logo.webp" alt="Squishy World Quest" width="760" height="591">
-  <h1>Joue, gagne des jetons, adopte 100 squishies</h1>
+  <h1>Ta quête commence : adopte les 100 squishies !</h1>
   <button class="go" id="begin">Débuter l’aventure</button>
   <div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div>
   <button class="alt" id="shareB"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h2v2h-2zm2-4h2v4h-2zm0 6h2v2h-2zm-4 0h2v2h-2z"/></svg> Partage avec tes amis</button>
@@ -127,7 +127,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-we
 <main id="hello" hidden><div class="wrap">
   <div>
     <img id="logo" src="img/logo.webp" alt="Squishy World Quest" width="760" height="591">
-    <h1 id="hT">Joue, gagne des jetons, adopte 100 squishies</h1>
+    <h1 id="hT">Ta quête commence : adopte les 100 squishies !</h1>
     <h2 id="hT2" hidden></h2>
     <div id="choix"><button class="go" id="cNew"><span aria-hidden="true">✨</span> Créer ton avatar</button><button class="alt" id="cOld"><span aria-hidden="true">🎮</span> Partie existante</button></div>
     <button class="alt" id="hBack" hidden><span aria-hidden="true">‹</span> Retour</button>
@@ -261,10 +261,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="qr" aria-labelledby="qN"><div style="display:grid;gap:12px;justify-items:center"><h2 id="qN">Partage avec tes amis</h2><p class="soft">Scanne ce code avec l’appareil photo d’un téléphone pour ouvrir le jeu.</p><img src="img/qr.png" alt="Code QR du jeu" width="290" height="290" id="qrI"><p id="qrU">dinjadeb.github.io/Squishy-World-Quest</p><p id="qrM" role="status"></p><button class="go" id="qrS" hidden>Partager…</button><button class="alt" id="qrC">Copier le lien</button><button class="alt" id="qrX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121945"></script>
-<script src="langue.js?v=2026121945"></script>
-<script src="jeux.js?v=2026121945"></script>
-<script src="musique.js?v=2026121945"></script>
+<script src="langue-en.js?v=2026121946"></script>
+<script src="langue.js?v=2026121946"></script>
+<script src="jeux.js?v=2026121946"></script>
+<script src="musique.js?v=2026121946"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];

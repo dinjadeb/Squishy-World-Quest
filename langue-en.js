@@ -3,7 +3,7 @@
    Les noms des squishies ne sont pas ici : ils restent les mêmes dans toutes les langues. */
 window.SQUISHY_EN={
 /* ---- écran d'ouverture, accueil, en-tête ---- */
-'Joue, gagne des jetons, adopte 100 squishies':'Play, earn tokens, adopt 100 squishies',
+'Ta quête commence : adopte les 100 squishies !':'Your quest begins: adopt all 100 squishies!',
 'Débuter l’aventure':'Start the adventure',
 'Langue / Language':'Language / Langue',
 'Français':'Français','English':'English','Rapidité':'Speed','Mémoire':'Memory','Précision':'Precision','Logique':'Logic','Observation':'Observation','Habiletés demandées':'Skills needed',
