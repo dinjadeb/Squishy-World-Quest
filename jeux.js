@@ -267,24 +267,30 @@ function tri(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',N=BO?16:12,lim=(
     K.sq(cur.i,cur.x,cur.y,108*Math.max(0,cur.sc),{rot:Math.sin(K.time*6)*.06})}}}}
 
 /* ===================== 6. L'Éclosion rythmée ===================== */
-function eclo(K){const{t,g}=K,N=12,cx=W/2,cy=250,R=48,D=1.75-t*.09;
+function eclo(K){const{t,g}=K,BO=K.mode=='boss',MY=K.mode=='mys',N=BO?16:12,cx=W/2,cy=250,R=48,D=(1.75-t*.09)*(BO?.9:1);
+ /* décor du lagon ; œuf, nid et étoiles de mer en images (dessins de secours tant qu'elles chargent) */
+ const I={fond:K.fond('eclo-fond'),oeuf:img('eclo-oeuf'),nid:img('eclo-nid'),eto:img('eclo-etoile')};let etos=[];
  let rings=[],made=0,judged=0,sum=0,wait=.9,egg=pick(K.pool),cr=0,hatch=0,born=null;
  const judge=(v,lab,c)=>{judged++;sum+=v;K.pop(cx,cy-110,lab,c);if(v){cr++;K.sfx.crack();K.burst(cx,cy-20,'#fff6e0',8,'dot',150);if(cr>=3){hatch++;born={i:egg,t:1.1};K.sfx.win();K.burst(cx,cy,'#ffd23a',18,'star',240);cr=0;egg=pick(K.pool)}}else K.sfx.bad()};
  const tap=()=>{if(!rings.length||K.over)return;const r=rings.reduce((a,b)=>Math.abs(a.r-R)<Math.abs(b.r-R)?a:b),e=Math.abs(r.r-R);rings.splice(rings.indexOf(r),1);
-  e<7?judge(1,'Parfait !','#fff6a0'):e<16?judge(.65,'Bien !','#c8ffd8'):judge(0,r.r>R?'Trop tôt !':'Trop tard !','#ffb3c7')};
+  e<7?(judge(1,'Parfait !','#fff6a0'),etos.push({x:cx+rnd(-60,60),y:cy+10,vx:rnd(-90,90),vy:-260,r:rnd(0,TAU),l:1})):e<16?judge(.65,'Bien !','#c8ffd8'):judge(0,r.r>R?'Trop tôt !':'Trop tard !','#ffb3c7')};
  return{
-  update(dt){wait-=dt;if(wait<=0&&made<N){rings.push({r:R+170,v:170/D});made++;wait=D*.55+rnd(.35,.8)*(t>=5&&Math.random()<.3?.4:1)}
+  update(dt){wait-=dt;if(wait<=0&&made<N){rings.push({r:R+170,v:170/D,f:MY&&made>1&&Math.random()<.34});made++;wait=BO&&Math.random()<.3?D*.22:D*.55+rnd(.35,.8)*(t>=5&&Math.random()<.3?.4:1)}
+   for(const e of etos){e.x+=e.vx*dt;e.vy+=520*dt;e.y+=e.vy*dt;e.r+=dt*5;e.l-=dt*.9}etos=etos.filter(e=>e.l>0);
    for(const r of rings){r.r-=r.v*dt;if(r.r<R-20){rings.splice(rings.indexOf(r),1);judge(0,'Trop tard !','#ffb3c7');break}}
    if(born&&(born.t-=dt)<=0)born=null;if(made>=N&&!rings.length&&judged>=N)K.end(sum/N);
    K.hud(trad`Œufs éclos : ${hatch}`,trad`Cercles : ${judged} / ${N}`);K.prog(judged/N);K.boss(sum/N)},
   down:tap,key(k,d){if(d&&(k==' '||k=='Enter')){tap();return true}},
-  draw(){K.bg('#ffcf8a','#ff8fb8');g.fillStyle='#9a6234';g.beginPath();g.ellipse(cx,cy+58,104,34,0,0,TAU);g.fill();g.fillStyle='#c48a4e';g.beginPath();g.ellipse(cx,cy+50,88,24,0,0,TAU);g.fill();
+  draw(){const D=okI(I.fond);if(D)g.drawImage(I.fond,0,0,W,H);else K.bg('#ffcf8a','#ff8fb8');
+   if(okI(I.nid)){const w=230,h=w*I.nid.naturalHeight/I.nid.naturalWidth;g.drawImage(I.nid,cx-w/2,cy+52-h/2,w,h)}else{g.fillStyle='#9a6234';g.beginPath();g.ellipse(cx,cy+58,104,34,0,0,TAU);g.fill();g.fillStyle='#c48a4e';g.beginPath();g.ellipse(cx,cy+50,88,24,0,0,TAU);g.fill()}
    g.setLineDash([6,8]);g.strokeStyle='#ffffffa0';g.lineWidth=3;g.beginPath();g.arc(cx,cy,R,0,TAU);g.stroke();g.setLineDash([]);
    if(born){const k=1-born.t/1.1;K.sq(born.i,cx,cy-10-k*60,110*(0.6+k*.5),{a:Math.min(1,born.t*2)})}
-   const ec=K.info(egg).a;g.fillStyle='#fffaf0';g.beginPath();g.ellipse(cx,cy,R*.82,R*1.04,0,0,TAU);g.fill();g.fillStyle=ec;[[-14,-18,9],[16,-4,7],[-6,16,8],[12,24,5]].forEach(([a,b,r])=>{g.beginPath();g.arc(cx+a,cy+b,r,0,TAU);g.fill()});
+   const ec=K.info(egg).a,wob=cr&&!CALM?Math.sin(K.time*18)*.04*cr:0;if(okI(I.oeuf)){const h=R*2.25,w=h*I.oeuf.naturalWidth/I.oeuf.naturalHeight;g.save();g.translate(cx,cy+R*1.05);g.rotate(wob);g.drawImage(I.oeuf,-w/2,-h,w,h);g.restore()}else{g.fillStyle='#fffaf0';g.beginPath();g.ellipse(cx,cy,R*.82,R*1.04,0,0,TAU);g.fill();g.fillStyle=ec;[[-14,-18,9],[16,-4,7],[-6,16,8],[12,24,5]].forEach(([a,b,r])=>{g.beginPath();g.arc(cx+a,cy+b,r,0,TAU);g.fill()})}
    g.strokeStyle='#6a3a2a';g.lineWidth=3;g.lineJoin='round';for(let k=0;k<cr;k++){g.beginPath();const y=cy-24+k*18;g.moveTo(cx-30,y);g.lineTo(cx-14,y+8);g.lineTo(cx-2,y-4);g.lineTo(cx+12,y+8);g.lineTo(cx+30,y-2);g.stroke()}
-   for(const r of rings){const e=Math.abs(r.r-R);g.strokeStyle=e<7?'#3fe07a':e<16?'#ffe14a':'#ffffff';g.lineWidth=6;g.beginPath();g.arc(cx,cy,Math.max(1,r.r),0,TAU);g.stroke()}
-   K.txt('Touche quand le cercle touche l’œuf',W/2,H-30,15,'#fff')}}}
+   /* mystère : certains cercles s'estompent à mi-chemin (on garde le rythme en tête) */
+   for(const r of rings){const e=Math.abs(r.r-R);g.globalAlpha=r.f?cl((r.r-R-60)/40,.1,1):1;g.strokeStyle=e<7?'#3fe07a':e<16?'#ffe14a':'#ffffff';g.lineWidth=6;g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=4;g.beginPath();g.arc(cx,cy,Math.max(1,r.r),0,TAU);g.stroke();g.shadowBlur=0;g.globalAlpha=1}
+   for(const e of etos){if(!okI(I.eto))break;g.save();g.globalAlpha=Math.min(1,e.l*2);g.translate(e.x,e.y);g.rotate(e.r);g.drawImage(I.eto,-14,-14,28,28);g.restore()}
+   {const m='Touche quand le cercle touche l’œuf';if(D){g.font='700 15px Fredoka,Nunito,sans-serif';const w=g.measureText(LX(m)).width+28;g.fillStyle='rgba(20,60,90,.55)';rr(g,W/2-w/2,H-45,w,30,15);g.fill()}K.txt(m,W/2,H-30,15,'#fff')}}}}
 
 /* ===================== 7. La Chorégraphie des squishies ===================== */
 function simon(K){const{t,g}=K,L=4+Math.round(t*6/9),gap=.62-t*.03,ids=shuf([...new Set(K.pool)]).slice(0,4),CO=['#ff6fa8','#4fb8ff','#ffcf3a','#5fd86a'];
@@ -393,7 +399,7 @@ const GAMES=[
  {nom:'L’Attrape-squishy',ico:'🧸',genre:'Timing',how:'La pince se balance au-dessus du panier. Touche l’écran au bon moment pour attraper les jetons et les œufs. Évite les rochers ! En moyen et difficile, ils se cachent dans la paille.',keys:'Clavier : Espace pour lâcher la pince.',fa:[30,5,90,20,60],bn:'Fripon',mys:'Verger de nuit : la pince se balance plus vite, à la lumière des lucioles.',boss:'Fripon a semé des rochers partout. Attrape jetons et œufs pour lui enlever de la vie !',make:pince},
  {nom:'Le Memory express',ico:'🃏',genre:'Observation',how:'Les cartes se montrent 2 secondes, puis se cachent. Retrouve toutes les paires de squishies avant la fin du temps.',keys:'Clavier : flèches pour choisir, Espace pour retourner.',fa:[40,95,10,20,85],bn:'Frimas',mys:'Grotte de glace : à mi-temps, les cartes encore cachées se mélangent. Suis-les des yeux !',boss:'Frimas cache plus de paires et les montre moins longtemps. Chaque paire trouvée lui enlève de la vie !',make:memo},
  {nom:'Le Tri de la nurserie',ico:'🧺',genre:'Logique',how:'Des bébés squishies arrivent. Glisse chacun vers le bon panier (à gauche ou à droite) selon ce qui est écrit sur les paniers.',keys:'Clavier : flèches gauche et droite.',fa:[75,15,20,85,55],bn:'Nounou Guimauve',mys:'Nurserie de nuit : les paniers changent de côté tous les 4 bébés. Relis bien les étiquettes !',boss:'Nounou Guimauve amène 16 bébés et échange les paniers deux fois. Chaque bébé bien trié lui enlève de la vie !',make:tri},
- {nom:'L’Éclosion rythmée',ico:'🥚',genre:'Précision',how:'Des cercles se referment sur l’œuf. Touche l’écran pile quand un cercle touche l’œuf : trois bons coups et il éclot !',keys:'Clavier : Espace.',fa:[40,5,95,5,50],make:eclo},
+ {nom:'L’Éclosion rythmée',ico:'🥚',genre:'Précision',how:'Des cercles se referment sur l’œuf. Touche l’écran pile quand un cercle touche l’œuf : trois bons coups et il éclot !',keys:'Clavier : Espace.',fa:[40,5,95,5,50],bn:'Capitaine Pieuvrette',mys:'Marée de nuit : certains cercles s’effacent en chemin. Garde le rythme dans ta tête !',boss:'Capitaine Pieuvrette envoie 16 cercles, plus rapides, parfois deux de suite. Chaque bon coup lui enlève de la vie !',make:eclo},
  {nom:'La Chorégraphie des squishies',ico:'🎵',genre:'Mémoire musicale',how:'Quatre squishies chantent chacun une note. Écoute la suite, puis répète-la. Elle s’allonge à chaque manche.',keys:'Clavier : touches 1 à 4 ou flèches.',fa:[20,95,45,15,40],make:simon},
  {nom:'Le Saut de nuage',ico:'☁️',genre:'Arcade',how:'Maintiens le doigt (ou le clic) pour charger le saut, puis relâche pour atterrir sur le nuage suivant.',keys:'Clavier : maintiens puis relâche Espace.',fa:[30,5,90,15,60],make:saut},
  {nom:'Le Labyrinthe glissant',ico:'🧊',genre:'Puzzle',how:'Sur la glace, ton squishy glisse jusqu’au prochain obstacle. Fais-le arriver au coffre avant d’avoir épuisé tes coups.',keys:'Clavier : flèches.',fa:[10,35,10,95,70],make:glisse},

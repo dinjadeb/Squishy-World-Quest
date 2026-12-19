@@ -179,4 +179,6 @@ window.SQUISHY_EN={
 'Gagne {} étoiles dans {} (tu en as {}) ou bats son boss pour ouvrir cette contrée.':'Earn {} stars in {} (you have {}) or beat its boss to open this land.'
 ,'Nurserie de nuit : les paniers changent de côté tous les 4 bébés. Relis bien les étiquettes !':'Night nursery: the baskets switch sides every 4 babies. Read the labels carefully!',
 'Nounou Guimauve amène 16 bébés et échange les paniers deux fois. Chaque bébé bien trié lui enlève de la vie !':'Nounou Guimauve brings 16 babies and swaps the baskets twice. Every baby sorted right takes away some of its health!'
+,'Marée de nuit : certains cercles s’effacent en chemin. Garde le rythme dans ta tête !':'Night tide: some circles fade away on the way. Keep the rhythm in your head!',
+'Capitaine Pieuvrette envoie 16 cercles, plus rapides, parfois deux de suite. Chaque bon coup lui enlève de la vie !':'Capitaine Pieuvrette sends 16 faster circles, sometimes two in a row. Every good tap takes away some of its health!'
 };
