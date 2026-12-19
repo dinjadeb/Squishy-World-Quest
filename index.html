@@ -112,6 +112,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-we
 #intro .in{display:grid;gap:18px;justify-items:center;max-width:640px}
 #intro img{width:min(92vw,560px);height:auto;filter:drop-shadow(0 14px 28px #0006)}
 #intro h1{font-size:clamp(24px,5.4vw,38px);line-height:1.15}
+#shareB{display:inline-flex;align-items:center;gap:10px;margin-top:10px;min-height:48px;padding:10px 20px;font-size:17px}#qrI{width:min(290px,70vw);height:auto;border-radius:18px;background:#fff;padding:10px}#qrU{font-weight:700;overflow-wrap:anywhere;margin:0}#qrM{min-height:1.2em;margin:0}
 #intro .go{font-size:clamp(19px,4.6vw,24px);padding:16px 34px;min-height:58px}
 .langs{display:flex;gap:6px;justify-content:center}.langs button{min-height:44px;padding:6px 14px;border-radius:14px;font-weight:800;opacity:.75}.langs button[aria-pressed=true]{opacity:1;outline:2px solid #fff}
 @media(prefers-reduced-motion:no-preference){#intro img{animation:flotte 3.2s ease-in-out infinite alternate}@keyframes flotte{to{transform:translateY(-10px)}}}
@@ -121,6 +122,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend,label.l{font-we
   <h1>Joue, gagne des jetons, adopte 100 squishies</h1>
   <button class="go" id="begin">Débuter l’aventure</button>
   <div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div>
+  <button class="alt" id="shareB"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h2v2h-2zm2-4h2v4h-2zm0 6h2v2h-2zm-4 0h2v2h-2z"/></svg> Partage avec tes amis</button>
 </div></main>
 <main id="hello" hidden><div class="wrap">
   <div>
@@ -256,12 +258,13 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 
 <dialog id="dlg" aria-labelledby="dN"><div id="box"><button id="big" aria-label="Presser"></button><h2 id="dN"></h2><p id="dD" class="soft"></p><p id="dM" role="status"></p><div class="row" style="justify-content:center"><button class="go" id="dB"></button><button class="alt" id="dX">Fermer</button></div></div></dialog>
 <dialog id="set" aria-labelledby="sN"><div style="display:grid;gap:12px"><h2 id="sN"></h2><p id="sync"></p><button class="alt" id="snd"></button><button class="alt" id="mus"></button><div class="langs" role="group" aria-label="Langue / Language"><button class="alt" data-l="fr" lang="fr">Français</button><button class="alt" data-l="en" lang="en">English</button></div><button class="go" id="chg">Changer de joueur</button><button class="alt" id="sX">Fermer</button></div></dialog>
+<dialog id="qr" aria-labelledby="qN"><div style="display:grid;gap:12px;justify-items:center"><h2 id="qN">Partage avec tes amis</h2><p class="soft">Scanne ce code avec l’appareil photo d’un téléphone pour ouvrir le jeu.</p><img src="img/qr.png" alt="Code QR du jeu" width="290" height="290" id="qrI"><p id="qrU">dinjadeb.github.io/Squishy-World-Quest</p><p id="qrM" role="status"></p><button class="go" id="qrS" hidden>Partager…</button><button class="alt" id="qrC">Copier le lien</button><button class="alt" id="qrX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121944"></script>
-<script src="langue.js?v=2026121944"></script>
-<script src="jeux.js?v=2026121944"></script>
-<script src="musique.js?v=2026121944"></script>
+<script src="langue-en.js?v=2026121945"></script>
+<script src="langue.js?v=2026121945"></script>
+<script src="jeux.js?v=2026121945"></script>
+<script src="musique.js?v=2026121945"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -1098,6 +1101,8 @@ $('pal').onclick=e=>{anim(e.currentTarget);squish(me().fav)};$('big').onclick=e=
 $('filt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;shop();$('filt').querySelector(`[data-f="${filter}"]`).focus()}};
 $('shopL').onclick=$('collL').onclick=e=>{const b=e.target.closest('.it');if(b)detail(+b.dataset.i)};
 $('dB').onclick=()=>{const p=me(),s=SQ[sel];if(p.ow.includes(sel)){p.fav=sel;save(p);detail(sel,trad`${s.n} jouera avec toi !`)}else if(famOpen(s.w)&&p.tok>=s.p){p.tok-=s.p;p.ow.push(sel);save(p);detail(sel,trad`${s.n} rejoint ta collection !`);anim($('big'));snd(520,660,880,1180);setTimeout(()=>squish(sel),450)}head()};
+const SITE='https://dinjadeb.github.io/Squishy-World-Quest/';$('shareB').onclick=()=>{$('qrM').textContent='';$('qrS').hidden=!navigator.share;$('qr').showModal()};$('qrX').onclick=()=>$('qr').close();
+$('qrS').onclick=()=>navigator.share({title:'Squishy World Quest',url:SITE}).catch(()=>{});$('qrC').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);$('qrM').textContent=trad('Lien copié !')}catch(e){$('qrM').textContent=SITE}};
 $('dX').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{pate.stop();if(view=='shop'||view=='coll')show(view,true)};
 const sl=()=>{$('snd').textContent=trad(store.mute?'Activer les sons':'Couper les sons');$('mus').textContent=trad(store.music===false?'Activer la musique':'Couper la musique');$('mus').disabled=store.mute};
 let enRoute=false;MUSIQUE.regle(()=>enRoute&&!store.mute&&store.music!==false);

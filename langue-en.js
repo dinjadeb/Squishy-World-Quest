@@ -192,4 +192,10 @@ window.SQUISHY_EN={
 'Gelées surprises : tu ne vois pas quelle gelée viendra ensuite. Adapte-toi !':'Surprise jellies: you can’t see which jelly comes next. Adapt!',
 'La Reine Gelée vise un score plus haut et lance parfois ses propres gelées dans le bocal. Chaque fusion lui enlève de la vie !':'The Jelly Queen wants a higher score and sometimes throws her own jellies into the jar. Every merge takes away some of her health!',
 'La Reine lance une gelée !':'The Queen throws a jelly!',
+'Partage avec tes amis':'Share with your friends',
+'Scanne ce code avec l’appareil photo d’un téléphone pour ouvrir le jeu.':'Scan this code with a phone camera to open the game.',
+'Partager…':'Share…',
+'Copier le lien':'Copy link',
+'Lien copié !':'Link copied!',
+'Code QR du jeu':'Game QR code',
 };
