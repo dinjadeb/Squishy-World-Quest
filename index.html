@@ -261,10 +261,10 @@ dialog{border:0;border-radius:30px;background:var(--panel);color:var(--ink);padd
 <dialog id="qr" aria-labelledby="qN"><div style="display:grid;gap:12px;justify-items:center"><h2 id="qN">Partage avec tes amis</h2><p class="soft">Scanne ce code avec l’appareil photo d’un téléphone pour ouvrir le jeu.</p><img src="img/qr.png" alt="Code QR du jeu" width="290" height="290" id="qrI"><p id="qrU">dinjadeb.github.io/Squishy-World-Quest</p><p id="qrM" role="status"></p><button class="go" id="qrS" hidden>Partager…</button><button class="alt" id="qrC">Copier le lien</button><button class="alt" id="qrX">Fermer</button></div></dialog>
 <dialog id="rm" aria-labelledby="rN"><div style="display:grid;gap:12px"><h2 id="rN"></h2><p>Sa collection et ses jetons seront perdus pour de bon.</p><button class="go" id="rY">Oui, effacer</button><button class="alt" id="rX">Non, garder</button></div></dialog>
 
-<script src="langue-en.js?v=2026121946"></script>
-<script src="langue.js?v=2026121946"></script>
-<script src="jeux.js?v=2026121946"></script>
-<script src="musique.js?v=2026121946"></script>
+<script src="langue-en.js?v=2026121947"></script>
+<script src="langue.js?v=2026121947"></script>
+<script src="jeux.js?v=2026121947"></script>
+<script src="musique.js?v=2026121947"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -527,13 +527,14 @@ const GN=MINI.games,WN=GN.map(x=>x.ico+' '+x.nom),BASE=[25,35,55,50,60,70,80,85,
 const PL=['Le petit village','La forêt moelleuse','Le verger géant','Les montagnes','La contrée des bonbons','Le lagon','Le jardin des champignons','Les îles de nuages','Le volcan des monstres','Le château ultime'].map(x=>trad(x));
 /* ---------- joueurs et sauvegarde ---------- */
 const LS='squishy-calcul-v1';let store={ps:{},cur:null,mute:false};MINI.setMute(()=>store.mute);
-try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.ps)store=s}catch(e){}
+/* jeux 2 et 3 échangés (v2) : les records suivent leur jeu */const mig=p=>{if(p&&p.bv!==2){const b=p.best||{},x=b[1],y=b[2];delete b[1];delete b[2];if(y)b[1]=y;if(x)b[2]=x;p.best=b;p.bv=2}return p};
+try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.ps){store=s;if(Object.values(store.ps).some(p=>p.bv!==2)){Object.values(store.ps).forEach(mig);localStorage.setItem(LS,JSON.stringify(store))}}}catch(e){}
 let db=null,col=null,ready=false,cloud='wait',q=null,view='hello',filter='all',op=0,dif=0,timers={},chain=Promise.resolve();
 const me=()=>store.ps[store.cur],live=()=>Object.values(store.ps).filter(p=>!p.del);
 const local=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
 const push=id=>{if(!ready)return;clearTimeout(timers[id]);timers[id]=setTimeout(()=>{chain=chain.then(()=>col.doc(id).set(JSON.parse(JSON.stringify(store.ps[id])))).then(()=>{cloud='ok'},()=>{cloud='err'})},900)};
 const save=p=>{p.t=Date.now();local();push(p.id)};
-const clean=(id,o)=>{const st={},ow=[];for(const[k,v]of Object.entries(o.st||{}))if(+k>=1&&+k<=100)st[+k]=Math.min(3,Math.max(0,+v||0));for(const x of o.ow||[])if(SQ[x]&&!ow.includes(+x))ow.push(+x);return{id,n:String(o.n||'Joueur').slice(0,16),tok:Math.max(0,+o.tok||0),st,ow,fav:SQ[o.fav]?+o.fav:0,acc:(o.acc||[]).filter(a=>ACC.some(x=>x.id==a)),best:Object.fromEntries(Object.entries(o.best||{}).filter(([w,v])=>+w>=0&&+w<10&&v&&+v.p>=0).map(([w,v])=>[+w,{p:+v.p,f:+v.f||0,t:+v.t||0}])),s0:+o.s0||1,t:+o.t||0,...(o.del?{del:true}:{})}};
+const clean=(id,o)=>mig(clean0(id,o)),clean0=(id,o)=>{const st={},ow=[];for(const[k,v]of Object.entries(o.st||{}))if(+k>=1&&+k<=100)st[+k]=Math.min(3,Math.max(0,+v||0));for(const x of o.ow||[])if(SQ[x]&&!ow.includes(+x))ow.push(+x);return{id,n:String(o.n||'Joueur').slice(0,16),tok:Math.max(0,+o.tok||0),st,ow,fav:SQ[o.fav]?+o.fav:0,acc:(o.acc||[]).filter(a=>ACC.some(x=>x.id==a)),best:Object.fromEntries(Object.entries(o.best||{}).filter(([w,v])=>+w>=0&&+w<10&&v&&+v.p>=0).map(([w,v])=>[+w,{p:+v.p,f:+v.f||0,t:+v.t||0}])),s0:+o.s0||1,t:+o.t||0,bv:o.bv,...(o.del?{del:true}:{})}};
 const merge=(a,b)=>{const n=a.t>=b.t?a:b,m={...n,st:{...a.st},ow:[...new Set([...a.ow,...b.ow])]};for(const k in b.st)m.st[k]=Math.max(m.st[k]||0,b.st[k]);m.best={...(a.best||{})};for(const w in b.best||{})if(!m.best[w]||b.best[w].p>m.best[w].p)m.best[w]=b.best[w];if(a.del||b.del)m.del=true;return m};
 const same=(a,b)=>['n','tok','fav','t','del'].every(k=>a[k]===b[k])&&String(a.acc||[])==String(b.acc||[])&&JSON.stringify(a.best||{})==JSON.stringify(b.best||{})&&a.ow.length==b.ow.length&&Object.keys(a.st).length==Object.keys(b.st).length&&Object.keys(a.st).every(k=>a.st[k]===b.st[k]);
 const connect=async()=>{try{const u=await window.claude?.use?.('user');db=await window.claude?.use?.('db');const id=u&&await u.id();if(!db||!id){cloud='off';return}
@@ -881,7 +882,7 @@ const map=(()=>{let T,ren,sc,cam,sun,ready3=false,seen=true,raf=0,drag=null,sprK
  const paint=snap=>{const P=pic();$('pic').hidden=!P;el.style.visibility=P?'hidden':'';if(!P){$('hero').classList.remove('port');$('hero').style.height='';return}const img=$('picImg');if(!img.src.endsWith(P.src))img.src=P.src;const p=me(),c=cur();let h='';
   if(mode=='world'){P.pts.forEach(([x,y],w)=>{if(!famOpen(w))h+=`<i class="fog" style="left:${x}%;top:${y}%"></i>`});
    P.pts.forEach(([x,y],w)=>{const st=!famOpen(w)?'lock':trophy(w)?'done':((c-1)/10|0)==w?'now':'open',t_={lock:trad('fermée'),done:trad('trophée gagné'),now:trad('tu es ici'),open:trad('ouverte')}[st];
-    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t_}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GI(w)}</span>`}<span class="nm">${PL[w]}</span>${st=='lock'&&w>0&&famOpen(w-1)?`<small class="eto">⭐${Math.min(ETO,etoiles(w-1))}/${ETO}</small>`:''}</button>`})}
+    h+=`<button class="pin reg ${st}${w==sel?' sel':''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${PL[w]}, ${GN[w].nom}, ${t_}">${st=='lock'?LOCK:`<span class="ico" aria-hidden="true">${GI(w)}</span>`}<span class="nm">${PL[w]}</span>${st!='lock'?`<small class="eto">⭐${etoiles(w)}/30</small>`:w>0&&famOpen(w-1)?`<small class="eto">⭐${Math.min(ETO,etoiles(w-1))}/${ETO}</small>`:''}</button>`})}
   else P.pts.forEach(([x,y],i)=>{const l=cw*10+i+1,s=p.st[l]||0,st=l==c?'now':s>0?'done':open(l)||l<p.s0?'open':'lock';
    const md=MODE(l),mx=md=='mys'?', '+trad('défi mystère'):md=='boss'?', '+trad('boss'):'';
    h+=`<button class="pin ${st} ${md}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="${st=='lock'?trad`Niveau ${l}, verrouillé`+mx:trad`Niveau ${l}, ${s} étoiles sur 3`+mx}">${md=='boss'&&st!='lock'?'<i class="crown" aria-hidden="true">👑</i>':''}${md=='mys'?'?':md=='boss'&&st=='lock'?'<span class="kr" aria-hidden="true">👑</span>':st=='lock'?LOCK:l}<small>${'★'.repeat(s)}</small></button>`});
@@ -1112,7 +1113,7 @@ $('snd').onclick=()=>{store.mute=!store.mute;local();sl();MINI.unlock();MUSIQUE.
 $('cNew').onclick=()=>{hStep='nouveau';plist();$('pname').focus()};$('cOld').onclick=()=>{hStep='liste';plist();$('plist').querySelector('button')?.focus()};$('hBack').onclick=()=>{hStep='choix';plist();$('cNew').focus()};
 let rmId;$('plist').onclick=e=>{const a=e.target.closest('[data-p]'),d=e.target.closest('[data-d]');if(a){store.cur=a.dataset.p;local();map.world();show('play')}if(d){rmId=d.dataset.d;$('rN').textContent=trad`Effacer ${store.ps[rmId].n} ?`;$('rm').showModal()}};
 $('rX').onclick=()=>$('rm').close();$('rY').onclick=()=>{store.ps[rmId].del=true;save(store.ps[rmId]);$('rm').close();plist()};
-$('newp').onsubmit=e=>{e.preventDefault();const id='p'+Date.now().toString(36)+R(100,999),s0=1,f0=+(document.querySelector('[name=first]:checked')?.value||0);/* tout le monde commence au niveau 1 ; les anciens joueurs gardent leur point de départ */store.ps[id]={id,n:$('pname').value.trim()||trad`Joueur ${live().length+1}`,tok:0,st:{},ow:[f0],fav:f0,acc:[],s0,t:0};store.cur=id;save(store.ps[id]);$('pname').value='';show('play');snd(520,780)};
+$('newp').onsubmit=e=>{e.preventDefault();const id='p'+Date.now().toString(36)+R(100,999),s0=1,f0=+(document.querySelector('[name=first]:checked')?.value||0);/* tout le monde commence au niveau 1 ; les anciens joueurs gardent leur point de départ */store.ps[id]={id,n:$('pname').value.trim()||trad`Joueur ${live().length+1}`,tok:0,st:{},ow:[f0],fav:f0,acc:[],s0,t:0,bv:2};store.cur=id;save(store.ps[id]);$('pname').value='';show('play');snd(520,780)};
 $('pile').innerHTML=[0,50,96,33,20,61,73,15,38,41,81,93,55,98,46,87].map(i=>`<button aria-label="${SQ[i].n}" data-i="${i}">${draw(i)}</button>`).join('');
 $('pile').onclick=e=>{const b=e.target.closest('button');if(b){anim(b);squish(+b.dataset.i)}};
 addEventListener('claude:export',e=>{if(me())e.detail.setRows('#collL',SQ.map(s=>({'N°':String(s.i+1),Nom:s.n,Famille:FAM[s.w],Texture:TX[s.t],Adopté:me().ow.includes(s.i)?'oui':'non'})))});
