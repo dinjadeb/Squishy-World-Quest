@@ -219,4 +219,5 @@ window.SQUISHY_EN={
 'Une adresse de contact sera bientôt ajoutée ici.':'A contact address will be added here soon.',
 'Crédits':'Credits',
 'Squishy World Quest : personnages et mondes originaux. Les images, les musiques et les sons ont été créés avec l’aide d’outils d’intelligence artificielle, puis choisis et ajustés à la main.':'Squishy World Quest: original characters and worlds. The images, music and sounds were created with the help of artificial intelligence tools, then picked and adjusted by hand.',
+'{} étoiles sur 3':'{} stars out of 3',
 };
